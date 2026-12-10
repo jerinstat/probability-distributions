@@ -46,6 +46,8 @@ format:
     number-sections: true
     html-math-method: mathjax
     toc-depth: 3
+    css: mobile-math.css
+    include-after-body: mobile-math.html
   pdf:
     documentclass: scrbook
     classoption: [oneside, 11pt]
