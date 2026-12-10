@@ -35,24 +35,24 @@ Every chapter begins with links to its video lessons and slides. The videos play
 
 | No. | Topic | Video | Slides |
 |---|------------------------|------|------|
-| 0A | Degenerate and Bernoulli distributions | [Watch](https://drive.google.com/file/d/1qjK2DaeEla0wGrjRGwOB4p2kzUchQRyC/view) | [Slides](https://drive.google.com/file/d/1e_HmbEfxqtNhP02mWHlpfSDkWGjIt7mb/view) |
-| 0B | Binomial distribution, Part 1 | [Watch](https://drive.google.com/file/d/12IwG2NP8nGpWtc7nf18IUbyZTE15ROFp/view) | [Slides](https://drive.google.com/file/d/1AWCt2Sw1RjVSe1bh8sX-w6W0jYG6WP8a/view) |
-| 0C | Binomial distribution, Part 2 | [Watch](https://drive.google.com/file/d/1oPNUiWL6IVTPReUT3H9oVvgskDBBoBRz/view) | [Slides](https://drive.google.com/file/d/1SVPDrxN2nvHy48nBwwevH0LTmCoNfm1A/view) |
-| 01 | Poisson distribution: introduction | [Watch](https://drive.google.com/file/d/12nVeORPhTCuMa0DKfuSasLxTCNnRJJK4/view) | [Slides](https://drive.google.com/file/d/1FsjLDtXbqNLii-e4fpC7L-2Wd2UwFdnj/view) |
-| 02 | Poisson distribution: moments | [Watch](https://drive.google.com/file/d/17Fk-oBXhy5NFcgl-ZAxHeSZIdBYHEzxx/view) | [Slides](https://drive.google.com/file/d/1ABaubeD-JRzBJcWS_fInhAh4F7KUsB4p/view) |
-| 03 | Poisson distribution: MGF and properties | [Watch](https://drive.google.com/file/d/1-T5Q6Xf8N6S-IDM-mG2VZGuJN3qKWF9n/view) | [Slides](https://drive.google.com/file/d/1nkxxXzybqOu36sZnDMGzNl1JbUV-14IT/view) |
-| 04 | Fitting binomial and Poisson distributions | [Watch](https://drive.google.com/file/d/1fZktW8WuZfQKQmdxKeutCQMfqg2HiHhn/view) | [Slides](https://drive.google.com/file/d/1PfUo3pvekEfFmQEV6G8xpIZ7otGl7n6f/view) |
-| 05 | Discrete uniform distribution | [Watch](https://drive.google.com/file/d/1zKNDd2NeYxDQfzVX3xTgZeV8ShpC9xgy/view) | [Slides](https://drive.google.com/file/d/1JFjwOduiaBAZtv7UFUVbkv2rksee4uZy/view) |
-| 06 | Geometric distribution | [Watch](https://drive.google.com/file/d/11rWyiiIvqlNrjsDZUP3y37LbfyrzDTFd/view) | [Slides](https://drive.google.com/file/d/1jGOnhGTnEsrCvr5_LPFnMnv-XO_CyZwf/view) |
-| 07 | Negative binomial and hypergeometric distributions | [Watch](https://drive.google.com/file/d/1OFKcv_GMpGUbo5HZdwtFBIkjyjAL1avm/view) | [Slides](https://drive.google.com/file/d/1NsB1vwGhVnOIQkQo3Cjjs9tODOy5Hm6S/view) |
-| 08 | Rectangular distribution | [Watch](https://drive.google.com/file/d/10PlCYhN8-P9edW7t7KtHj2jVmIn7Vhs7/view) | [Slides](https://drive.google.com/file/d/1axYwfjdeBdqvv_Ll_0NmsaAMSHrkdFsh/view) |
-| 09 | Exponential distribution | [Watch](https://drive.google.com/file/d/1mzZyMx-9lbYxkTGby-TMN-Mp2sUNJAxn/view) | [Slides](https://drive.google.com/file/d/11ygTgTu8JkK2Dpzo6DQN9rA56AF-T_8r/view) |
-| 10 | Gamma distribution | [Watch](https://drive.google.com/file/d/1JDZGo-ERi9iw5TBymlcs85ZMiwfNSwAT/view) | [Slides](https://drive.google.com/file/d/1iZVpEognWWdByc3qCTdP56b1qiGkz986/view) |
-| 11 | Beta distribution | [Watch](https://drive.google.com/file/d/1BkqMCEGTCii426dEJNdaDEP7QMhpFo2k/view) | [Slides](https://drive.google.com/file/d/1cy-A2WoNwzztwIcFgIqv_ktI5mnZVZIS/view) |
-| 12 | Normal distribution, Part 1 | [Watch](https://drive.google.com/file/d/1oNaiLZAqESd9_OJ3akjVrqatS_vF20lF/view) | [Slides](https://drive.google.com/file/d/1IsohPEmt4EhPN4WORpf3Y3BdiRCFtiu4/view) |
-| 13 | Normal distribution, Part 2 | [Watch](https://drive.google.com/file/d/1jZlk3IbriG4vL7cenQsjtAlJmkyHmXye/view) | [Slides](https://drive.google.com/file/d/1LBXH6lyEH0ZV2DbsxXLO9Mh4xwh8U9gk/view) |
-| 14 | Lognormal, Pareto, Cauchy, Weibull and Laplace | [Watch](https://drive.google.com/file/d/1sFxGgsGHmCcvE3peefjv6yvUDx1A9L6W/view) | [Slides](https://drive.google.com/file/d/1k8PT-xQKdtPLhCjN8vhttqo2R7jtvg9j/view) |
-| 15 | Fitting a normal distribution | [Watch](https://drive.google.com/file/d/1nEzswNltfGNNrknc60LNliTFl7Sl8R-Y/view) | [Slides](https://drive.google.com/file/d/1wgM7WYiF9IV5dOlahJ7Wu-C29lk_xjY3/view) |
+| 0A | Degenerate and Bernoulli distributions | [Watch](https://drive.google.com/file/d/1kk9fngzADhRp2Xv9tZ0mCUzfC_ejHSKn/view) | [Slides](https://drive.google.com/file/d/1O0LsYjeHr8gl1bS83L8ovlXrwJ5RSLST/view) |
+| 0B | Binomial distribution, Part 1 | [Watch](https://drive.google.com/file/d/10_z6RUgnU8G_rBc20a4fiqylht-bxGsC/view) | [Slides](https://drive.google.com/file/d/1GIsWFEXK6gnn3B_MKiFrWNjhF19VdJao/view) |
+| 0C | Binomial distribution, Part 2 | [Watch](https://drive.google.com/file/d/1gyd4ce65laELCO54TDbs1a_gOxGr4G_C/view) | [Slides](https://drive.google.com/file/d/1duO4sRj9cXKf-bCHLTSnDi8YFlQWJWRa/view) |
+| 01 | Poisson distribution: introduction | [Watch](https://drive.google.com/file/d/1T0XGNezxXbAkA6PIkRJ-hN582_DwClnI/view) | [Slides](https://drive.google.com/file/d/10uGG-0Mr_Qmc7UaGFw8FV4s9lzoqDGGj/view) |
+| 02 | Poisson distribution: moments | [Watch](https://drive.google.com/file/d/1Z2fjy_g4fqG3NNqaALDxGUolyzpBwCyC/view) | [Slides](https://drive.google.com/file/d/1XB96iOHWMo_q7eV7XxwTXMXfQMuDQB6z/view) |
+| 03 | Poisson distribution: MGF and properties | [Watch](https://drive.google.com/file/d/1zif_KgdOl50jOhcGk-vNCflsU3EYGPHz/view) | [Slides](https://drive.google.com/file/d/1LgtQVwjjlr_UU1odxHAcAhlV4CJW43Li/view) |
+| 04 | Fitting binomial and Poisson distributions | [Watch](https://drive.google.com/file/d/1cFW9RHgnSZCBP0mBsQJLb5GHFC30qZ2V/view) | [Slides](https://drive.google.com/file/d/1dLaS4IJ1wtox5HvcR4ybqn8EMdJcsAWR/view) |
+| 05 | Discrete uniform distribution | [Watch](https://drive.google.com/file/d/10Ptn6qhQ2-z296QqGdzdesqF-_06v46D/view) | [Slides](https://drive.google.com/file/d/141JzkDN1QJzTrJoDzCStoA2hZgYNfzwj/view) |
+| 06 | Geometric distribution | [Watch](https://drive.google.com/file/d/1SymtRumymFjIgNgBkneKmwHd_g3mhnui/view) | [Slides](https://drive.google.com/file/d/1DjIPTIKGC-D_U2QcPRB_zfgmVtQKQ_Cy/view) |
+| 07 | Negative binomial and hypergeometric distributions | [Watch](https://drive.google.com/file/d/1Ws44BamyEaqreu1suMmR-LjDY-oBTrA3/view) | [Slides](https://drive.google.com/file/d/1EN9t5CPPvDXlquz-E0AvmxJI890cBsHU/view) |
+| 08 | Rectangular distribution | [Watch](https://drive.google.com/file/d/1ligAMAbwagHb2ENhKZqmFOMAhg2P9LlV/view) | [Slides](https://drive.google.com/file/d/1BjBaqwkyMJyob5on2Hbp5aZB1d2vmKwI/view) |
+| 09 | Exponential distribution | [Watch](https://drive.google.com/file/d/1fAGcRiNzHCpHl4iWd1aL0xkKqA2aNdeu/view) | [Slides](https://drive.google.com/file/d/1QmCDjn0PbnXrcYdCyq9sbt6EI1j2cjeM/view) |
+| 10 | Gamma distribution | [Watch](https://drive.google.com/file/d/1ku6ct8DsI__veCA9JabobkMoFSpQM8ki/view) | [Slides](https://drive.google.com/file/d/1wfN0j-3rvLR2AuGrHaDJNt2mXk0zxlrO/view) |
+| 11 | Beta distribution | [Watch](https://drive.google.com/file/d/1b8conwV2Yfpio6vC25ESokSke9T_lrxq/view) | [Slides](https://drive.google.com/file/d/1jZnlTNCvMmc-H1eH1-jzMv9GnunJIWpX/view) |
+| 12 | Normal distribution, Part 1 | [Watch](https://drive.google.com/file/d/1wswynwAsBIzHn-TgKAs3AChfmRACnAoz/view) | [Slides](https://drive.google.com/file/d/1xbvFhAtFwq4Q_8wgleKvv2q2bV14dpoG/view) |
+| 13 | Normal distribution, Part 2 | [Watch](https://drive.google.com/file/d/1Ic0UyOnD0z1Sf9NM0CKVL1CS9EVGS-4s/view) | [Slides](https://drive.google.com/file/d/1zQu0WCyz_M6AMiIgoIy7cqcZayjq8ZrW/view) |
+| 14 | Lognormal, Pareto, Cauchy, Weibull and Laplace | [Watch](https://drive.google.com/file/d/17xnOOhcSVLFQlrY9rBfhNS1lbLNgUkhi/view) | [Slides](https://drive.google.com/file/d/1Nti79KvG23a0BAIn7-fUpESaGprp_dto/view) |
+| 15 | Fitting a normal distribution | [Watch](https://drive.google.com/file/d/1NclVeXMQtfeVvGZWEmkBeXuCqwa5VdT1/view) | [Slides](https://drive.google.com/file/d/1hpYCVrwg7WgqbCTbHF95HT5vgHGx2R-c/view) |
 
 All videos: <https://drive.google.com/drive/folders/1hDU3jr35zFrM3I8N2tScSuMSBKXo7pvq>\
 All slides: <https://drive.google.com/drive/folders/1bUI9FsKd3qfCCfpreh5qV8H0rqUX57mR>

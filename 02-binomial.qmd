@@ -6,17 +6,17 @@
 
 | No. | Topic | Video | Slides |
 |---|------------------------|----------|----------|
-| 0B | Binomial distribution, Part 1 | [Watch video](https://drive.google.com/file/d/12IwG2NP8nGpWtc7nf18IUbyZTE15ROFp/view) | [Slides (PDF)](https://drive.google.com/file/d/1AWCt2Sw1RjVSe1bh8sX-w6W0jYG6WP8a/view) |
-| 0C | Binomial distribution, Part 2 | [Watch video](https://drive.google.com/file/d/1oPNUiWL6IVTPReUT3H9oVvgskDBBoBRz/view) | [Slides (PDF)](https://drive.google.com/file/d/1SVPDrxN2nvHy48nBwwevH0LTmCoNfm1A/view) |
+| 0B | Binomial distribution, Part 1 | [Watch video](https://drive.google.com/file/d/10_z6RUgnU8G_rBc20a4fiqylht-bxGsC/view) | [Slides (PDF)](https://drive.google.com/file/d/1GIsWFEXK6gnn3B_MKiFrWNjhF19VdJao/view) |
+| 0C | Binomial distribution, Part 2 | [Watch video](https://drive.google.com/file/d/1gyd4ce65laELCO54TDbs1a_gOxGr4G_C/view) | [Slides (PDF)](https://drive.google.com/file/d/1duO4sRj9cXKf-bCHLTSnDi8YFlQWJWRa/view) |
 
 ::: {.content-visible when-format="html"}
 **Video 0B: Binomial distribution, Part 1**
 
-<iframe src="https://drive.google.com/file/d/12IwG2NP8nGpWtc7nf18IUbyZTE15ROFp/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+<iframe src="https://drive.google.com/file/d/10_z6RUgnU8G_rBc20a4fiqylht-bxGsC/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 
 **Video 0C: Binomial distribution, Part 2**
 
-<iframe src="https://drive.google.com/file/d/1oPNUiWL6IVTPReUT3H9oVvgskDBBoBRz/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+<iframe src="https://drive.google.com/file/d/1gyd4ce65laELCO54TDbs1a_gOxGr4G_C/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 :::
 :::
 <!-- VIDEO-LESSONS-END -->

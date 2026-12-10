@@ -6,12 +6,12 @@
 
 | No. | Topic | Video | Slides |
 |---|------------------------|----------|----------|
-| 09 | Exponential distribution | [Watch video](https://drive.google.com/file/d/1mzZyMx-9lbYxkTGby-TMN-Mp2sUNJAxn/view) | [Slides (PDF)](https://drive.google.com/file/d/11ygTgTu8JkK2Dpzo6DQN9rA56AF-T_8r/view) |
+| 09 | Exponential distribution | [Watch video](https://drive.google.com/file/d/1fAGcRiNzHCpHl4iWd1aL0xkKqA2aNdeu/view) | [Slides (PDF)](https://drive.google.com/file/d/1QmCDjn0PbnXrcYdCyq9sbt6EI1j2cjeM/view) |
 
 ::: {.content-visible when-format="html"}
 **Video 09: Exponential distribution**
 
-<iframe src="https://drive.google.com/file/d/1mzZyMx-9lbYxkTGby-TMN-Mp2sUNJAxn/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+<iframe src="https://drive.google.com/file/d/1fAGcRiNzHCpHl4iWd1aL0xkKqA2aNdeu/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 :::
 :::
 <!-- VIDEO-LESSONS-END -->

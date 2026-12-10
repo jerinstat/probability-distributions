@@ -6,12 +6,12 @@
 
 | No. | Topic | Video | Slides |
 |---|------------------------|----------|----------|
-| 06 | Geometric distribution | [Watch video](https://drive.google.com/file/d/11rWyiiIvqlNrjsDZUP3y37LbfyrzDTFd/view) | [Slides (PDF)](https://drive.google.com/file/d/1jGOnhGTnEsrCvr5_LPFnMnv-XO_CyZwf/view) |
+| 06 | Geometric distribution | [Watch video](https://drive.google.com/file/d/1SymtRumymFjIgNgBkneKmwHd_g3mhnui/view) | [Slides (PDF)](https://drive.google.com/file/d/1DjIPTIKGC-D_U2QcPRB_zfgmVtQKQ_Cy/view) |
 
 ::: {.content-visible when-format="html"}
 **Video 06: Geometric distribution**
 
-<iframe src="https://drive.google.com/file/d/11rWyiiIvqlNrjsDZUP3y37LbfyrzDTFd/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+<iframe src="https://drive.google.com/file/d/1SymtRumymFjIgNgBkneKmwHd_g3mhnui/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 :::
 :::
 <!-- VIDEO-LESSONS-END -->

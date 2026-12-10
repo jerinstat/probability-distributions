@@ -6,17 +6,17 @@
 
 | No. | Topic | Video | Slides |
 |---|------------------------|----------|----------|
-| 04 | Fitting binomial and Poisson distributions | [Watch video](https://drive.google.com/file/d/1fZktW8WuZfQKQmdxKeutCQMfqg2HiHhn/view) | [Slides (PDF)](https://drive.google.com/file/d/1PfUo3pvekEfFmQEV6G8xpIZ7otGl7n6f/view) |
-| 15 | Fitting a normal distribution | [Watch video](https://drive.google.com/file/d/1nEzswNltfGNNrknc60LNliTFl7Sl8R-Y/view) | [Slides (PDF)](https://drive.google.com/file/d/1wgM7WYiF9IV5dOlahJ7Wu-C29lk_xjY3/view) |
+| 04 | Fitting binomial and Poisson distributions | [Watch video](https://drive.google.com/file/d/1cFW9RHgnSZCBP0mBsQJLb5GHFC30qZ2V/view) | [Slides (PDF)](https://drive.google.com/file/d/1dLaS4IJ1wtox5HvcR4ybqn8EMdJcsAWR/view) |
+| 15 | Fitting a normal distribution | [Watch video](https://drive.google.com/file/d/1NclVeXMQtfeVvGZWEmkBeXuCqwa5VdT1/view) | [Slides (PDF)](https://drive.google.com/file/d/1hpYCVrwg7WgqbCTbHF95HT5vgHGx2R-c/view) |
 
 ::: {.content-visible when-format="html"}
 **Video 04: Fitting binomial and Poisson distributions**
 
-<iframe src="https://drive.google.com/file/d/1fZktW8WuZfQKQmdxKeutCQMfqg2HiHhn/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+<iframe src="https://drive.google.com/file/d/1cFW9RHgnSZCBP0mBsQJLb5GHFC30qZ2V/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 
 **Video 15: Fitting a normal distribution**
 
-<iframe src="https://drive.google.com/file/d/1nEzswNltfGNNrknc60LNliTFl7Sl8R-Y/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+<iframe src="https://drive.google.com/file/d/1NclVeXMQtfeVvGZWEmkBeXuCqwa5VdT1/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 :::
 :::
 <!-- VIDEO-LESSONS-END -->

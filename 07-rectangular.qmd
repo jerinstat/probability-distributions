@@ -6,12 +6,12 @@
 
 | No. | Topic | Video | Slides |
 |---|------------------------|----------|----------|
-| 08 | Rectangular distribution | [Watch video](https://drive.google.com/file/d/10PlCYhN8-P9edW7t7KtHj2jVmIn7Vhs7/view) | [Slides (PDF)](https://drive.google.com/file/d/1axYwfjdeBdqvv_Ll_0NmsaAMSHrkdFsh/view) |
+| 08 | Rectangular distribution | [Watch video](https://drive.google.com/file/d/1ligAMAbwagHb2ENhKZqmFOMAhg2P9LlV/view) | [Slides (PDF)](https://drive.google.com/file/d/1BjBaqwkyMJyob5on2Hbp5aZB1d2vmKwI/view) |
 
 ::: {.content-visible when-format="html"}
 **Video 08: Rectangular distribution**
 
-<iframe src="https://drive.google.com/file/d/10PlCYhN8-P9edW7t7KtHj2jVmIn7Vhs7/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+<iframe src="https://drive.google.com/file/d/1ligAMAbwagHb2ENhKZqmFOMAhg2P9LlV/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 :::
 :::
 <!-- VIDEO-LESSONS-END -->

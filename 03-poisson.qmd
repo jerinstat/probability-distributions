@@ -6,22 +6,22 @@
 
 | No. | Topic | Video | Slides |
 |---|------------------------|----------|----------|
-| 01 | Poisson distribution: introduction | [Watch video](https://drive.google.com/file/d/12nVeORPhTCuMa0DKfuSasLxTCNnRJJK4/view) | [Slides (PDF)](https://drive.google.com/file/d/1FsjLDtXbqNLii-e4fpC7L-2Wd2UwFdnj/view) |
-| 02 | Poisson distribution: moments | [Watch video](https://drive.google.com/file/d/17Fk-oBXhy5NFcgl-ZAxHeSZIdBYHEzxx/view) | [Slides (PDF)](https://drive.google.com/file/d/1ABaubeD-JRzBJcWS_fInhAh4F7KUsB4p/view) |
-| 03 | Poisson distribution: MGF and properties | [Watch video](https://drive.google.com/file/d/1-T5Q6Xf8N6S-IDM-mG2VZGuJN3qKWF9n/view) | [Slides (PDF)](https://drive.google.com/file/d/1nkxxXzybqOu36sZnDMGzNl1JbUV-14IT/view) |
+| 01 | Poisson distribution: introduction | [Watch video](https://drive.google.com/file/d/1T0XGNezxXbAkA6PIkRJ-hN582_DwClnI/view) | [Slides (PDF)](https://drive.google.com/file/d/10uGG-0Mr_Qmc7UaGFw8FV4s9lzoqDGGj/view) |
+| 02 | Poisson distribution: moments | [Watch video](https://drive.google.com/file/d/1Z2fjy_g4fqG3NNqaALDxGUolyzpBwCyC/view) | [Slides (PDF)](https://drive.google.com/file/d/1XB96iOHWMo_q7eV7XxwTXMXfQMuDQB6z/view) |
+| 03 | Poisson distribution: MGF and properties | [Watch video](https://drive.google.com/file/d/1zif_KgdOl50jOhcGk-vNCflsU3EYGPHz/view) | [Slides (PDF)](https://drive.google.com/file/d/1LgtQVwjjlr_UU1odxHAcAhlV4CJW43Li/view) |
 
 ::: {.content-visible when-format="html"}
 **Video 01: Poisson distribution: introduction**
 
-<iframe src="https://drive.google.com/file/d/12nVeORPhTCuMa0DKfuSasLxTCNnRJJK4/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+<iframe src="https://drive.google.com/file/d/1T0XGNezxXbAkA6PIkRJ-hN582_DwClnI/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 
 **Video 02: Poisson distribution: moments**
 
-<iframe src="https://drive.google.com/file/d/17Fk-oBXhy5NFcgl-ZAxHeSZIdBYHEzxx/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+<iframe src="https://drive.google.com/file/d/1Z2fjy_g4fqG3NNqaALDxGUolyzpBwCyC/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 
 **Video 03: Poisson distribution: MGF and properties**
 
-<iframe src="https://drive.google.com/file/d/1-T5Q6Xf8N6S-IDM-mG2VZGuJN3qKWF9n/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+<iframe src="https://drive.google.com/file/d/1zif_KgdOl50jOhcGk-vNCflsU3EYGPHz/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
 :::
 :::
 <!-- VIDEO-LESSONS-END -->
