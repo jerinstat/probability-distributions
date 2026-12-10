@@ -1,0 +1,461 @@
+# The Binomial Distribution {#sec-binomial}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| 0B | Binomial distribution, Part 1 | [Watch video](https://drive.google.com/file/d/12IwG2NP8nGpWtc7nf18IUbyZTE15ROFp/view) | [Slides (PDF)](https://drive.google.com/file/d/1AWCt2Sw1RjVSe1bh8sX-w6W0jYG6WP8a/view) |
+| 0C | Binomial distribution, Part 2 | [Watch video](https://drive.google.com/file/d/1oPNUiWL6IVTPReUT3H9oVvgskDBBoBRz/view) | [Slides (PDF)](https://drive.google.com/file/d/1SVPDrxN2nvHy48nBwwevH0LTmCoNfm1A/view) |
+
+::: {.content-visible when-format="html"}
+**Video 0B: Binomial distribution, Part 1**
+
+<iframe src="https://drive.google.com/file/d/12IwG2NP8nGpWtc7nf18IUbyZTE15ROFp/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+**Video 0C: Binomial distribution, Part 2**
+
+<iframe src="https://drive.google.com/file/d/1oPNUiWL6IVTPReUT3H9oVvgskDBBoBRz/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+The binomial distribution is a good model whenever we count successes in a fixed number of independent trials:
+
+- a coin is tossed 50 times and the number of heads is noted;
+- a die is rolled 100 times and the number of times 3 appears is noted;
+- a new drug is given to 20 patients and the number who respond is noted.
+
+In each case the trials are Bernoulli trials (@sec-bernoulli): two outcomes, a constant probability of success, and independence.
+
+## Where the binomial distribution applies
+
+The binomial distribution can be used whenever the following four conditions hold:
+
+1. the number of trials, $n$, is finite and fixed;
+2. each trial has only two outcomes, success and failure;
+3. the probability of success, $p$, is the same in every trial;
+4. the trials are independent.
+
+Practical situations include the number of defective items in a sample of $n$ drawn from a large lot, the number of heads when $n$ coins are tossed, the number of patients who recover out of $n$ treated, the number of seeds that germinate out of $n$ sown, and the number of correct answers when a student guesses $n$ multiple-choice questions.
+
+## Derivation
+
+An experiment is repeated $n$ times. Each trial results in a success with probability $p$ or a failure with probability $q = 1-p$, and the trials are independent. Let $X$ be the number of successes. Then $X$ can take the values $0, 1, 2, \ldots, n$.
+
+Consider one particular sequence with $x$ successes followed by $n - x$ failures:
+
+$$
+\underbrace{S\,S\,\cdots\,S}_{x}\ \underbrace{F\,F\,\cdots\,F}_{n-x}
+$$
+
+By independence, its probability is
+
+$$
+\underbrace{p \cdot p \cdots p}_{x \text{ times}} \times \underbrace{q \cdot q \cdots q}_{n-x \text{ times}} = p^x q^{n-x}.
+$$
+
+Every other arrangement of $x$ successes and $n-x$ failures has the same probability $p^x q^{n-x}$. The $x$ places for the successes can be chosen from the $n$ trials in $\binom{n}{x}$ ways, and these arrangements are mutually exclusive. Adding their probabilities,
+
+$$
+P(X = x) = \binom{n}{x} p^x q^{n-x}, \qquad x = 0, 1, \ldots, n.
+$$
+
+## Definition
+
+::: {.callout-note}
+## Definition
+A discrete random variable $X$ has a **binomial distribution** with parameters $n$ and $p$ if its probability mass function is
+
+$$
+f(x) = P(X = x) = \binom{n}{x} p^x q^{n-x}, \qquad x = 0, 1, 2, \ldots, n;\quad 0 \le p \le 1,\ q = 1 - p,
+$$
+
+and $0$ otherwise. We write $X \sim B(n, p)$. The probability is also written $b(x; n, p)$.
+:::
+
+The name comes from the binomial theorem. The probabilities for $x = 0, 1, \ldots, n$,
+
+$$
+q^n,\quad \binom{n}{1}q^{n-1}p,\quad \binom{n}{2}q^{n-2}p^2,\quad \ldots,\quad p^n,
+$$
+
+are the successive terms in the expansion of $(q + p)^n$. Since $q + p = 1$,
+
+$$
+\sum_{x=0}^{n} f(x) = (q + p)^n = 1,
+$$
+
+so $f(x)$ is a probability mass function.
+
+## Mean and variance
+
+**Mean.** The term for $x = 0$ is zero, so the sum starts from $x = 1$. Using $\dfrac{x}{x!} = \dfrac{1}{(x-1)!}$,
+
+$$
+\begin{aligned}
+E(X) &= \sum_{x=0}^{n} x \binom{n}{x} p^x q^{n-x}
+      = \sum_{x=1}^{n} \frac{n!}{(x-1)!\,(n-x)!}\, p^x q^{n-x} \\
+     &= np \sum_{x=1}^{n} \frac{(n-1)!}{(x-1)!\,(n-x)!}\, p^{x-1} q^{n-x}
+      = np\,(q+p)^{n-1} = np.
+\end{aligned}
+$$
+
+The last sum is the binomial expansion of $(q+p)^{n-1}$ (put $y = x - 1$).
+
+**Second raw moment.** Write $x^2 = x(x-1) + x$. The terms for $x = 0, 1$ vanish in the first part, so
+
+$$
+\begin{aligned}
+E(X^2) &= \sum_{x=2}^{n} x(x-1) \frac{n!}{x!\,(n-x)!}\, p^x q^{n-x} + E(X) \\
+       &= n(n-1)p^2 \sum_{x=2}^{n} \frac{(n-2)!}{(x-2)!\,(n-x)!}\, p^{x-2} q^{n-x} + np \\
+       &= n(n-1)p^2 (q+p)^{n-2} + np = n(n-1)p^2 + np.
+\end{aligned}
+$$
+
+**Variance.**
+
+$$
+V(X) = n(n-1)p^2 + np - n^2p^2 = np - np^2 = np(1-p) = npq.
+$$
+
+::: {.callout-important}
+## Result
+For $X \sim B(n, p)$: mean $= np$, variance $= npq$, standard deviation $= \sqrt{npq}$.
+
+Since $q < 1$, the variance $npq$ is always **less than** the mean $np$.
+:::
+
+## Third and fourth central moments
+
+Using $x^3 = x(x-1)(x-2) + 3x(x-1) + x$ and the same cancellation,
+
+$$
+\mu_3' = E(X^3) = n(n-1)(n-2)p^3 + 3n(n-1)p^2 + np.
+$$
+
+Substituting in $\mu_3 = \mu_3' - 3\mu_2'\mu_1' + 2(\mu_1')^3$ and simplifying,
+
+$$
+\mu_3 = npq(1 - 2p) = npq(q - p).
+$$
+
+Similarly, $x^4 = x(x-1)(x-2)(x-3) + 6x(x-1)(x-2) + 7x(x-1) + x$ gives
+
+$$
+\mu_4' = n(n-1)(n-2)(n-3)p^4 + 6n(n-1)(n-2)p^3 + 7n(n-1)p^2 + np,
+$$
+
+and on simplification
+
+$$
+\mu_4 = 3n^2p^2q^2 + npq(1 - 6pq).
+$$
+
+These two results are found more quickly with the recurrence relation in @sec-binom-recurrence.
+
+## Skewness and kurtosis
+
+$$
+\beta_1 = \frac{\mu_3^2}{\mu_2^3} = \frac{n^2p^2q^2(q-p)^2}{n^3p^3q^3} = \frac{(q-p)^2}{npq},
+\qquad
+\gamma_1 = \frac{q-p}{\sqrt{npq}} .
+$$
+
+The binomial distribution is
+
+- **positively skewed** if $q > p$ (that is, $p < 1/2$),
+- **symmetric** if $p = q = 1/2$,
+- **negatively skewed** if $q < p$ (that is, $p > 1/2$).
+
+$$
+\beta_2 = \frac{\mu_4}{\mu_2^2} = \frac{3n^2p^2q^2 + npq(1-6pq)}{n^2p^2q^2} = 3 + \frac{1 - 6pq}{npq},
+\qquad
+\gamma_2 = \frac{1 - 6pq}{npq}.
+$$
+
+The binomial distribution is
+
+- **leptokurtic** ($\beta_2 > 3$) if $pq < 1/6$,
+- **mesokurtic** ($\beta_2 = 3$) if $pq = 1/6$,
+- **platykurtic** ($\beta_2 < 3$) if $pq > 1/6$.
+
+As $n \to \infty$, both $\gamma_1$ and $\gamma_2$ tend to $0$: for large $n$ the binomial distribution becomes nearly symmetric and mesokurtic, like the normal distribution.
+
+## Moment generating function
+
+$$
+M_X(t) = E(e^{tX}) = \sum_{x=0}^{n} e^{tx} \binom{n}{x} p^x q^{n-x}
+       = \sum_{x=0}^{n} \binom{n}{x} (pe^t)^x q^{n-x}
+       = (q + pe^t)^n .
+$$
+
+**Moments from the MGF.** Differentiating,
+
+$$
+M_X'(t) = n(q + pe^t)^{n-1} pe^t,
+\qquad
+M_X''(t) = n(n-1)(q + pe^t)^{n-2} p^2 e^{2t} + n(q+pe^t)^{n-1} pe^t .
+$$
+
+At $t = 0$, $q + pe^0 = 1$, so
+
+$$
+\mu_1' = M_X'(0) = np, \qquad \mu_2' = M_X''(0) = n(n-1)p^2 + np,
+$$
+
+and again $\mu_2 = \mu_2' - (\mu_1')^2 = npq$.
+
+## Additive property
+
+::: {.callout-note}
+## Theorem
+If $X \sim B(n_1, p)$ and $Y \sim B(n_2, p)$ are independent, then $X + Y \sim B(n_1 + n_2, p)$.
+:::
+
+**Proof.** Since $X$ and $Y$ are independent,
+
+$$
+M_{X+Y}(t) = M_X(t)\, M_Y(t) = (q + pe^t)^{n_1}(q + pe^t)^{n_2} = (q + pe^t)^{n_1 + n_2},
+$$
+
+which is the MGF of $B(n_1 + n_2, p)$. By the uniqueness of MGFs, $X + Y \sim B(n_1 + n_2, p)$. $\blacksquare$
+
+The result extends to any number of independent binomial variables **with the same $p$**. If the values of $p$ differ, the sum is not binomial.
+
+## Recurrence relation for central moments {#sec-binom-recurrence}
+
+::: {.callout-note}
+## Theorem
+For $X \sim B(n, p)$,
+$$
+\mu_{r+1} = pq\left[\, nr\,\mu_{r-1} + \frac{d\mu_r}{dp} \,\right].
+$$
+:::
+
+**Proof.** Since the mean is $np$,
+
+$$
+\mu_r = \sum_{x=0}^{n} (x - np)^r \binom{n}{x} p^x (1-p)^{n-x}.
+$$
+
+Differentiate with respect to $p$. Each term is a product of three factors depending on $p$:
+
+$$
+\frac{d\mu_r}{dp} = \sum_{x=0}^{n} \binom{n}{x}\Big[ -nr(x-np)^{r-1} p^x q^{n-x} + (x-np)^r x p^{x-1} q^{n-x} - (x-np)^r p^x (n-x) q^{n-x-1} \Big].
+$$
+
+The first part is $-nr\mu_{r-1}$. In the other two, take out $p^x q^{n-x}$:
+
+$$
+\frac{x}{p} - \frac{n-x}{q} = \frac{xq - (n-x)p}{pq} = \frac{x - np}{pq}.
+$$
+
+Hence
+
+$$
+\frac{d\mu_r}{dp} = -nr\,\mu_{r-1} + \frac{1}{pq}\sum_{x=0}^{n}(x-np)^{r+1} f(x) = -nr\,\mu_{r-1} + \frac{\mu_{r+1}}{pq},
+$$
+
+which rearranges to the result. $\blacksquare$
+
+**Using the relation.** Start from $\mu_0 = 1$, $\mu_1 = 0$, and write $pq = p - p^2$, so $\dfrac{d(pq)}{dp} = 1 - 2p = q - p$.
+
+- $r = 1$: $\mu_2 = pq[n \cdot 1 + 0] = npq$.
+- $r = 2$: $\mu_3 = pq\left[2n \cdot 0 + \dfrac{d(npq)}{dp}\right] = npq(q - p)$.
+- $r = 3$: $\mu_4 = pq\left[3n \cdot npq + \dfrac{d}{dp}\{np(1-p)(1-2p)\}\right] = 3n^2p^2q^2 + npq(1 - 6pq)$,
+
+using $\dfrac{d}{dp}\{p(1-p)(1-2p)\} = 1 - 6p + 6p^2 = 1 - 6pq$.
+
+## Recurrence relation for probabilities
+
+$$
+\frac{b(x+1; n, p)}{b(x; n, p)}
+= \frac{\binom{n}{x+1} p^{x+1} q^{n-x-1}}{\binom{n}{x} p^{x} q^{n-x}}
+= \frac{n!}{(x+1)!\,(n-x-1)!} \cdot \frac{x!\,(n-x)!}{n!} \cdot \frac{p}{q}
+= \frac{n-x}{x+1}\cdot\frac{p}{q}.
+$$
+
+::: {.callout-important}
+## Recurrence formula
+$$
+b(x+1; n, p) = \frac{n-x}{x+1}\cdot\frac{p}{q}\cdot b(x; n, p), \qquad b(0; n, p) = q^n .
+$$
+Starting from $b(0) = q^n$, every binomial probability follows. This is used in fitting (@sec-fitting).
+:::
+
+## Mode
+
+If $x$ is the mode, $f(x)$ is at least as large as both its neighbours: $f(x) \ge f(x+1)$ and $f(x) \ge f(x-1)$.
+
+From $f(x) \ge f(x+1)$, using the recurrence formula, $1 \ge \dfrac{(n-x)p}{(x+1)q}$, that is $(x+1)q \ge (n-x)p$, which gives
+
+$$
+x \ge np + p - 1 = (n+1)p - 1.
+$$
+
+From $f(x) \ge f(x-1)$, in the same way $(n - x + 1)p \ge xq$, which gives
+
+$$
+x \le (n+1)p.
+$$
+
+::: {.callout-important}
+## Mode of the binomial distribution
+$$
+(n+1)p - 1 \le x \le (n+1)p .
+$$
+
+- If $(n+1)p$ is not an integer, the mode is the integral part of $(n+1)p$.
+- If $(n+1)p$ is an integer, the distribution is **bimodal**, with modes $(n+1)p - 1$ and $(n+1)p$.
+:::
+
+## Features and properties of the binomial distribution
+
+1. It is a discrete distribution with two parameters, $n$ and $p$; $X$ takes the values $0, 1, \ldots, n$.
+2. The probabilities are the successive terms of $(q + p)^n$.
+3. Mean $= np$, variance $= npq$, and the **mean is always greater than the variance**.
+4. $\mu_3 = npq(q-p)$, $\mu_4 = 3n^2p^2q^2 + npq(1-6pq)$.
+5. It is symmetric if $p = \frac12$, positively skewed if $p < \frac12$ and negatively skewed if $p > \frac12$.
+6. MGF $= (q + pe^t)^n$.
+7. Additive property: independent $B(n_1, p)$ and $B(n_2, p)$ add to $B(n_1+n_2, p)$.
+8. The mode lies between $(n+1)p - 1$ and $(n+1)p$.
+9. It tends to the Poisson distribution when $n \to \infty$, $p \to 0$ with $np = \lambda$ fixed (@sec-poisson), and to the normal distribution when $n \to \infty$ with $p$ fixed.
+
+## Worked examples
+
+**Example 2.1.** The MGF of a random variable is $M_X(t) = \left(\frac{1}{3}\right)^5 (2 + e^t)^5$. Find its mean and variance.
+
+*Solution.* $M_X(t) = \left(\frac{2}{3} + \frac{1}{3}e^t\right)^5$, which is the MGF of $B(5, \frac{1}{3})$. Hence $n = 5$, $p = \frac13$, $q = \frac23$:
+
+$$
+\text{mean} = np = \tfrac{5}{3} \approx 1.667, \qquad \text{variance} = npq = 5 \cdot \tfrac13 \cdot \tfrac23 = \tfrac{10}{9} \approx 1.111 .
+$$
+
+**Example 2.2.** Comment on the statement: "The mean of a binomial distribution is 3 and its variance is 4."
+
+*Solution.* $np = 3$ and $npq = 4$ give $q = 4/3$ and so $p = -1/3$, which is impossible. In any case, for a binomial distribution the variance $npq$ is always less than the mean $np$. The statement is incorrect.
+
+**Example 2.3.** Bring out the fallacy: "The mean of a binomial distribution is 5 and the standard deviation is 3."
+
+*Solution.* $np = 5$ and $npq = 3^2 = 9$. Then $q = 9/5 > 1$, which is impossible. The variance of a binomial distribution must be less than its mean, but here $9 > 5$.
+
+**Example 2.4.** Find the binomial distribution with mean 3 and variance 2.
+
+*Solution.* $np = 3$, $npq = 2$, so $q = \frac23$, $p = \frac13$ and $n = 3/p = 9$. The distribution is
+
+$$
+P(X = x) = \binom{9}{x}\left(\tfrac13\right)^x\left(\tfrac23\right)^{9-x}, \qquad x = 0, 1, \ldots, 9.
+$$
+
+**Example 2.5.** For a binomial distribution, mean $= 4$ and variance $= \frac{12}{9}$. Write down all the terms of the distribution.
+
+*Solution.* $q = \dfrac{12/9}{4} = \dfrac13$, so $p = \dfrac23$ and $n = 4/p = 6$. Then $P(X=x) = \binom{6}{x}\left(\frac23\right)^x\left(\frac13\right)^{6-x} = \dfrac{\binom{6}{x}2^x}{729}$:
+
+| $x$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| $P(X=x)$ | $\frac{1}{729}$ | $\frac{12}{729}$ | $\frac{60}{729}$ | $\frac{160}{729}$ | $\frac{240}{729}$ | $\frac{192}{729}$ | $\frac{64}{729}$ |
+
+The terms add to $729/729 = 1$.
+
+**Example 2.6.** Four coins are tossed simultaneously. Find the probability of getting exactly two heads.
+
+*Solution.* $X \sim B(4, \frac12)$: $P(X=2) = \binom42\left(\frac12\right)^4 = \dfrac{6}{16} = \dfrac38$.
+
+**Example 2.7.** Eight unbiased coins are tossed simultaneously. Find the probability of getting (i) exactly 4 heads, (ii) no heads, (iii) 6 or more heads, (iv) at most two heads, (v) between 3 and 5 heads (inclusive).
+
+*Solution.* $X \sim B(8, \frac12)$, so $P(X=x) = \binom8x/256$. The coefficients $\binom8x$ for $x = 0, \ldots, 8$ are $1, 8, 28, 56, 70, 56, 28, 8, 1$.
+
+(i) $P(X=4) = 70/256 = 35/128 \approx 0.273$.
+(ii) $P(X=0) = 1/256$.
+(iii) $P(X \ge 6) = (28 + 8 + 1)/256 = 37/256$.
+(iv) $P(X \le 2) = (1 + 8 + 28)/256 = 37/256$.
+(v) $P(3 \le X \le 5) = (56 + 70 + 56)/256 = 182/256 = 91/128 \approx 0.711$.
+
+**Example 2.8.** The probability that a batsman scores a century in a match is $\frac13$. Find the probability that in 5 matches he scores a century in (i) exactly 2 matches, (ii) no match.
+
+*Solution.* $X \sim B(5, \frac13)$.
+(i) $P(X=2) = \binom52\left(\frac13\right)^2\left(\frac23\right)^3 = 10 \cdot \frac19 \cdot \frac{8}{27} = \frac{80}{243} \approx 0.329$.
+(ii) $P(X=0) = \left(\frac23\right)^5 = \frac{32}{243} \approx 0.132$.
+
+**Example 2.9.** In families with four children each, what percentage would you expect to have (a) two boys and two girls, (b) at least one boy, (c) no girls, (d) at most two girls? Assume boys and girls are equally likely.
+
+*Solution.* Let $X$ = number of boys, $X \sim B(4, \frac12)$, $P(X=x) = \binom4x/16$.
+(a) $P(X=2) = 6/16 = 37.5\%$.
+(b) $P(X \ge 1) = 1 - 1/16 = 15/16 = 93.75\%$.
+(c) No girls means 4 boys: $1/16 = 6.25\%$.
+(d) At most two girls means at least two boys: $(6 + 4 + 1)/16 = 11/16 = 68.75\%$.
+
+**Example 2.10.** 5% of the electrical components made by a factory are defective. A sample of 25 is taken.
+(a) Find the probability of (i) exactly one defective, (ii) more than one defective.
+(b) If 100 such samples are taken, in how many would you expect no defective?
+
+*Solution.* $X \sim B(25, 0.05)$, with $q = 0.95$.
+
+(a)(i) $P(X = 1) = 25 \times 0.05 \times (0.95)^{24} = 1.25 \times (0.95)^{24} \approx 0.365$.
+
+(a)(ii)
+$$
+P(X > 1) = 1 - (0.95)^{25} - 1.25(0.95)^{24} = 1 - (0.95)^{24}(0.95 + 1.25) = 1 - 2.2(0.95)^{24} \approx 0.358.
+$$
+
+(b) Expected number $= 100 \times (0.95)^{25} = 100 \times 0.2774 \approx 28$.
+
+**Example 2.11.** In a bombing attack, each bomb has a 50% chance of hitting the target. Two direct hits are needed to destroy it. How many bombs must be dropped for at least a 99% chance of destroying the target?
+
+*Solution.* With $n$ bombs, $X \sim B(n, \frac12)$, and we need $P(X \ge 2) \ge 0.99$:
+
+$$
+1 - \left[\left(\tfrac12\right)^n + n\left(\tfrac12\right)^n\right] \ge 0.99
+\iff \frac{1+n}{2^n} \le 0.01
+\iff 2^n \ge 100(1 + n).
+$$
+
+For $n = 10$: $1024 < 1100$. For $n = 11$: $2048 \ge 1200$. So at least **11** bombs are needed.
+
+**Example 2.12.** In 256 sets of 12 tosses of a fair coin, in how many sets would you expect 8 heads and 4 tails?
+
+*Solution.* $P(X = 8) = \binom{12}{8}\left(\frac12\right)^{12} = \frac{495}{4096}$. Expected number $= 256 \times \frac{495}{4096} = 30.94 \approx 31$.
+
+**Example 2.13.** If $X \sim B(n_1, p)$ and $Y \sim B(n_2, p)$ are independent, show that the conditional distribution of $X$ given $X + Y = n$ is
+$$
+P(X = x \mid X + Y = n) = \frac{\binom{n_1}{x}\binom{n_2}{n-x}}{\binom{n_1+n_2}{n}} .
+$$
+
+*Solution.* By the additive property $X + Y \sim B(n_1+n_2, p)$. Then
+
+$$
+\begin{aligned}
+P(X = x \mid X+Y = n) &= \frac{P(X = x)\,P(Y = n-x)}{P(X+Y = n)} \\
+&= \frac{\binom{n_1}{x}p^x q^{n_1-x}\,\binom{n_2}{n-x}p^{n-x}q^{n_2-n+x}}{\binom{n_1+n_2}{n}p^n q^{n_1+n_2-n}}
+= \frac{\binom{n_1}{x}\binom{n_2}{n-x}}{\binom{n_1+n_2}{n}},
+\end{aligned}
+$$
+
+since all the powers of $p$ and $q$ cancel. This is the **hypergeometric distribution**, which we meet in Module II.
+
+## Exercises {.unnumbered}
+
+**Review questions**
+
+1. Define binomial distribution.
+2. What is meant by binomial distribution? Give some practical situations in which it is applicable.
+3. Give two instances where binomial distribution can be applied.
+4. What are the features of binomial distribution?
+5. What are the properties of binomial distribution?
+6. Derive the binomial distribution in the usual notation.
+7. Obtain the mean and variance of binomial distribution.
+8. Obtain the moment generating function of binomial distribution and establish its additive property.
+9. Obtain the mode of binomial distribution.
+10. Derive the recurrence relation for central moments of binomial distribution.
+11. Point out the fallacy: "The mean of the binomial distribution is 10 and the standard deviation is 4." *(Ans. variance $16 >$ mean $10$, giving $q = 1.6$.)*
+
+**Problems**
+
+12. The mean and variance of a binomial distribution are 16 and 8. Find $P(X = 1)$. *(Ans. $n = 32$, $p = \frac12$, $P(X=1) = 32/2^{32} = 1/2^{27}$.)*
+13. A manufacturer knows that 5% of his product is defective. He guarantees that a box of 100 contains not more than 10 defectives. Write down the probability that a box fails to meet the guarantee.
+14. Find the mode of $B(10, 0.3)$ and of $B(11, 0.5)$. *(Ans. 3; 5 and 6.)*
+15. Show that for $B(n, p)$, $\mu_3 = 0$ if and only if $p = \frac12$.
+16. A couple decides to have children until they have a male child. Is the number of children binomial? Give a reason.
+17. If $X \sim B(n, p)$, show that $E\left[\dfrac{X}{n}\right] = p$ and $V\left[\dfrac{X}{n}\right] = \dfrac{pq}{n}$.

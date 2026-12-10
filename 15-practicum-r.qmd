@@ -1,0 +1,347 @@
+# Practicum with R {#sec-practicum}
+
+```{r}
+#| include: false
+knitr::opts_chunk$set(comment = "##", collapse = TRUE, fig.align = "center", out.width = "80%",
+                      fig.width = 7, fig.height = 4.2, dev = "pdf")
+par_default <- function() par(mar = c(4.2, 4.2, 2.5, 1), cex = 0.95)
+```
+
+This chapter carries out the work of the practical sessions in **R**, using **RStudio**. Type each block of code into the RStudio console (or an R script) and compare your output with the output printed below it. Lines of output begin with `##`.
+
+## Probability functions in R
+
+For every standard distribution, R has four functions. Their names are a prefix followed by the name of the distribution:
+
+| Prefix | Gives | Example (normal) |
+|---|---|---|
+| `d` | pmf $P(X=x)$ or pdf $f(x)$ | `dnorm(x, mean, sd)` |
+| `p` | distribution function $P(X \le x)$ | `pnorm(x, mean, sd)` |
+| `q` | quantile: the $x$ with $P(X \le x) = p$ | `qnorm(p, mean, sd)` |
+| `r` | random numbers | `rnorm(n, mean, sd)` |
+
+| Distribution | R name | Arguments |
+|---|---|---|
+| Binomial $B(n, p)$ | `binom` | `size` $= n$, `prob` $= p$ |
+| Poisson $P(\lambda)$ | `pois` | `lambda` |
+| Geometric ($q^xp$, $x = 0, 1, \ldots$) | `geom` | `prob` $= p$ |
+| Negative binomial | `nbinom` | `size` $= k$, `prob` $= p$ |
+| Hypergeometric | `hyper` | `m` $= M$, `n` $= N - M$, `k` $=$ sample size |
+| Rectangular $U(a, b)$ | `unif` | `min` $= a$, `max` $= b$ |
+| Exponential | `exp` | `rate` $= \theta$ |
+| Gamma $G(m, p)$ | `gamma` | `shape` $= p$, `rate` $= m$ |
+| Beta $\beta_1(m, n)$ | `beta` | `shape1` $= m$, `shape2` $= n$ |
+| Normal $N(\mu, \sigma)$ | `norm` | `mean` $= \mu$, `sd` $= \sigma$ |
+| Lognormal, Cauchy, Weibull | `lnorm`, `cauchy`, `weibull` | see `?dlnorm` etc. |
+
+Note that R's `geom` and `nbinom` count **failures** before the success, exactly as in @sec-geometric and @sec-negbin, and that `norm` uses the **standard deviation**, as in these notes.
+
+## Computing probabilities
+
+**Binomial.** Eight coins are tossed (Example 2.7):
+
+```{r}
+dbinom(4, size = 8, prob = 0.5)             # P(X = 4)
+sum(dbinom(6:8, 8, 0.5))                    # P(X >= 6)
+pbinom(2, 8, 0.5)                           # P(X <= 2)
+sum(dbinom(3:5, 8, 0.5))                    # P(3 <= X <= 5)
+```
+
+**Poisson.** Mean 1 (Example 3.2):
+
+```{r}
+dpois(0:1, lambda = 1)                      # P(X = 0), P(X = 1)
+1 - ppois(2, 1)                             # P(X > 2)
+```
+
+**Hypergeometric.** 80 good and 20 bad oranges, 3 drawn (Example 6.2):
+
+```{r}
+dhyper(2, m = 80, n = 20, k = 3)            # exactly two good
+1 - dhyper(0, 80, 20, 3)                    # at least one good
+```
+
+**Normal.** Mean 42 and SD 4 (Example 12.1), and the quartile deviation constant:
+
+```{r}
+pnorm(50, mean = 42, sd = 4)                          # P(X < 50)
+pnorm(45, 42, 4) - pnorm(43, 42, 4)                   # P(43 < X < 45)
+qnorm(0.75)                                           # 0.6745 for the QD
+pnorm(3) - pnorm(-3)                                  # area from -3 to 3
+```
+
+## Drawing distributions
+
+**Binomial distributions** for $n = 10$ and three values of $p$. The shape changes from positively skewed ($p < \frac12$) to symmetric ($p = \frac12$) to negatively skewed ($p > \frac12$):
+
+```{r}
+#| fig-cap: "Binomial distributions with n = 10."
+#| fig-height: 3.4
+par(mfrow = c(1, 3), mar = c(4, 4, 2.5, 0.5))
+for (p in c(0.2, 0.5, 0.8)) {
+  plot(0:10, dbinom(0:10, 10, p), type = "h", lwd = 4, col = "navy",
+       xlab = "x", ylab = "P(X = x)", main = paste("p =", p), ylim = c(0, 0.32))
+}
+```
+
+**Poisson distributions.** Always positively skewed, becoming more symmetric as $\lambda$ grows:
+
+```{r}
+#| fig-cap: "Poisson distributions for three values of lambda."
+#| fig-height: 3.4
+par(mfrow = c(1, 3), mar = c(4, 4, 2.5, 0.5))
+for (lam in c(1, 4, 10)) {
+  x <- 0:20
+  plot(x, dpois(x, lam), type = "h", lwd = 4, col = "darkred",
+       xlab = "x", ylab = "P(X = x)", main = bquote(lambda == .(lam)))
+}
+```
+
+**Poisson approximation to the binomial.** $B(100, 0.03)$ against $P(3)$; the bars almost coincide:
+
+```{r}
+#| fig-cap: "B(100, 0.03) and its Poisson approximation P(3)."
+par_default()
+x <- 0:10
+b <- dbinom(x, 100, 0.03); p <- dpois(x, 3)
+barplot(rbind(b, p), beside = TRUE, names.arg = x, col = c("navy", "orange"),
+        legend.text = c("Binomial", "Poisson"), xlab = "x", ylab = "Probability")
+```
+
+**Normal curves.** The effect of $\mu$ and $\sigma$:
+
+```{r}
+#| fig-cap: "Normal curves with different means and standard deviations."
+par_default()
+curve(dnorm(x, 0, 1), -6, 8, lwd = 2, col = "navy", ylab = "f(x)", ylim = c(0, 0.42))
+curve(dnorm(x, 2, 1), add = TRUE, lwd = 2, col = "darkred")
+curve(dnorm(x, 0, 2), add = TRUE, lwd = 2, col = "darkgreen", lty = 2)
+legend("topright", c("N(0, 1)", "N(2, 1)", "N(0, 2)"),
+       col = c("navy", "darkred", "darkgreen"), lty = c(1, 1, 2), lwd = 2)
+```
+
+**Continuous distributions of Module III.**
+
+```{r}
+#| fig-cap: "Exponential, gamma and beta densities."
+#| fig-height: 3.4
+par(mfrow = c(1, 3), mar = c(4, 4, 2.5, 0.5))
+curve(dexp(x, rate = 1), 0, 5, lwd = 2, ylab = "f(x)", main = "Exponential (rate 1)")
+curve(dgamma(x, shape = 1, rate = 1), 0, 10, lwd = 2, ylab = "f(x)", main = "Gamma, m = 1")
+curve(dgamma(x, shape = 3, rate = 1), add = TRUE, lwd = 2, col = "darkred")
+curve(dgamma(x, shape = 6, rate = 1), add = TRUE, lwd = 2, col = "navy")
+legend("topright", c("p = 1", "p = 3", "p = 6"), col = c("black", "darkred", "navy"), lwd = 2, cex = 0.8)
+curve(dbeta(x, 2, 5), 0, 1, lwd = 2, ylab = "f(x)", main = "Beta first kind", ylim = c(0, 3))
+curve(dbeta(x, 5, 2), add = TRUE, lwd = 2, col = "darkred")
+curve(dbeta(x, 3, 3), add = TRUE, lwd = 2, col = "navy")
+legend("top", c("(2,5)", "(5,2)", "(3,3)"), col = c("black", "darkred", "navy"), lwd = 2, cex = 0.8)
+```
+
+## Fitting a binomial distribution
+
+The seeds data of Example 14.1: four seeds in each of 250 pots.
+
+```{r}
+x <- 0:4
+f <- c(31, 89, 85, 39, 6)
+N <- sum(f); n <- 4
+xbar <- sum(f * x) / N
+p <- xbar / n
+expected <- N * dbinom(x, n, p)
+data.frame(x, observed = f, expected = round(expected, 2))
+c(mean = xbar, p.hat = p)
+```
+
+The same expected frequencies by the **recurrence formula**:
+
+```{r}
+q <- 1 - p
+e <- numeric(n + 1)
+e[1] <- N * q^n
+for (k in 0:(n - 1)) e[k + 2] <- (n - k) / (k + 1) * (p / q) * e[k + 1]
+round(e, 2)
+```
+
+A side-by-side bar chart compares the observed and expected frequencies:
+
+```{r}
+#| fig-cap: "Seeds data: observed and fitted binomial frequencies."
+par_default()
+barplot(rbind(f, expected), beside = TRUE, names.arg = x, col = c("grey40", "skyblue"),
+        legend.text = c("Observed", "Expected (binomial)"), args.legend = list(x = "topright"),
+        xlab = "Seeds germinated", ylab = "Number of pots")
+```
+
+## Fitting a Poisson distribution
+
+The printing-mistakes data of Example 14.2:
+
+```{r}
+x <- 0:4
+f <- c(74, 72, 38, 12, 4)
+N <- sum(f)
+lambda <- sum(f * x) / N
+expected <- N * dpois(x, lambda)
+data.frame(x, observed = f, expected = round(expected, 2))
+c(mean = lambda, variance = sum(f * (x - lambda)^2) / N)
+```
+
+The mean and variance are almost equal, as a Poisson distribution requires. The last class is often taken as "4 or more", so that the expected frequencies add to $N$:
+
+```{r}
+expected[5] <- N * (1 - ppois(3, lambda))
+round(expected, 2); sum(expected)
+```
+
+```{r}
+#| fig-cap: "Printing mistakes: observed and fitted Poisson frequencies."
+par_default()
+barplot(rbind(f, expected), beside = TRUE, names.arg = c(0:3, "4+"),
+        col = c("grey40", "orange"), legend.text = c("Observed", "Expected (Poisson)"),
+        args.legend = list(x = "topright"), xlab = "Mistakes per page", ylab = "Pages")
+```
+
+## Fitting a normal distribution
+
+Marks of 100 students:
+
+| Marks | 30–40 | 40–50 | 50–60 | 60–70 | 70–80 | 80–90 | 90–100 |
+|---|---|---|---|---|---|---|---|
+| Students | 3 | 12 | 25 | 30 | 20 | 8 | 2 |
+
+The mean and SD are found from the mid-values. Expected frequencies are $N$ times the normal areas of the classes, with the first class from $-\infty$ and the last to $+\infty$:
+
+```{r}
+lower <- seq(30, 90, by = 10); upper <- lower + 10
+f <- c(3, 12, 25, 30, 20, 8, 2)
+N <- sum(f); mid <- (lower + upper) / 2
+xbar <- sum(f * mid) / N
+s <- sqrt(sum(f * (mid - xbar)^2) / N)
+c(mean = xbar, sd = s)
+cuts <- c(-Inf, upper[-7], Inf)
+expected <- N * diff(pnorm(cuts, xbar, s))
+data.frame(class = paste(lower, upper, sep = "-"), observed = f, expected = round(expected, 2))
+```
+
+```{r}
+#| fig-cap: "Marks: histogram with the fitted normal curve."
+par_default()
+marks <- rep(mid, f)
+hist(marks, breaks = seq(30, 100, 10), freq = FALSE, col = "lightgrey",
+     main = "", xlab = "Marks", ylab = "Density")
+curve(dnorm(x, xbar, s), add = TRUE, lwd = 2, col = "darkred")
+```
+
+## Random number generation
+
+Every random number generator in R starts from uniform random numbers on $(0, 1)$. Use `set.seed()` first so that the same numbers are produced each time; then your results will match the ones printed here.
+
+### Uniform random numbers
+
+```{r}
+set.seed(2026)
+u <- runif(10)
+round(u, 4)
+```
+
+### Discrete distributions
+
+```{r}
+set.seed(1)
+rbinom(10, size = 8, prob = 0.5)      # 10 observations from B(8, 0.5)
+rpois(10, lambda = 2)                 # 10 observations from P(2)
+rgeom(10, prob = 0.3)                 # failures before the first success
+sample(1:6, 10, replace = TRUE)       # 10 throws of a fair die (discrete uniform)
+```
+
+**Bernoulli and binomial from uniform numbers.** A Bernoulli observation is 1 if $U \le p$; a binomial observation is the sum of $n$ of them:
+
+```{r}
+set.seed(7)
+bern <- as.integer(runif(20) <= 0.3); bern
+binom1 <- sum(runif(8) <= 0.5); binom1
+```
+
+**Checking a sample against the theory.** 1000 observations from $P(3)$:
+
+```{r}
+#| fig-cap: "1000 simulated Poisson(3) values against the theoretical probabilities."
+set.seed(11)
+y <- rpois(1000, 3)
+c(sample.mean = mean(y), sample.var = var(y))      # both close to 3
+par_default()
+obs <- table(factor(y, levels = 0:10)) / 1000
+plot(0:10, as.numeric(obs), type = "h", lwd = 6, col = "grey50",
+     xlab = "x", ylab = "Proportion", ylim = c(0, 0.25))
+points(0:10, dpois(0:10, 3), pch = 19, col = "darkred")
+legend("topright", c("Simulated", "Theoretical"), lwd = c(6, NA), pch = c(NA, 19),
+       col = c("grey50", "darkred"))
+```
+
+### Continuous distributions: the inverse transform method
+
+If $U \sim U(0, 1)$ and $F$ is a continuous distribution function, $X = F^{-1}(U)$ has distribution function $F$ (Example 7.2). For the exponential distribution, $X = -\frac{1}{\theta}\log U$:
+
+```{r}
+#| fig-cap: "Exponential (rate 0.5) values from the inverse transform method."
+set.seed(3)
+theta <- 0.5
+x <- -log(runif(2000)) / theta
+c(mean = mean(x), theory = 1 / theta)
+par_default()
+hist(x, breaks = 40, freq = FALSE, col = "lightblue", main = "", xlab = "x")
+curve(dexp(x, rate = theta), add = TRUE, lwd = 2, col = "darkred")
+```
+
+The built-in function `rexp(2000, rate = 0.5)` does the same job. Similarly, a rectangular $U(a, b)$ value is `a + (b - a) * runif(1)`, or `runif(1, a, b)`.
+
+### Normal random numbers
+
+The **Box–Muller method** turns two uniform numbers into a standard normal number, $Z = \sqrt{-2\log U_1}\cos(2\pi U_2)$:
+
+```{r}
+#| fig-cap: "Box-Muller normal values with the N(0, 1) curve."
+set.seed(5)
+u1 <- runif(2000); u2 <- runif(2000)
+z <- sqrt(-2 * log(u1)) * cos(2 * pi * u2)
+c(mean = mean(z), sd = sd(z))
+par_default()
+hist(z, breaks = 40, freq = FALSE, col = "lightgreen", main = "", xlab = "z")
+curve(dnorm(x), add = TRUE, lwd = 2, col = "darkred")
+```
+
+In practice we use `rnorm()`. For example, the heights of 500 students from $N(165, 5)$, and the proportion above 177 cm compared with Example 12.3:
+
+```{r}
+set.seed(9)
+h <- rnorm(500, mean = 165, sd = 5)
+c(simulated = mean(h > 177), theory = 1 - pnorm(177, 165, 5))
+```
+
+### Sums of random variables
+
+Simulation shows the additive properties at work. The sum of 4 independent exponential variables is gamma with $p = 4$ (Example 9.2), and the binomial $B(50, 0.4)$ is close to normal:
+
+```{r}
+#| fig-cap: "Left: sum of four exponentials with the gamma density. Right: B(50, 0.4) with the normal curve."
+#| fig-height: 3.4
+set.seed(21)
+par(mfrow = c(1, 2), mar = c(4, 4, 2.5, 0.5))
+s4 <- replicate(3000, sum(rexp(4, rate = 1)))
+hist(s4, breaks = 40, freq = FALSE, col = "lightgrey", main = "Sum of 4 exponentials", xlab = "")
+curve(dgamma(x, shape = 4, rate = 1), add = TRUE, lwd = 2, col = "darkred")
+b <- rbinom(3000, 50, 0.4)
+hist(b, breaks = seq(4.5, 35.5, 1), freq = FALSE, col = "lightgrey", main = "B(50, 0.4)", xlab = "")
+curve(dnorm(x, 20, sqrt(50 * 0.4 * 0.6)), add = TRUE, lwd = 2, col = "darkred")
+```
+
+## Exercises {.unnumbered}
+
+1. Use R to find, for $X \sim B(12, 0.3)$, (a) $P(X = 4)$, (b) $P(X \le 2)$, (c) the mean and variance from the probabilities `dbinom(0:12, 12, 0.3)`.
+2. Plot the probability mass functions of $P(0.5)$, $P(2)$ and $P(8)$ side by side, and comment on the skewness.
+3. Fit a binomial distribution to the coin data of Chapter 14, Exercise 1, and draw the observed and expected frequencies as a bar chart.
+4. Fit a Poisson distribution to the horse-kick data of Chapter 14, Exercise 4, using both `dpois()` and the recurrence formula, and draw a bar chart.
+5. Generate 1000 observations from $N(50, 10)$. Draw a histogram with the normal curve, and compare the proportion of values between 40 and 60 with `pnorm()`.
+6. Generate 2000 values from the geometric distribution with $p = 0.25$ using `rgeom()`. Compare the sample mean and variance with $q/p$ and $q/p^2$.
+7. Using the inverse transform method, write R code to generate 1000 values from $U(2, 8)$ and from the exponential distribution with mean 4. Draw their histograms with the theoretical densities.
+8. Simulate 2000 values of $X/(X+Y)$, where $X$ and $Y$ are independent with $X \sim G(1, 2)$ and $Y \sim G(1, 3)$. Draw a histogram and add the $\beta_1(2, 3)$ density (@sec-beta).

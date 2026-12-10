@@ -1,0 +1,197 @@
+# Negative Binomial and Hypergeometric Distributions {#sec-negbin}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| 07 | Negative binomial and hypergeometric distributions | [Watch video](https://drive.google.com/file/d/1OFKcv_GMpGUbo5HZdwtFBIkjyjAL1avm/view) | [Slides (PDF)](https://drive.google.com/file/d/1NsB1vwGhVnOIQkQo3Cjjs9tODOy5Hm6S/view) |
+
+::: {.content-visible when-format="html"}
+**Video 07: Negative binomial and hypergeometric distributions**
+
+<iframe src="https://drive.google.com/file/d/1OFKcv_GMpGUbo5HZdwtFBIkjyjAL1avm/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+## The negative binomial distribution
+
+### Origin
+
+In a sequence of Bernoulli trials with probability of success $p$, let $X$ be the **number of failures before the $k$-th success**. Then $X = x$ means that $x + k$ trials are needed, and
+
+- the last trial, number $x + k$, is a success (probability $p$);
+- among the first $x + k - 1$ trials there are exactly $k - 1$ successes and $x$ failures, which has probability $\binom{x+k-1}{k-1}p^{k-1}q^x$.
+
+Multiplying,
+
+$$
+P(X = x) = \binom{x+k-1}{k-1}p^kq^x, \qquad x = 0, 1, 2, \ldots
+$$
+
+::: {.callout-note}
+## Definition
+A random variable $X$ has a **negative binomial distribution** with parameters $k$ $(k > 0)$ and $p$ $(0 < p < 1)$ if
+
+$$
+f(x) = P(X = x) = \binom{x+k-1}{k-1}p^kq^x = \binom{x+k-1}{x}p^kq^x, \qquad x = 0, 1, 2, \ldots;\ q = 1-p,
+$$
+
+and $0$ otherwise.
+:::
+
+### Why "negative binomial"
+
+Writing the binomial coefficient out,
+
+$$
+\binom{x+k-1}{x} = \frac{(x+k-1)(x+k-2)\cdots(k+1)k}{x!} = (-1)^x\frac{(-k)(-k-1)\cdots(-k-x+1)}{x!} = (-1)^x\binom{-k}{x}.
+$$
+
+So $f(x) = \binom{-k}{x}p^k(-q)^x$, which is the $(x+1)$-th term in the expansion of $p^k(1-q)^{-k}$, a binomial expansion with a **negative index**. This also shows that the probabilities add to one:
+
+$$
+\sum_{x=0}^{\infty} f(x) = p^k\sum_{x=0}^{\infty}\binom{-k}{x}(-q)^x = p^k(1-q)^{-k} = p^kp^{-k} = 1.
+$$
+
+With $k = 1$, $f(x) = q^xp$: **the geometric distribution is the negative binomial with $k = 1$.**
+
+### Moment generating function, mean and variance
+
+$$
+M_X(t) = \sum_{x=0}^{\infty} e^{tx}\binom{x+k-1}{x}p^kq^x = p^k\sum_{x=0}^{\infty}\binom{x+k-1}{x}(qe^t)^x = p^k(1-qe^t)^{-k} = \left(\frac{p}{1-qe^t}\right)^k .
+$$
+
+Differentiating,
+
+$$
+M_X'(t) = kp^kqe^t(1-qe^t)^{-k-1}, \qquad
+M_X''(t) = kp^kqe^t(1-qe^t)^{-k-1} + k(k+1)p^kq^2e^{2t}(1-qe^t)^{-k-2}.
+$$
+
+At $t = 0$, using $1 - q = p$:
+
+$$
+\mu_1' = \frac{kq}{p}, \qquad \mu_2' = \frac{kq}{p} + \frac{k(k+1)q^2}{p^2},
+$$
+
+$$
+V(X) = \frac{kq}{p} + \frac{k(k+1)q^2}{p^2} - \frac{k^2q^2}{p^2} = \frac{kq}{p} + \frac{kq^2}{p^2} = \frac{kq(p+q)}{p^2} = \frac{kq}{p^2}.
+$$
+
+::: {.callout-important}
+## The easy way to remember
+The negative binomial is to the geometric what the binomial is to the Bernoulli. If $X_1, \ldots, X_k$ are independent geometric variables (failures before a success), their sum is the number of failures before the $k$-th success, which is negative binomial. So every result is $k$ times, or the $k$-th power of, the geometric result:
+
+| | Geometric ($k=1$) | Negative binomial |
+|---|---|---|
+| Mean | $q/p$ | $kq/p$ |
+| Variance | $q/p^2$ | $kq/p^2$ |
+| MGF | $p/(1-qe^t)$ | $[p/(1-qe^t)]^k$ |
+:::
+
+### Properties
+
+1. Two parameters $k$ and $p$; $X$ takes the values $0, 1, 2, \ldots$
+2. Mean $= kq/p$, variance $= kq/p^2$; since $p < 1$, the **variance is greater than the mean**.
+3. MGF $= p^k(1 - qe^t)^{-k}$.
+4. With $k = 1$ it reduces to the geometric distribution.
+5. As $k \to \infty$ and $q \to 0$ with $kq = \lambda$ fixed, it tends to the Poisson distribution $P(\lambda)$.
+6. It is also called the **binomial waiting-time distribution**, and is often used instead of the Poisson distribution for counts whose variance is larger than their mean, such as accident counts, insect counts and the demand for frequently bought products.
+
+## The hypergeometric distribution
+
+### Origin and definition
+
+A lot contains $N$ items, of which $M$ are of one kind ("successes", say defective) and $N - M$ of the other. A sample of $n$ items is drawn **without replacement**. Let $X$ be the number of successes in the sample. The $x$ successes can be chosen in $\binom{M}{x}$ ways and the $n - x$ failures in $\binom{N-M}{n-x}$ ways, out of $\binom{N}{n}$ equally likely samples.
+
+::: {.callout-note}
+## Definition
+A random variable $X$ has a **hypergeometric distribution** with parameters $N$, $M$ and $n$ if
+
+$$
+f(x) = P(X = x) = \frac{\binom{M}{x}\binom{N-M}{n-x}}{\binom{N}{n}}, \qquad x = 0, 1, \ldots, \min(n, M),
+$$
+
+and $0$ otherwise (terms with $n - x > N - M$ are zero).
+:::
+
+The probabilities add to one by **Vandermonde's identity**, $\sum_x \binom{M}{x}\binom{N-M}{n-x} = \binom{N}{n}$: choosing $n$ from $N$ is the same as choosing $x$ from the $M$ and the rest from the $N-M$, summed over $x$.
+
+### Mean and variance
+
+Using $x\binom{M}{x} = M\binom{M-1}{x-1}$ and Vandermonde's identity again,
+
+$$
+E(X) = \frac{M}{\binom{N}{n}}\sum_{x}\binom{M-1}{x-1}\binom{N-M}{n-x} = \frac{M\binom{N-1}{n-1}}{\binom{N}{n}} = \frac{nM}{N}.
+$$
+
+In the same way one finds
+
+$$
+V(X) = \frac{nM(N-M)(N-n)}{N^2(N-1)} = npq\cdot\frac{N-n}{N-1}, \qquad p = \frac{M}{N},\ q = 1-p .
+$$
+
+### Properties
+
+1. Three parameters, $N$, $M$ and $n$; sampling is **without replacement**, so the trials are not independent.
+2. Mean $= nM/N = np$, the same as for the binomial with $p = M/N$.
+3. Variance $= npq\,\dfrac{N-n}{N-1}$, which is **smaller** than the binomial variance $npq$. The factor $\dfrac{N-n}{N-1}$ is the *finite population correction*.
+4. As $N \to \infty$ with $M/N = p$ fixed, the hypergeometric distribution tends to the binomial $B(n, p)$. So for a large lot, sampling without replacement is almost the same as sampling with replacement.
+
+### Geometric and hypergeometric distributions compared
+
+| | Geometric | Hypergeometric |
+|---|---|---|
+| Experiment | Independent Bernoulli trials, continued until the first success | A fixed sample of $n$ drawn without replacement from a finite lot |
+| Random variable | Number of failures before the first success | Number of successes in the sample |
+| Values | $0, 1, 2, \ldots$ (no upper limit) | $0, 1, \ldots, \min(n, M)$ |
+| Parameters | $p$ | $N, M, n$ |
+| Trials independent? | Yes | No |
+| Mean | $q/p$ | $nM/N$ |
+| Variance | $q/p^2$ (greater than mean) | $npq(N-n)/(N-1)$ (less than mean) |
+
+## Worked examples
+
+**Example 6.1.** The probability of success in each trial is $0.4$. Find the probability that the 5th success occurs on the 8th trial.
+
+*Solution.* There are $x = 3$ failures before the 5th success, so with $k = 5$:
+
+$$
+P(X = 3) = \binom{7}{4}(0.4)^5(0.6)^3 = 35 \times 0.01024 \times 0.216 = 0.0774 .
+$$
+
+**Example 6.2.** A basket contains 20 bad and 80 good oranges. Three are drawn at random. Find the probability that of the three (i) exactly two are good, (ii) at least one is good, (iii) at most two are good.
+
+*Solution.* $X$ = number of good oranges is hypergeometric with $N = 100$, $M = 80$, $n = 3$, and $\binom{100}{3} = 161700$.
+
+(i) $P(X = 2) = \dfrac{\binom{80}{2}\binom{20}{1}}{161700} = \dfrac{3160 \times 20}{161700} = 0.3909$.
+
+(ii) $P(X \ge 1) = 1 - P(X = 0) = 1 - \dfrac{\binom{20}{3}}{161700} = 1 - \dfrac{1140}{161700} = 0.9930$.
+
+(iii) $P(X \le 2) = 1 - P(X = 3) = 1 - \dfrac{\binom{80}{3}}{161700} = 1 - \dfrac{82160}{161700} = 0.4919$.
+
+**Example 6.3.** A lot of 20 items contains 5 defectives. A sample of 4 is drawn without replacement. Find the probability of no defective, and the mean and variance of the number of defectives.
+
+*Solution.* $P(X = 0) = \dfrac{\binom{15}{4}}{\binom{20}{4}} = \dfrac{1365}{4845} = 0.2817$. With $p = 5/20 = 0.25$: mean $= 4 \times 0.25 = 1$, variance $= 4 \times 0.25 \times 0.75 \times \dfrac{16}{19} = 0.632$.
+
+## Exercises {.unnumbered}
+
+**Review questions**
+
+1. Define negative binomial distribution.
+2. What are the important properties of negative binomial distribution?
+3. Obtain the mean and variance of negative binomial distribution.
+4. Derive the mean and variance of negative binomial distribution.
+5. Define hypergeometric distribution.
+6. Define hypergeometric distribution and mention any two important properties.
+7. Distinguish between geometric and hypergeometric distributions.
+
+**Problems**
+
+8. A box contains 10 red and 5 blue balls. Three are drawn without replacement. Find the probability that exactly two are red. *(Ans. $225/455 = 0.4945$.)*
+9. A coin is tossed until the third head appears. Find the probability that exactly 6 tosses are needed. *(Ans. $\binom52/2^6 = 10/64$.)*
+10. For a negative binomial distribution with $k = 4$ and mean $6$, find $p$ and the variance. *(Ans. $p = 0.4$, variance $15$.)*
+11. Show that the hypergeometric variance never exceeds the corresponding binomial variance.

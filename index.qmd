@@ -1,0 +1,93 @@
+# Preface {.unnumbered}
+
+Probability distributions are the language in which statistics describes chance. Almost every later course in the BSc Statistics programme, from sampling theory and estimation to testing of hypotheses, quality control and time series, takes for granted that the student can recognise the standard distributions, derive their properties, and use them to solve problems. This book has been written to give students of the IV Semester course *Probability Distributions* (STA4CJ201) at Vimala College (Autonomous), Thrissur, a complete and self-contained set of notes for that purpose.
+
+The book follows the syllabus module by module. Module I treats the degenerate, Bernoulli, binomial and Poisson distributions; Module II the discrete uniform, geometric, negative binomial and hypergeometric distributions; Module III the rectangular, exponential, gamma and beta distributions; and Module IV the normal distribution, together with the lognormal, Pareto, Cauchy, Weibull and Laplace distributions. Module V, the practical part of the course, is covered in the last two chapters: the fitting of distributions by hand, and a practicum in R and RStudio covering probabilities, graphs, fitting and random number generation.
+
+Throughout, I have tried to write out every step of every derivation, so that a student working alone can follow the argument without a gap. Each chapter has fully solved examples in the style of the examination and a set of review questions and problems, with answers where a number is expected. All numerical answers have been checked by computer, and the R output in the last chapter was produced by running the code exactly as printed.
+
+I am grateful to my colleagues in the Department of Statistics for many discussions about how best to teach this material, and to my students, whose questions in class have shaped much of what is written here. Suggestions and corrections from readers will be gratefully received.
+
+::: {.flushright data-latex=""}
+**Jerin Paul**\
+Department of Statistics\
+Vimala College (Autonomous), Thrissur\
+Thrissur Engineering College P.O., Thrissur, Kerala – 680 009\
+December 2026
+:::
+
+## How to use these notes {.unnumbered}
+
+Each chapter has three parts:
+
+- **Notes**: definitions and properties, with every step of every derivation written out.
+- **Worked examples**: problems solved in full, in the style of the examination.
+- **Exercises**: review questions and problems for you to try, with answers where a number is expected.
+
+The last chapter is a practicum in **R**. Install R from <https://cran.r-project.org> and RStudio from <https://posit.co/download/rstudio-desktop/>, and type in the code as you read.
+
+A good way to study is to read each section slowly with a pen and paper, work through the examples yourself before reading the solutions, and then try the exercises.
+
+<!-- VIDEO-INDEX-START -->
+## Video lessons and slides {.unnumbered}
+
+Every chapter begins with links to its video lessons and slides. The videos play in the browser from Google Drive; no sign-in is needed. The complete list is below.
+
+| No. | Topic | Video | Slides |
+|---|------------------------|------|------|
+| 0A | Degenerate and Bernoulli distributions | [Watch](https://drive.google.com/file/d/1qjK2DaeEla0wGrjRGwOB4p2kzUchQRyC/view) | [Slides](https://drive.google.com/file/d/1e_HmbEfxqtNhP02mWHlpfSDkWGjIt7mb/view) |
+| 0B | Binomial distribution, Part 1 | [Watch](https://drive.google.com/file/d/12IwG2NP8nGpWtc7nf18IUbyZTE15ROFp/view) | [Slides](https://drive.google.com/file/d/1AWCt2Sw1RjVSe1bh8sX-w6W0jYG6WP8a/view) |
+| 0C | Binomial distribution, Part 2 | [Watch](https://drive.google.com/file/d/1oPNUiWL6IVTPReUT3H9oVvgskDBBoBRz/view) | [Slides](https://drive.google.com/file/d/1SVPDrxN2nvHy48nBwwevH0LTmCoNfm1A/view) |
+| 01 | Poisson distribution: introduction | [Watch](https://drive.google.com/file/d/12nVeORPhTCuMa0DKfuSasLxTCNnRJJK4/view) | [Slides](https://drive.google.com/file/d/1FsjLDtXbqNLii-e4fpC7L-2Wd2UwFdnj/view) |
+| 02 | Poisson distribution: moments | [Watch](https://drive.google.com/file/d/17Fk-oBXhy5NFcgl-ZAxHeSZIdBYHEzxx/view) | [Slides](https://drive.google.com/file/d/1ABaubeD-JRzBJcWS_fInhAh4F7KUsB4p/view) |
+| 03 | Poisson distribution: MGF and properties | [Watch](https://drive.google.com/file/d/1-T5Q6Xf8N6S-IDM-mG2VZGuJN3qKWF9n/view) | [Slides](https://drive.google.com/file/d/1nkxxXzybqOu36sZnDMGzNl1JbUV-14IT/view) |
+| 04 | Fitting binomial and Poisson distributions | [Watch](https://drive.google.com/file/d/1fZktW8WuZfQKQmdxKeutCQMfqg2HiHhn/view) | [Slides](https://drive.google.com/file/d/1PfUo3pvekEfFmQEV6G8xpIZ7otGl7n6f/view) |
+| 05 | Discrete uniform distribution | [Watch](https://drive.google.com/file/d/1zKNDd2NeYxDQfzVX3xTgZeV8ShpC9xgy/view) | [Slides](https://drive.google.com/file/d/1JFjwOduiaBAZtv7UFUVbkv2rksee4uZy/view) |
+| 06 | Geometric distribution | [Watch](https://drive.google.com/file/d/11rWyiiIvqlNrjsDZUP3y37LbfyrzDTFd/view) | [Slides](https://drive.google.com/file/d/1jGOnhGTnEsrCvr5_LPFnMnv-XO_CyZwf/view) |
+| 07 | Negative binomial and hypergeometric distributions | [Watch](https://drive.google.com/file/d/1OFKcv_GMpGUbo5HZdwtFBIkjyjAL1avm/view) | [Slides](https://drive.google.com/file/d/1NsB1vwGhVnOIQkQo3Cjjs9tODOy5Hm6S/view) |
+| 08 | Rectangular distribution | [Watch](https://drive.google.com/file/d/10PlCYhN8-P9edW7t7KtHj2jVmIn7Vhs7/view) | [Slides](https://drive.google.com/file/d/1axYwfjdeBdqvv_Ll_0NmsaAMSHrkdFsh/view) |
+| 09 | Exponential distribution | [Watch](https://drive.google.com/file/d/1mzZyMx-9lbYxkTGby-TMN-Mp2sUNJAxn/view) | [Slides](https://drive.google.com/file/d/11ygTgTu8JkK2Dpzo6DQN9rA56AF-T_8r/view) |
+| 10 | Gamma distribution | [Watch](https://drive.google.com/file/d/1JDZGo-ERi9iw5TBymlcs85ZMiwfNSwAT/view) | [Slides](https://drive.google.com/file/d/1iZVpEognWWdByc3qCTdP56b1qiGkz986/view) |
+| 11 | Beta distribution | [Watch](https://drive.google.com/file/d/1BkqMCEGTCii426dEJNdaDEP7QMhpFo2k/view) | [Slides](https://drive.google.com/file/d/1cy-A2WoNwzztwIcFgIqv_ktI5mnZVZIS/view) |
+| 12 | Normal distribution, Part 1 | [Watch](https://drive.google.com/file/d/1oNaiLZAqESd9_OJ3akjVrqatS_vF20lF/view) | [Slides](https://drive.google.com/file/d/1IsohPEmt4EhPN4WORpf3Y3BdiRCFtiu4/view) |
+| 13 | Normal distribution, Part 2 | [Watch](https://drive.google.com/file/d/1jZlk3IbriG4vL7cenQsjtAlJmkyHmXye/view) | [Slides](https://drive.google.com/file/d/1LBXH6lyEH0ZV2DbsxXLO9Mh4xwh8U9gk/view) |
+| 14 | Lognormal, Pareto, Cauchy, Weibull and Laplace | [Watch](https://drive.google.com/file/d/1sFxGgsGHmCcvE3peefjv6yvUDx1A9L6W/view) | [Slides](https://drive.google.com/file/d/1k8PT-xQKdtPLhCjN8vhttqo2R7jtvg9j/view) |
+| 15 | Fitting a normal distribution | [Watch](https://drive.google.com/file/d/1nEzswNltfGNNrknc60LNliTFl7Sl8R-Y/view) | [Slides](https://drive.google.com/file/d/1wgM7WYiF9IV5dOlahJ7Wu-C29lk_xjY3/view) |
+
+All videos: <https://drive.google.com/drive/folders/1hDU3jr35zFrM3I8N2tScSuMSBKXo7pvq>\
+All slides: <https://drive.google.com/drive/folders/1bUI9FsKd3qfCCfpreh5qV8H0rqUX57mR>
+<!-- VIDEO-INDEX-END -->
+
+## Syllabus {.unnumbered}
+
+| Module | Title | Hours | Topics |
+|------|----------------|-----|---------------------------------|
+| I | Standard Distributions – Discrete I | 10 | Degenerate, Bernoulli, binomial and Poisson distributions; relationship between binomial and Poisson |
+| II | Standard Distributions – Discrete II | 10 | Discrete uniform, geometric (with lack of memory), negative binomial and hypergeometric distributions |
+| III | Standard Distributions – Continuous | 10 | Rectangular, exponential (with memoryless property), gamma and beta distributions; relationships between them |
+| IV | Normal Distribution | 15 | Definition, moments, median, mode, mean deviation, MGF, standard normal, additive and area properties; lognormal, Pareto, Cauchy, Weibull and Laplace (definitions) |
+| V | Practical Applications | 30 | Fitting of standard distributions; random number generation |
+
+## Notation {.unnumbered}
+
+| Symbol | Meaning |
+|---|---|
+| $f(x)$ or $P(X=x)$ | probability mass function (discrete) or probability density function (continuous) |
+| $E(X)$ | expectation (mean) of $X$ |
+| $\mu_r' = E(X^r)$ | $r$-th raw moment (moment about the origin) |
+| $\mu_r = E[(X-\mu_1')^r]$ | $r$-th central moment (moment about the mean) |
+| $V(X) = \mu_2$ | variance |
+| $M_X(t) = E(e^{tX})$ | moment generating function (MGF) |
+| $\beta_1 = \mu_3^2/\mu_2^3,\ \gamma_1 = \sqrt{\beta_1}$ | coefficients of skewness ($\gamma_1$ takes the sign of $\mu_3$) |
+| $\beta_2 = \mu_4/\mu_2^2,\ \gamma_2 = \beta_2 - 3$ | coefficients of kurtosis |
+| $\binom{n}{x} = {}^nC_x$ | binomial coefficient |
+
+Throughout these notes, $N(\mu, \sigma)$ denotes a normal distribution with mean $\mu$ and **standard deviation** $\sigma$.
+
+Central moments are obtained from raw moments by
+
+$$
+\mu_2 = \mu_2' - (\mu_1')^2,\qquad
+\mu_3 = \mu_3' - 3\mu_2'\mu_1' + 2(\mu_1')^3,\qquad
+\mu_4 = \mu_4' - 4\mu_3'\mu_1' + 6\mu_2'(\mu_1')^2 - 3(\mu_1')^4 .
+$$

@@ -1,0 +1,108 @@
+# Problems on the Normal Distribution {#sec-normal-problems}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| 13 | Normal distribution, Part 2 | [Watch video](https://drive.google.com/file/d/1jZlk3IbriG4vL7cenQsjtAlJmkyHmXye/view) | [Slides (PDF)](https://drive.google.com/file/d/1LBXH6lyEH0ZV2DbsxXLO9Mh4xwh8U9gk/view) |
+
+::: {.content-visible when-format="html"}
+**Video 13: Normal distribution, Part 2**
+
+<iframe src="https://drive.google.com/file/d/1jZlk3IbriG4vL7cenQsjtAlJmkyHmXye/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+## Method
+
+To find a probability for $X \sim N(\mu, \sigma)$:
+
+1. convert each limit to a standard score, $z = \dfrac{x - \mu}{\sigma}$;
+2. draw a rough sketch of the standard normal curve and shade the required area;
+3. read the areas $A(z) = P(0 \le Z \le z)$ from the table, using symmetry for negative $z$ and the fact that each half of the curve has area $0.5$.
+
+The table values used in this chapter are:
+
+| $z$ | 0.25 | 0.43 | 0.5 | 0.6 | 0.75 | 0.8 | 1 | 1.25 | 1.5 | 2 | 2.4 | 2.75 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $A(z)$ | 0.0987 | 0.1664 | 0.1915 | 0.2257 | 0.2734 | 0.2881 | 0.3413 | 0.3944 | 0.4332 | 0.4772 | 0.4918 | 0.4970 |
+
+## Worked examples
+
+**Example 12.1.** $X$ is normal with mean 42 and SD 4. Find the probability that $X$ is (i) less than 50, (ii) greater than 50, (iii) between 43 and 45, (iv) between 40 and 44.
+
+*Solution.* $z = (x - 42)/4$.
+
+(i) $x = 50$ gives $z = 2$: $P(X < 50) = 0.5 + A(2) = 0.5 + 0.4772 = 0.9772$.
+(ii) $P(X > 50) = 1 - 0.9772 = 0.0228$.
+(iii) $x = 43, 45$ give $z = 0.25, 0.75$: $P = A(0.75) - A(0.25) = 0.2734 - 0.0987 = 0.1747$.
+(iv) $x = 40, 44$ give $z = -0.5, 0.5$: $P = 2A(0.5) = 2 \times 0.1915 = 0.3830$.
+
+**Example 12.2.** $X$ is normal with mean 42 and SD 4. Find the probability that $X$ is (i) less than 40, (ii) greater than 40, (iii) between 37 and 41.
+
+*Solution.* (i) $z = -0.5$: $P(X < 40) = 0.5 - 0.1915 = 0.3085$.
+(ii) $P(X > 40) = 1 - 0.3085 = 0.6915$.
+(iii) $z = -1.25$ and $-0.25$: $P = A(1.25) - A(0.25) = 0.3944 - 0.0987 = 0.2957$.
+
+**Example 12.3.** The heights of students are normal with mean 165 cm and SD 5 cm. Find the probability that a student's height is (i) more than 177 cm, (ii) less than 162 cm, (iii) between 161 and 169 cm.
+
+*Solution.* $z = (x - 165)/5$.
+(i) $z = 2.4$: $P = 0.5 - 0.4918 = 0.0082$.
+(ii) $z = -0.6$: $P = 0.5 - 0.2257 = 0.2743$.
+(iii) $z = \pm 0.8$: $P = 2 \times 0.2881 = 0.5762$.
+
+**Example 12.4.** The average IQ of 800 children is 98, with SD 8. Assuming normality, find the expected number of children with IQ (i) between 100 and 120, (ii) less than 100, (iii) greater than 110.
+
+*Solution.* $z = (x - 98)/8$: $x = 100, 110, 120$ give $z = 0.25, 1.5, 2.75$.
+
+(i) $P = A(2.75) - A(0.25) = 0.4970 - 0.0987 = 0.3983$; number $= 800 \times 0.3983 \approx 319$.
+(ii) $P = 0.5 + 0.0987 = 0.5987$; number $= 800 \times 0.5987 \approx 479$.
+(iii) $P = 0.5 - 0.4332 = 0.0668$; number $= 800 \times 0.0668 \approx 53$.
+
+**Example 12.5.** $X_1$ and $X_2$ are independent normal variables with means 3 and 4 and variances 4 and 5. Find $P(4 \le X_1 + X_2 \le 13)$.
+
+*Solution.* By the additive property, $S = X_1 + X_2$ is normal with mean $7$ and variance $9$, so SD $= 3$. The limits give $z = (4-7)/3 = -1$ and $z = (13-7)/3 = 2$:
+
+$$
+P(4 \le S \le 13) = A(1) + A(2) = 0.3413 + 0.4772 = 0.8185 .
+$$
+
+**Example 12.6.** $X_1$ and $X_2$ are independent normal variables with means $-1$ and $2$ and variances $3$ and $7$. Find $a$ and $b$ such that $aX_1 + bX_2$ is standard normal.
+
+*Solution.* $aX_1 + bX_2$ is normal with mean $-a + 2b$ and variance $3a^2 + 7b^2$. For $N(0, 1)$ we need
+
+$$
+-a + 2b = 0, \qquad 3a^2 + 7b^2 = 1 .
+$$
+
+The first gives $a = 2b$; then $12b^2 + 7b^2 = 19b^2 = 1$, so $b = \pm\dfrac{1}{\sqrt{19}}$ and $a = \pm\dfrac{2}{\sqrt{19}}$ (same sign).
+
+**Example 12.7.** $X \sim N(\mu, \sigma)$. Find $c$ such that $P(X \le c) = 2P(X > c)$.
+
+*Solution.* $P(X \le c) + P(X > c) = 1$ and $P(X \le c) = 2P(X > c)$ give $P(X \le c) = \frac23$. So $A\left(\frac{c-\mu}{\sigma}\right) = \frac23 - \frac12 = 0.1667$, and from the table $\frac{c-\mu}{\sigma} = 0.43$. Hence $c = \mu + 0.43\sigma$.
+
+**Example 12.8.** $X$ is normal with mean 2 and variance 1. Find $P(Y \le 10)$ if (i) $Y = X + 10$, (ii) $Y = X^2 + 1$.
+
+*Solution.* (i) $Y \le 10 \iff X \le 0 \iff Z \le -2$: $P = 0.5 - 0.4772 = 0.0228$.
+(ii) $Y \le 10 \iff X^2 \le 9 \iff -3 \le X \le 3 \iff -5 \le Z \le 1$: $P = A(5) + A(1) = 0.5 + 0.3413 = 0.8413$.
+
+**Example 12.9.** In a normal distribution, 31% of the items are below 45 and 8% are above 64. Find the mean and SD.
+
+*Solution.* $P(X < 45) = 0.31$ gives $A(z_1) = 0.19$, $z_1 = -0.5$ (since 45 is below the mean). $P(X > 64) = 0.08$ gives $A(z_2) = 0.42$, $z_2 = 1.4$. So
+
+$$
+\frac{45 - \mu}{\sigma} = -0.5, \qquad \frac{64 - \mu}{\sigma} = 1.4 .
+$$
+
+Subtracting, $19/\sigma = 1.9$, so $\sigma = 10$ and $\mu = 50$.
+
+## Exercises {.unnumbered}
+
+1. $X$ is normal with mean 42 and SD 4. Find $P(40 \le X \le 44)$. *(Ans. 0.3830.)*
+2. Marks in an examination are normal with mean 60 and SD 10. Find the percentage of students scoring (a) above 75, (b) between 50 and 70. *(Ans. 6.68%, 68.27%.)*
+3. The life of a battery is normal with mean 300 hours and SD 25 hours. Out of 1000 batteries, how many would last (a) less than 250 hours, (b) more than 340 hours? *(Ans. about 23; about 55.)*
+4. $X \sim N(30, 5)$ and $Y \sim N(25, 12)$ are independent. Find $P(X > Y)$. *(Ans. $X - Y \sim N(5, 13)$; $P = 0.6497$.)*
+5. In a normal distribution the lower and upper quartiles are 40 and 60. Find the mean and SD. *(Ans. 50; 14.83.)*

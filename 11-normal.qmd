@@ -1,0 +1,261 @@
+# The Normal Distribution {#sec-normal}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| 12 | Normal distribution, Part 1 | [Watch video](https://drive.google.com/file/d/1oNaiLZAqESd9_OJ3akjVrqatS_vF20lF/view) | [Slides (PDF)](https://drive.google.com/file/d/1IsohPEmt4EhPN4WORpf3Y3BdiRCFtiu4/view) |
+| 13 | Normal distribution, Part 2 | [Watch video](https://drive.google.com/file/d/1jZlk3IbriG4vL7cenQsjtAlJmkyHmXye/view) | [Slides (PDF)](https://drive.google.com/file/d/1LBXH6lyEH0ZV2DbsxXLO9Mh4xwh8U9gk/view) |
+
+::: {.content-visible when-format="html"}
+**Video 12: Normal distribution, Part 1**
+
+<iframe src="https://drive.google.com/file/d/1oNaiLZAqESd9_OJ3akjVrqatS_vF20lF/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+**Video 13: Normal distribution, Part 2**
+
+<iframe src="https://drive.google.com/file/d/1jZlk3IbriG4vL7cenQsjtAlJmkyHmXye/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+The normal distribution is the most important distribution in statistics. It was first obtained by Abraham De Moivre (1667–1754) as a limiting form of the binomial distribution, and was later developed by Laplace (1749–1827) and Gauss (1777–1855), who found it to describe errors of observation in astronomy. For this reason it is also called the **Gaussian** distribution or the *normal law of errors*.
+
+## Definition
+
+::: {.callout-note}
+## Definition
+A continuous random variable $X$ has a **normal distribution** with parameters $\mu$ and $\sigma$ if
+
+$$
+f(x) = \frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}}, \qquad -\infty < x < \infty;\quad -\infty < \mu < \infty,\ \sigma > 0 .
+$$
+
+We write $X \sim N(\mu, \sigma)$, where $\mu$ is the mean and $\sigma$ the **standard deviation**. (Many books write $N(\mu, \sigma^2)$ with the variance instead; check which convention a question uses.)
+:::
+
+Once $\mu$ and $\sigma$ are known, the curve is completely determined. Changing $\mu$ shifts the curve along the $x$-axis; increasing $\sigma$ makes it flatter and wider.
+
+## Standard normal distribution
+
+::: {.callout-note}
+## Definition
+If $X \sim N(\mu, \sigma)$, the variable $Z = \dfrac{X - \mu}{\sigma}$ is the **standard normal variate**. Its pdf is
+
+$$
+\varphi(z) = \frac{1}{\sqrt{2\pi}}\,e^{-z^2/2}, \qquad -\infty < z < \infty,
+$$
+
+so $Z \sim N(0, 1)$: mean $0$, standard deviation $1$.
+:::
+
+**Derivation.** With $x = \mu + \sigma z$, $dx = \sigma\,dz$, so $\varphi(z) = f(x)\left|\dfrac{dx}{dz}\right| = \dfrac{1}{\sigma\sqrt{2\pi}}e^{-z^2/2}\cdot\sigma$.
+
+Every normal probability reduces to a standard normal probability:
+
+$$
+P(a \le X \le b) = P\left(\frac{a-\mu}{\sigma} \le Z \le \frac{b-\mu}{\sigma}\right),
+$$
+
+which is read from the table of areas under the standard normal curve.
+
+## The total area is one
+
+Since $\varphi$ is symmetric about $0$, put $u = z^2/2$, so $z = \sqrt{2u}$ and $dz = du/\sqrt{2u}$:
+
+$$
+\int_{-\infty}^{\infty}\varphi(z)\,dz = \frac{2}{\sqrt{2\pi}}\int_0^\infty e^{-z^2/2}\,dz = \frac{2}{\sqrt{2\pi}}\int_0^\infty e^{-u}\frac{du}{\sqrt{2u}} = \frac{1}{\sqrt{\pi}}\int_0^\infty e^{-u}u^{\frac12-1}\,du = \frac{\Gamma(\frac12)}{\sqrt{\pi}} = 1 .
+$$
+
+## Properties of the normal curve
+
+1. The curve is **bell-shaped** and **symmetric** about the line $x = \mu$: $f(\mu + c) = f(\mu - c)$ for every $c$.
+2. **Mean = median = mode** $= \mu$.
+3. The maximum ordinate is at $x = \mu$, and equals $\dfrac{1}{\sigma\sqrt{2\pi}}$.
+4. The curve extends from $-\infty$ to $\infty$ and never touches the $x$-axis; the $x$-axis is an asymptote.
+5. The **points of inflexion** are at $x = \mu \pm \sigma$.
+6. All **odd central moments are zero**: $\mu_{2r+1} = 0$. Hence $\beta_1 = 0$.
+7. Even central moments: $\mu_{2r} = 1\cdot3\cdot5\cdots(2r-1)\,\sigma^{2r}$. Hence $\mu_2 = \sigma^2$, $\mu_4 = 3\sigma^4$ and $\beta_2 = 3$ (mesokurtic).
+8. Quartile deviation $\approx \frac23\sigma$, mean deviation $\approx \frac45\sigma$, so $\text{QD} : \text{MD} : \text{SD} \approx 10 : 12 : 15$.
+9. The quartiles are equidistant from the median: $Q_1, Q_3 = \mu \mp 0.6745\sigma$.
+10. Area property: $P(\mu-\sigma \le X \le \mu+\sigma) = 0.6827$, $P(\mu-2\sigma \le X \le \mu+2\sigma) = 0.9545$, $P(\mu-3\sigma \le X \le \mu+3\sigma) = 0.9973$.
+11. The MGF is $e^{\mu t + \sigma^2t^2/2}$.
+12. A linear combination of independent normal variables is normal (additive property).
+
+Each property is proved below.
+
+## Mean and variance
+
+With $x = \mu + \sigma z$,
+
+$$
+E(X) = \int_{-\infty}^{\infty}(\mu + \sigma z)\varphi(z)\,dz = \mu\int\varphi(z)\,dz + \sigma\int z\varphi(z)\,dz = \mu \cdot 1 + \sigma \cdot 0 = \mu,
+$$
+
+since $z\varphi(z)$ is an odd function. For the variance,
+
+$$
+V(X) = E(X-\mu)^2 = \sigma^2\int_{-\infty}^{\infty}z^2\varphi(z)\,dz = \frac{2\sigma^2}{\sqrt{2\pi}}\int_0^\infty z^2e^{-z^2/2}\,dz .
+$$
+
+With $u = z^2/2$ this is $\dfrac{2\sigma^2}{\sqrt{2\pi}}\int_0^\infty 2u\,e^{-u}\dfrac{du}{\sqrt{2u}} = \dfrac{2\sigma^2}{\sqrt{\pi}}\Gamma\left(\tfrac32\right) = \dfrac{2\sigma^2}{\sqrt{\pi}}\cdot\dfrac{\sqrt{\pi}}{2} = \sigma^2$.
+
+So the mean is $\mu$ and the standard deviation is $\sigma$.
+
+## Median and mode
+
+**Median.** By symmetry about $\mu$, $\int_{-\infty}^{\mu}f(x)\,dx = \frac12$, so the median is $\mu$.
+
+**Mode.** $\log f(x) = \text{const} - \dfrac{(x-\mu)^2}{2\sigma^2}$, so
+
+$$
+f'(x) = -\frac{x-\mu}{\sigma^2}\,f(x), \qquad f''(x) = f(x)\left[\frac{(x-\mu)^2}{\sigma^4} - \frac{1}{\sigma^2}\right].
+$$
+
+$f'(x) = 0$ gives $x = \mu$, and $f''(\mu) = -\dfrac{f(\mu)}{\sigma^2} < 0$, so $f$ has its maximum at $x = \mu$. The mode is $\mu$.
+
+Hence **mean = median = mode = $\mu$**.
+
+**Points of inflexion.** $f''(x) = 0$ gives $(x-\mu)^2 = \sigma^2$, that is $x = \mu \pm \sigma$, and $f''$ changes sign there.
+
+## Central moments
+
+**Odd order.** $\mu_{2r+1} = \sigma^{2r+1}\int_{-\infty}^{\infty}z^{2r+1}\varphi(z)\,dz = 0$, since the integrand is an odd function. So all odd central moments vanish.
+
+**Even order.** Using symmetry and $u = z^2/2$,
+
+$$
+\mu_{2r} = \sigma^{2r}\int_{-\infty}^{\infty}z^{2r}\varphi(z)\,dz = \frac{2\sigma^{2r}}{\sqrt{2\pi}}\int_0^\infty z^{2r}e^{-z^2/2}\,dz
+= \frac{2\sigma^{2r}}{\sqrt{2\pi}}\int_0^\infty(2u)^re^{-u}\frac{du}{\sqrt{2u}} = \frac{2^r\sigma^{2r}}{\sqrt{\pi}}\,\Gamma\left(r + \tfrac12\right).
+$$
+
+Now $\Gamma\left(r+\frac12\right) = \left(r-\frac12\right)\left(r-\frac32\right)\cdots\frac12\sqrt{\pi} = \dfrac{(2r-1)(2r-3)\cdots3\cdot1}{2^r}\sqrt{\pi}$, so
+
+$$
+\mu_{2r} = 1\cdot3\cdot5\cdots(2r-1)\,\sigma^{2r}.
+$$
+
+**Recurrence relation.** Replacing $r$ by $r+1$,
+
+$$
+\frac{\mu_{2r+2}}{\mu_{2r}} = \frac{2^{r+1}\sigma^{2r+2}\Gamma(r+\frac32)}{2^r\sigma^{2r}\Gamma(r+\frac12)} = 2\sigma^2\left(r+\tfrac12\right),
+\qquad\text{so}\qquad \mu_{2r+2} = (2r+1)\sigma^2\mu_{2r}.
+$$
+
+With $\mu_0 = 1$: $\mu_2 = \sigma^2$ and $\mu_4 = 3\sigma^2\cdot\sigma^2 = 3\sigma^4$.
+
+**Skewness and kurtosis.** $\beta_1 = \mu_3^2/\mu_2^3 = 0$ and $\beta_2 = \mu_4/\mu_2^2 = 3\sigma^4/\sigma^4 = 3$, so $\gamma_1 = \gamma_2 = 0$. The normal distribution is symmetric and mesokurtic; it is the standard against which the kurtosis of other distributions is judged.
+
+## Mean deviation about the mean
+
+$$
+\text{MD} = E|X - \mu| = \sigma\int_{-\infty}^{\infty}|z|\varphi(z)\,dz = \frac{2\sigma}{\sqrt{2\pi}}\int_0^\infty z\,e^{-z^2/2}\,dz = \frac{2\sigma}{\sqrt{2\pi}}\left[-e^{-z^2/2}\right]_0^\infty = \sigma\sqrt{\frac{2}{\pi}} .
+$$
+
+Numerically, $\text{MD} = 0.7979\,\sigma \approx \dfrac45\sigma$.
+
+## Quartile deviation
+
+The upper quartile $Q_3$ satisfies $P(X \le Q_3) = 0.75$, that is $P\left(0 \le Z \le \frac{Q_3 - \mu}{\sigma}\right) = 0.25$. From the table, $\frac{Q_3-\mu}{\sigma} = 0.6745$. By symmetry $\frac{Q_1-\mu}{\sigma} = -0.6745$. Hence
+
+$$
+Q_1 = \mu - 0.6745\sigma, \qquad Q_3 = \mu + 0.6745\sigma, \qquad \text{QD} = \frac{Q_3 - Q_1}{2} = 0.6745\,\sigma \approx \frac23\sigma .
+$$
+
+## Moment generating function
+
+With $x = \mu + \sigma z$ and completing the square, $tz\sigma - \frac{z^2}{2} = -\frac12(z - \sigma t)^2 + \frac{\sigma^2t^2}{2}$:
+
+$$
+M_X(t) = E(e^{tX}) = e^{\mu t}\int_{-\infty}^{\infty}e^{t\sigma z}\frac{1}{\sqrt{2\pi}}e^{-z^2/2}\,dz
+= e^{\mu t + \frac{\sigma^2t^2}{2}}\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}e^{-\frac{(z-\sigma t)^2}{2}}\,dz = e^{\mu t + \frac{\sigma^2t^2}{2}},
+$$
+
+since the last integral is the total area under a normal curve with mean $\sigma t$ and SD $1$.
+
+- **Standard normal:** with $\mu = 0$, $\sigma = 1$, $M_Z(t) = e^{t^2/2}$.
+- **Central MGF:** $E\left(e^{t(X-\mu)}\right) = e^{-\mu t}M_X(t) = e^{\sigma^2t^2/2} = \sum_{r=0}^{\infty}\dfrac{(\sigma^2t^2/2)^r}{r!}$. The coefficient of $\dfrac{t^{2r}}{(2r)!}$ is $\dfrac{(2r)!}{2^r r!}\sigma^{2r} = 1\cdot3\cdots(2r-1)\sigma^{2r}$, which confirms the even moments, while odd powers of $t$ are absent, so the odd moments are zero.
+
+## Additive property
+
+::: {.callout-note}
+## Theorem
+1. If $X_1 \sim N(\mu_1, \sigma_1)$ and $X_2 \sim N(\mu_2, \sigma_2)$ are independent, then $X_1 + X_2 \sim N\left(\mu_1 + \mu_2,\ \sqrt{\sigma_1^2 + \sigma_2^2}\right)$.
+2. If $X_i \sim N(\mu_i, \sigma_i)$, $i = 1, \ldots, n$, are independent, then $Y = \sum X_i$ is normal with mean $\sum\mu_i$ and variance $\sum\sigma_i^2$.
+3. More generally, $Y = \sum a_iX_i$ ($a_i$ constants) is normal with mean $\sum a_i\mu_i$ and variance $\sum a_i^2\sigma_i^2$.
+:::
+
+**Proof.** Since $M_{aX}(t) = M_X(at)$, for each $i$, $M_{a_iX_i}(t) = e^{a_i\mu_it + \frac12a_i^2\sigma_i^2t^2}$. By independence,
+
+$$
+M_Y(t) = \prod_{i=1}^{n}M_{a_iX_i}(t) = \exp\left\{\left(\sum a_i\mu_i\right)t + \frac12\left(\sum a_i^2\sigma_i^2\right)t^2\right\},
+$$
+
+which is the MGF of a normal distribution with mean $\sum a_i\mu_i$ and variance $\sum a_i^2\sigma_i^2$. By uniqueness of MGFs this proves (3). Taking every $a_i = 1$ gives (2), and $n = 2$ gives (1). $\blacksquare$
+
+In particular, $X_1 - X_2 \sim N\left(\mu_1 - \mu_2,\ \sqrt{\sigma_1^2 + \sigma_2^2}\right)$: the variances **add** even for a difference.
+
+## Area under the normal curve
+
+The table gives $A(z) = P(0 \le Z \le z)$, the area between $0$ and $z$. By symmetry, $P(-z \le Z \le 0) = A(z)$ and the area on each side of $0$ is $0.5$. Some useful values:
+
+| $z$ | 0.5 | 0.6745 | 1 | 1.5 | 1.96 | 2 | 2.58 | 3 |
+|---|---|---|---|---|---|---|---|---|
+| $A(z)$ | 0.1915 | 0.2500 | 0.3413 | 0.4332 | 0.4750 | 0.4772 | 0.4951 | 0.49865 |
+
+Hence
+
+$$
+P(-1 \le Z \le 1) = 0.6827,\qquad P(-2 \le Z \le 2) = 0.9545,\qquad P(-3 \le Z \le 3) = 0.9973 .
+$$
+
+So 68.27% of the area lies within one SD of the mean, 95.45% within two and 99.73% within three. Practically all the area lies between $\mu - 3\sigma$ and $\mu + 3\sigma$.
+
+## Normal distribution as a limiting form of the binomial
+
+If $X \sim B(n, p)$ and $n \to \infty$ with $p$ fixed (neither very small nor very large), then $Z = \dfrac{X - np}{\sqrt{npq}}$ tends to the standard normal distribution.
+
+*Outline of proof.* $M_Z(t) = e^{-npt/\sqrt{npq}}\left(q + pe^{t/\sqrt{npq}}\right)^n$. Taking logarithms and expanding in powers of $1/\sqrt{n}$, all terms vanish as $n \to \infty$ except $t^2/2$, so $M_Z(t) \to e^{t^2/2}$, the MGF of $N(0, 1)$.
+
+In the same way, the Poisson distribution $P(\lambda)$ tends to the normal as $\lambda \to \infty$.
+
+## Importance and merits of the normal distribution
+
+1. Many distributions met in practice (heights, weights, marks, measurement errors, yields) are approximately normal.
+2. The binomial, Poisson and many other distributions tend to the normal for large samples, so normal probabilities can be used to approximate them.
+3. Sampling distributions of most statistics (for example the sample mean) are approximately normal for large samples. This is the basis of large-sample tests of significance.
+4. The theory of small-sample tests ($t$, $\chi^2$, $F$) is built on the assumption that the population is normal.
+5. It is mathematically convenient: all its properties have simple closed forms, and linear combinations of normal variables are normal.
+6. It is used in statistical quality control, in the theory of errors, and in setting the confidence limits of estimates.
+
+## Exercises {.unnumbered}
+
+**Review questions**
+
+1. Define normal distribution.
+2. Define standard normal distribution.
+3. Write down any four important properties of the normal curve.
+4. What are the merits of normal distribution?
+5. What is the area under the standard normal curve from $-3$ to $+3$?
+6. Show that the odd order central moments of normal distribution are zero.
+7. Derive the recurrence relation for the even order central moments of a normal distribution.
+8. Derive the even order central moments of a normal distribution.
+9. Show that the even order central moments of a normal distribution are $\mu_{2r} = 1\cdot3\cdot5\cdots(2r-1)\sigma^{2r}$.
+10. Show that the kurtosis of a normal distribution is 3.
+11. Derive the mean and variance of a normal distribution.
+12. Prove that for a normal distribution, mean = median = mode.
+13. Derive the mean deviation about the mean of a normal distribution.
+14. Show that the mean deviation about the mean of normal distribution is $\frac45\sigma$ (approximately).
+15. Derive the quartile deviation of a normal distribution.
+16. Show that the quartile deviation of normal distribution is $\frac23\sigma$ (approximately).
+17. Derive the MGF of a normal distribution.
+18. Show that the moment generating function of a normal distribution is $M_X(t) = e^{\mu t + \frac{t^2\sigma^2}{2}}$.
+19. Derive the MGF of a standard normal distribution.
+20. State the additive property of normal distribution.
+21. If $X_1 \sim N(\mu_1, \sigma_1)$ and $X_2 \sim N(\mu_2, \sigma_2)$ are independent, show that $X_1 + X_2 \sim N\left(\mu_1 + \mu_2, \sqrt{\sigma_1^2 + \sigma_2^2}\right)$.
+22. Show that if $X_i$, $i = 1, 2, \ldots, n$, are $n$ independent normal variates with mean $\mu_i$ and standard deviation $\sigma_i$, then $Y = \sum_{i=1}^{n}X_i$ is normally distributed with mean $\sum\mu_i$ and variance $\sum\sigma_i^2$.
+23. If $X_i$, $i = 1, 2, \ldots, n$, are $n$ independent normal variates with mean $\mu_i$ and standard deviation $\sigma_i$, show that $Y = \sum_{i=1}^{n}a_iX_i$ is normally distributed with mean $\sum a_i\mu_i$ and variance $\sum a_i^2\sigma_i^2$, where the $a_i$ are constants.
+24. Find the points of inflexion of the normal curve.
+25. Under what conditions does the binomial distribution tend to the normal distribution?

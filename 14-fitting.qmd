@@ -1,0 +1,193 @@
+# Fitting of Distributions {#sec-fitting}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| 04 | Fitting binomial and Poisson distributions | [Watch video](https://drive.google.com/file/d/1fZktW8WuZfQKQmdxKeutCQMfqg2HiHhn/view) | [Slides (PDF)](https://drive.google.com/file/d/1PfUo3pvekEfFmQEV6G8xpIZ7otGl7n6f/view) |
+| 15 | Fitting a normal distribution | [Watch video](https://drive.google.com/file/d/1nEzswNltfGNNrknc60LNliTFl7Sl8R-Y/view) | [Slides (PDF)](https://drive.google.com/file/d/1wgM7WYiF9IV5dOlahJ7Wu-C29lk_xjY3/view) |
+
+::: {.content-visible when-format="html"}
+**Video 04: Fitting binomial and Poisson distributions**
+
+<iframe src="https://drive.google.com/file/d/1fZktW8WuZfQKQmdxKeutCQMfqg2HiHhn/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+**Video 15: Fitting a normal distribution**
+
+<iframe src="https://drive.google.com/file/d/1nEzswNltfGNNrknc60LNliTFl7Sl8R-Y/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+## What fitting means
+
+Data collected in practice are arranged as a frequency distribution: the **observed** frequencies. **Fitting** a distribution means calculating the **expected** (theoretical) frequencies we would get if the data followed that distribution:
+
+$$
+\text{expected frequency of } x = N \times P(X = x), \qquad N = \sum f .
+$$
+
+Fitting always has three steps:
+
+1. estimate the unknown parameter from the data, by equating the population mean to the sample mean $\bar{x} = \sum fx / \sum f$;
+2. calculate the probabilities $P(X = x)$;
+3. multiply each probability by $N$.
+
+If the expected frequencies are close to the observed ones, the distribution is a good model for the data. (Whether "close" is close enough is decided later by the chi-square test of goodness of fit.) The same calculations are done in R in @sec-practicum.
+
+The probabilities can be calculated in two ways: **directly** from the formula, or by the **recurrence formula**, which gets each frequency from the previous one.
+
+## Fitting a binomial distribution
+
+Here $n$, the number of trials, is known from the problem: it is the largest value $x$ can take. Only $p$ is estimated:
+
+$$
+np = \bar{x} \quad\Rightarrow\quad \hat{p} = \frac{\bar{x}}{n}, \qquad \hat{q} = 1 - \hat{p}.
+$$
+
+**Method 1 (direct).**
+
+$$
+f(x) = N\binom{n}{x}\hat{p}^{\,x}\hat{q}^{\,n-x}, \qquad x = 0, 1, \ldots, n.
+$$
+
+**Method 2 (recurrence).** From $\dfrac{P(X=x+1)}{P(X=x)} = \dfrac{n-x}{x+1}\cdot\dfrac{p}{q}$,
+
+$$
+f(x+1) = \frac{n-x}{x+1}\cdot\frac{p}{q}\cdot f(x),
+$$
+
+starting from the value at $x = 0$: $f(0) = N\binom{n}{0}p^0 q^{n-0} = Nq^n$.
+
+**Example 14.1.** Four seeds were planted in each of 250 pots, and the number germinating in each pot was counted. Fit a binomial distribution.
+
+| Seeds germinated ($x$) | 0 | 1 | 2 | 3 | 4 | Total |
+|---|---|---|---|---|---|---|
+| Pots ($f$) | 31 | 89 | 85 | 39 | 6 | 250 |
+| $fx$ | 0 | 89 | 170 | 117 | 24 | 400 |
+
+*Solution.* $n = 4$, $N = 250$, $\bar{x} = 400/250 = 1.6$, so $\hat{p} = 1.6/4 = 0.4$, $\hat{q} = 0.6$ and $\hat{p}/\hat{q} = 2/3$.
+
+*Method 1 (direct):* $f(x) = 250\binom{4}{x}(0.4)^x(0.6)^{4-x}$.
+
+| $x$ | Calculation | $f(x)$ |
+|---|---|---|
+| 0 | $250 \times 1 \times 1 \times 0.1296$ | 32.4 |
+| 1 | $250 \times 4 \times 0.4 \times 0.216$ | 86.4 |
+| 2 | $250 \times 6 \times 0.16 \times 0.36$ | 86.4 |
+| 3 | $250 \times 4 \times 0.064 \times 0.6$ | 38.4 |
+| 4 | $250 \times 1 \times 0.0256 \times 1$ | 6.4 |
+
+*Method 2 (recurrence):* $f(0) = 250 \times (0.6)^4 = 32.4$, then
+
+$$
+f(1) = \tfrac{4}{1}\cdot\tfrac{2}{3}\cdot 32.4 = 86.4,\quad
+f(2) = \tfrac{3}{2}\cdot\tfrac{2}{3}\cdot 86.4 = 86.4,\quad
+f(3) = \tfrac{2}{3}\cdot\tfrac{2}{3}\cdot 86.4 = 38.4,\quad
+f(4) = \tfrac{1}{4}\cdot\tfrac{2}{3}\cdot 38.4 = 6.4 .
+$$
+
+| $x$ | 0 | 1 | 2 | 3 | 4 | Total |
+|---|---|---|---|---|---|---|
+| Observed | 31 | 89 | 85 | 39 | 6 | 250 |
+| Expected | 32.4 | 86.4 | 86.4 | 38.4 | 6.4 | 250 |
+
+The agreement is close. As a check, the sample variance is $0.944$, close to $npq = 4 \times 0.4 \times 0.6 = 0.96$.
+
+## Fitting a Poisson distribution
+
+The mean of $P(\lambda)$ is $\lambda$, so $\hat{\lambda} = \bar{x}$.
+
+**Method 1 (direct).**
+
+$$
+f(x) = N\,\frac{e^{-\hat\lambda}\hat{\lambda}^x}{x!}, \qquad x = 0, 1, 2, \ldots
+$$
+
+**Method 2 (recurrence).** From $\dfrac{P(X=x+1)}{P(X=x)} = \dfrac{\lambda}{x+1}$,
+
+$$
+f(x+1) = \frac{\lambda}{x+1}\cdot f(x),
+$$
+
+starting from $f(0) = N\dfrac{e^{-\lambda}\lambda^0}{0!} = Ne^{-\lambda}$.
+
+**Example 14.2.** The number of printing mistakes on each of 200 pages of a book was counted. Fit a Poisson distribution.
+
+| Mistakes per page ($x$) | 0 | 1 | 2 | 3 | 4 | Total |
+|---|---|---|---|---|---|---|
+| Pages ($f$) | 74 | 72 | 38 | 12 | 4 | 200 |
+| $fx$ | 0 | 72 | 76 | 36 | 16 | 200 |
+
+*Solution.* $\hat{\lambda} = \bar{x} = 200/200 = 1$ and $e^{-1} = 0.36788$.
+
+*Method 1 (direct):* $f(x) = 200 \times e^{-1} \times 1^x / x! = 73.576/x!$, giving
+
+$$
+f(0) = 73.58,\quad f(1) = 73.58,\quad f(2) = 36.79,\quad f(3) = 12.26,\quad f(4) = 3.07 .
+$$
+
+*Method 2 (recurrence):* $f(0) = 200 \times 0.36788 = 73.58$, and with $\lambda = 1$ the factor is $1/(x+1)$:
+
+$$
+f(1) = \tfrac11 \cdot 73.58 = 73.58,\quad f(2) = \tfrac12 \cdot 73.58 = 36.79,\quad f(3) = \tfrac13 \cdot 36.79 = 12.26,\quad f(4) = \tfrac14 \cdot 12.26 = 3.07 .
+$$
+
+| $x$ | 0 | 1 | 2 | 3 | 4 | Total |
+|---|---|---|---|---|---|---|
+| Observed | 74 | 72 | 38 | 12 | 4 | 200 |
+| Expected | 74 | 74 | 37 | 12 | 3 | 200 |
+
+The fit is excellent. As a check, the sample variance is $0.98$, almost equal to the mean $1$, as a Poisson distribution requires.
+
+## Practical notes
+
+- Expected frequencies are often rounded to whole numbers. If the rounded values do not add up to $N$, adjust the largest one slightly.
+- A Poisson variable has no upper limit. The small expected frequency beyond the last observed value (here about $0.7$ for "5 or more") is usually added to the last class.
+- **Which model?** If $n$ is fixed and the variance is less than the mean, try the binomial. If we are counting rare events and the variance is close to the mean, try the Poisson.
+
+## Summary
+
+|  | Binomial | Poisson |
+|---|---|---|
+| Estimate | $\hat{p} = \bar{x}/n$ | $\hat{\lambda} = \bar{x}$ |
+| Start | $f(0) = Nq^n$ | $f(0) = Ne^{-\lambda}$ |
+| Recurrence | $f(x+1) = \dfrac{n-x}{x+1}\cdot\dfrac{p}{q}\cdot f(x)$ | $f(x+1) = \dfrac{\lambda}{x+1}\cdot f(x)$ |
+
+## Fitting a normal distribution
+
+To fit a normal distribution to a grouped frequency distribution, estimate $\mu$ by $\bar{x}$ and $\sigma$ by the sample SD $s$. For each class with limits $l_1$ and $l_2$, the expected frequency is
+
+$$
+N\left[\Phi\left(\frac{l_2 - \bar{x}}{s}\right) - \Phi\left(\frac{l_1 - \bar{x}}{s}\right)\right],
+$$
+
+where $\Phi(z) = P(Z \le z)$ is read from the normal table. The first class is taken from $-\infty$ and the last to $+\infty$, so that the expected frequencies add to $N$.
+
+## Exercises {.unnumbered}
+
+1. Five coins were tossed 320 times and the number of heads noted. Fit a binomial distribution.
+
+   | Heads | 0 | 1 | 2 | 3 | 4 | 5 |
+   |---|---|---|---|---|---|---|
+   | Frequency | 14 | 45 | 105 | 90 | 52 | 14 |
+
+2. In litters of 4 mice, the number of female mice was noted. Fit a binomial distribution. *(Ans. $\hat{p} = 0.466$; expected 8, 29, 38, 22, 5 to the nearest whole number.)*
+
+   | Female mice | 0 | 1 | 2 | 3 | 4 |
+   |---|---|---|---|---|---|
+   | Litters | 8 | 32 | 34 | 24 | 5 |
+
+3. Fit a Poisson distribution to the number of accidents among 235 men. *(Ans. $\hat{\lambda} = 230/235 \approx 0.98$; expected 88, 86, 43, 14, 3, 1.)*
+
+   | Accidents | 0 | 1 | 2 | 3 | 4 | 5 |
+   |---|---|---|---|---|---|---|
+   | Men | 95 | 75 | 44 | 18 | 2 | 1 |
+
+4. Fit a Poisson distribution to the deaths from horse kicks in the Prussian cavalry over 200 corps-years.
+
+   | Deaths | 0 | 1 | 2 | 3 | 4 |
+   |---|---|---|---|---|---|
+   | Frequency | 109 | 65 | 22 | 3 | 1 |

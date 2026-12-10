@@ -1,0 +1,120 @@
+# The Gamma Distribution {#sec-gamma}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| 10 | Gamma distribution | [Watch video](https://drive.google.com/file/d/1JDZGo-ERi9iw5TBymlcs85ZMiwfNSwAT/view) | [Slides (PDF)](https://drive.google.com/file/d/1iZVpEognWWdByc3qCTdP56b1qiGkz986/view) |
+
+::: {.content-visible when-format="html"}
+**Video 10: Gamma distribution**
+
+<iframe src="https://drive.google.com/file/d/1JDZGo-ERi9iw5TBymlcs85ZMiwfNSwAT/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+## The gamma function
+
+For $p > 0$, the **gamma function** is
+
+$$
+\Gamma(p) = \int_0^\infty e^{-x}x^{p-1}\,dx .
+$$
+
+Its key properties:
+
+1. $\Gamma(p+1) = p\,\Gamma(p)$ (integration by parts);
+2. $\Gamma(1) = 1$, so $\Gamma(n) = (n-1)!$ for a positive integer $n$;
+3. $\Gamma\left(\frac12\right) = \sqrt{\pi}$;
+4. substituting $x = my$, for $m > 0$,
+$$
+\int_0^\infty e^{-mx}x^{p-1}\,dx = \frac{\Gamma(p)}{m^p}. \tag{G}
+$$
+
+Formula (G) is used for almost every integral in this chapter.
+
+## Definition
+
+::: {.callout-note}
+## Definition
+A continuous random variable $X$ has a **gamma distribution** with parameters $m > 0$ and $p > 0$ if
+
+$$
+f(x) = \frac{m^p}{\Gamma(p)}\,e^{-mx}x^{p-1}, \qquad x > 0,
+$$
+
+and $0$ otherwise. We write $X \sim G(m, p)$. Here $p$ is the *shape* parameter and $m$ the *scale* (rate) parameter.
+:::
+
+By (G), $\int_0^\infty f(x)\,dx = \dfrac{m^p}{\Gamma(p)}\cdot\dfrac{\Gamma(p)}{m^p} = 1$.
+
+When $m = 1$, $f(x) = \dfrac{e^{-x}x^{p-1}}{\Gamma(p)}$; this is the **standard gamma** distribution with parameter $p$, written $\gamma(p)$.
+
+**Relation with the exponential distribution.** Putting $p = 1$, $f(x) = me^{-mx}$, $x > 0$: the exponential distribution (@sec-exponential) is the gamma distribution with $p = 1$.
+
+## Mean and variance
+
+$$
+E(X) = \frac{m^p}{\Gamma(p)}\int_0^\infty e^{-mx}x^{(p+1)-1}\,dx = \frac{m^p}{\Gamma(p)}\cdot\frac{\Gamma(p+1)}{m^{p+1}} = \frac{m^p}{\Gamma(p)}\cdot\frac{p\,\Gamma(p)}{m^{p+1}} = \frac{p}{m}.
+$$
+
+$$
+E(X^2) = \frac{m^p}{\Gamma(p)}\cdot\frac{\Gamma(p+2)}{m^{p+2}} = \frac{(p+1)p}{m^2}, \qquad
+V(X) = \frac{p^2+p}{m^2} - \frac{p^2}{m^2} = \frac{p}{m^2}.
+$$
+
+## Moment generating function
+
+For $t < m$,
+
+$$
+M_X(t) = \frac{m^p}{\Gamma(p)}\int_0^\infty e^{-(m-t)x}x^{p-1}\,dx = \frac{m^p}{\Gamma(p)}\cdot\frac{\Gamma(p)}{(m-t)^p} = \left(\frac{m}{m-t}\right)^p = \left(1 - \frac{t}{m}\right)^{-p}.
+$$
+
+**Moments from the MGF.** $M_X'(t) = \dfrac{p}{m}\left(1 - \dfrac{t}{m}\right)^{-p-1}$ and $M_X''(t) = \dfrac{p(p+1)}{m^2}\left(1 - \dfrac{t}{m}\right)^{-p-2}$, so $\mu_1' = p/m$ and $\mu_2' = p(p+1)/m^2$, as above.
+
+## Additive property
+
+::: {.callout-note}
+## Theorem
+If $X_1, \ldots, X_k$ are independent with $X_i \sim G(m, p_i)$ (same $m$), then $\sum X_i \sim G\left(m, \sum p_i\right)$.
+:::
+
+**Proof.** $M_{\sum X_i}(t) = \prod_i\left(1 - \frac{t}{m}\right)^{-p_i} = \left(1 - \frac{t}{m}\right)^{-\sum p_i}$, the MGF of $G(m, \sum p_i)$. $\blacksquare$
+
+## Worked examples
+
+**Example 9.1.** Evaluate $\int_0^\infty e^{-2x}x^4\,dx$.
+
+*Solution.* By (G) with $m = 2$, $p = 5$: $\dfrac{\Gamma(5)}{2^5} = \dfrac{24}{32} = \dfrac34$.
+
+**Example 9.2.** If $X_1, \ldots, X_n$ are independent exponential variables with parameter $\lambda$, find the distribution of $Y = \sum X_i$.
+
+*Solution.* Each $M_{X_i}(t) = \left(1 - \frac{t}{\lambda}\right)^{-1}$, so $M_Y(t) = \left(1 - \frac{t}{\lambda}\right)^{-n}$, the MGF of $G(\lambda, n)$:
+
+$$
+f(y) = \frac{\lambda^n}{\Gamma(n)}\,e^{-\lambda y}y^{n-1}, \qquad y > 0.
+$$
+
+**Example 9.3.** $X \sim G(2, 3)$. Find its mean, variance and MGF.
+
+*Solution.* Mean $= 3/2$, variance $= 3/4$, MGF $= (1 - t/2)^{-3}$, $t < 2$.
+
+## Exercises {.unnumbered}
+
+**Review questions**
+
+1. Define gamma distribution.
+2. Define gamma distribution and its relation with the exponential distribution.
+3. Write down the PDF of a gamma random variable and the expression for the mean.
+4. Obtain the mean and variance of gamma distribution.
+5. Derive the mean and MGF of gamma distribution.
+
+**Problems**
+
+6. Show that $\Gamma(p+1) = p\Gamma(p)$, and hence that $\Gamma(n) = (n-1)!$.
+7. Use $\Gamma\left(\frac12\right) = \sqrt{\pi}$ to find $\Gamma\left(\frac52\right)$. *(Ans. $\frac34\sqrt{\pi}$.)*
+8. For a gamma distribution the mean is 4 and the variance is 8. Find $m$ and $p$. *(Ans. $m = \frac12$, $p = 2$.)*

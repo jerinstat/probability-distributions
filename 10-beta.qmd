@@ -1,0 +1,167 @@
+# Beta Distributions {#sec-beta}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| 11 | Beta distribution | [Watch video](https://drive.google.com/file/d/1BkqMCEGTCii426dEJNdaDEP7QMhpFo2k/view) | [Slides (PDF)](https://drive.google.com/file/d/1cy-A2WoNwzztwIcFgIqv_ktI5mnZVZIS/view) |
+
+::: {.content-visible when-format="html"}
+**Video 11: Beta distribution**
+
+<iframe src="https://drive.google.com/file/d/1BkqMCEGTCii426dEJNdaDEP7QMhpFo2k/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+## The beta function
+
+For $m, n > 0$, the **beta function** is
+
+$$
+B(m, n) = \int_0^1 x^{m-1}(1-x)^{n-1}\,dx = \frac{\Gamma(m)\Gamma(n)}{\Gamma(m+n)} .
+$$
+
+It is symmetric, $B(m, n) = B(n, m)$, and it also has the form
+
+$$
+B(m, n) = \int_0^\infty \frac{x^{m-1}}{(1+x)^{m+n}}\,dx .
+$$
+
+## Beta distribution of the first kind
+
+::: {.callout-note}
+## Definition
+A continuous random variable $X$ has a **beta distribution of the first kind** with parameters $m > 0$, $n > 0$ if
+
+$$
+f(x) = \frac{1}{B(m, n)}\,x^{m-1}(1-x)^{n-1}, \qquad 0 < x < 1,
+$$
+
+and $0$ otherwise. We write $X \sim \beta_1(m, n)$.
+:::
+
+With $m = n = 1$ it reduces to the rectangular distribution on $(0, 1)$. The shape of the curve depends on $m$ and $n$: symmetric when $m = n$, and skewed otherwise. It is the usual model for a random proportion.
+
+**Mean.**
+$$
+E(X) = \frac{1}{B(m,n)}\int_0^1 x^{(m+1)-1}(1-x)^{n-1}\,dx = \frac{B(m+1, n)}{B(m, n)} = \frac{\Gamma(m+1)\Gamma(n)}{\Gamma(m+n+1)}\cdot\frac{\Gamma(m+n)}{\Gamma(m)\Gamma(n)} = \frac{m}{m+n}.
+$$
+
+**Variance.**
+$$
+E(X^2) = \frac{B(m+2, n)}{B(m, n)} = \frac{m(m+1)}{(m+n)(m+n+1)}, \qquad
+V(X) = \frac{m(m+1)}{(m+n)(m+n+1)} - \frac{m^2}{(m+n)^2} = \frac{mn}{(m+n)^2(m+n+1)}.
+$$
+
+In general, $\mu_r' = \dfrac{B(m+r, n)}{B(m, n)} = \dfrac{m(m+1)\cdots(m+r-1)}{(m+n)(m+n+1)\cdots(m+n+r-1)}$.
+
+**MGF.** The beta distribution has no MGF in closed form. Expanding $e^{tx} = \sum_r t^rx^r/r!$ and integrating term by term,
+
+$$
+M_X(t) = \sum_{r=0}^{\infty}\frac{t^r}{r!}\,\mu_r' = 1 + \sum_{r=1}^{\infty}\frac{t^r}{r!}\prod_{j=0}^{r-1}\frac{m+j}{m+n+j}.
+$$
+
+The coefficient of $t$ gives the mean $\dfrac{m}{m+n}$ again. In practice, beta moments are found directly from the beta integral.
+
+## Beta distribution of the second kind
+
+::: {.callout-note}
+## Definition
+A continuous random variable $X$ has a **beta distribution of the second kind** with parameters $m > 0$, $n > 0$ if
+
+$$
+f(x) = \frac{1}{B(m, n)}\cdot\frac{x^{m-1}}{(1+x)^{m+n}}, \qquad 0 < x < \infty,
+$$
+
+and $0$ otherwise. We write $X \sim \beta_2(m, n)$.
+:::
+
+**Mean** (for $n > 1$):
+$$
+E(X) = \frac{1}{B(m,n)}\int_0^\infty\frac{x^{(m+1)-1}}{(1+x)^{(m+1)+(n-1)}}\,dx = \frac{B(m+1, n-1)}{B(m, n)} = \frac{m\,\Gamma(m)\,\Gamma(n-1)}{\Gamma(m)\,(n-1)\Gamma(n-1)} = \frac{m}{n-1}.
+$$
+
+**Variance** (for $n > 2$): $E(X^2) = \dfrac{B(m+2, n-2)}{B(m,n)} = \dfrac{m(m+1)}{(n-1)(n-2)}$, and
+
+$$
+V(X) = \frac{m(m+1)}{(n-1)(n-2)} - \frac{m^2}{(n-1)^2} = \frac{m(m+n-1)}{(n-1)^2(n-2)}.
+$$
+
+**Link between the two kinds.** If $X \sim \beta_2(m, n)$, then $Y = \dfrac{X}{1+X} \sim \beta_1(m, n)$, and $\dfrac{1}{1+X} = 1 - Y \sim \beta_1(n, m)$.
+
+*Proof.* $x = \dfrac{y}{1-y}$, $\dfrac{dx}{dy} = \dfrac{1}{(1-y)^2}$ and $1 + x = \dfrac{1}{1-y}$. So
+
+$$
+g(y) = \frac{1}{B(m,n)}\left(\frac{y}{1-y}\right)^{m-1}(1-y)^{m+n}\cdot\frac{1}{(1-y)^2} = \frac{1}{B(m,n)}\,y^{m-1}(1-y)^{n-1}, \quad 0 < y < 1. \qquad\blacksquare
+$$
+
+## Relationship between gamma and beta distributions
+
+::: {.callout-note}
+## Theorem
+Let $X \sim \gamma(l)$ and $Y \sim \gamma(k)$ be independent standard gamma variables. Then
+
+1. $U = \dfrac{X}{X+Y} \sim \beta_1(l, k)$;
+2. $V = \dfrac{X}{Y} \sim \beta_2(l, k)$;
+3. $X + Y \sim \gamma(l + k)$, and it is independent of $U$.
+:::
+
+**Proof.** The joint pdf of $X$ and $Y$ is
+
+$$
+f(x, y) = \frac{1}{\Gamma(l)\Gamma(k)}\,e^{-(x+y)}x^{l-1}y^{k-1}, \qquad x, y > 0.
+$$
+
+Put $u = \dfrac{x}{x+y}$ and $w = x + y$, so that $x = uw$, $y = w(1-u)$, with $0 < u < 1$, $w > 0$. The Jacobian is
+
+$$
+J = \begin{vmatrix} \partial x/\partial u & \partial x/\partial w \\ \partial y/\partial u & \partial y/\partial w \end{vmatrix} = \begin{vmatrix} w & u \\ -w & 1-u \end{vmatrix} = w(1-u) + uw = w .
+$$
+
+Hence the joint pdf of $U$ and $W$ is
+
+$$
+g(u, w) = \frac{1}{\Gamma(l)\Gamma(k)}\,e^{-w}(uw)^{l-1}\{w(1-u)\}^{k-1}\,w
+= \left[\frac{u^{l-1}(1-u)^{k-1}}{B(l, k)}\right]\left[\frac{e^{-w}w^{l+k-1}}{\Gamma(l+k)}\right],
+$$
+
+using $\Gamma(l)\Gamma(k) = B(l,k)\Gamma(l+k)$. The joint pdf factorises, so $U$ and $W$ are independent, $U \sim \beta_1(l, k)$ and $W = X + Y \sim \gamma(l+k)$. This proves (1) and (3).
+
+For (2), $V = \dfrac{X}{Y} = \dfrac{U}{1-U}$. By the link between the two kinds of beta distribution (with $Y = U$), $V \sim \beta_2(l, k)$. $\blacksquare$
+
+The same results hold for $X \sim G(m, l)$ and $Y \sim G(m, k)$ with a common $m$, since $m$ cancels in the ratios.
+
+## Worked examples
+
+**Example 10.1.** $X \sim \beta_1(2, 3)$. Find its mean and variance, and $P(X < \frac12)$.
+
+*Solution.* Mean $= 2/5 = 0.4$; variance $= \dfrac{6}{25 \times 6} = 0.04$. $B(2,3) = \dfrac{1!\,2!}{4!} = \dfrac{1}{12}$, so $f(x) = 12x(1-x)^2$ and
+
+$$
+P\left(X < \tfrac12\right) = 12\int_0^{1/2}(x - 2x^2 + x^3)\,dx = 12\left(\tfrac18 - \tfrac{1}{12} + \tfrac{1}{64}\right) = \tfrac{11}{16}.
+$$
+
+**Example 10.2.** $X \sim \beta_2(3, 4)$. Find its mean and variance.
+
+*Solution.* Mean $= 3/(4-1) = 1$; variance $= \dfrac{3(3+4-1)}{3^2 \times 2} = \dfrac{18}{18} = 1$.
+
+## Exercises {.unnumbered}
+
+**Review questions**
+
+1. Define beta distribution.
+2. Define beta distribution of the first kind.
+3. Define beta distribution of the second kind.
+4. Write down the expression for the PDF of beta distribution of the first and second kind.
+5. Obtain the mean and variance of beta distribution.
+6. Derive the mean and MGF of beta distribution.
+7. Establish the relationship between gamma and beta distributions.
+
+**Problems**
+
+8. Show that $\beta_1(1, 1)$ is the rectangular distribution on $(0, 1)$.
+9. If $X \sim \beta_1(m, n)$, show that $1 - X \sim \beta_1(n, m)$.
+10. If $X$ and $Y$ are independent exponential variables with the same parameter, show that $X/(X+Y)$ is uniform on $(0, 1)$.

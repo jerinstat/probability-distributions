@@ -1,0 +1,116 @@
+# Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions {#sec-other}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| 14 | Lognormal, Pareto, Cauchy, Weibull and Laplace | [Watch video](https://drive.google.com/file/d/1sFxGgsGHmCcvE3peefjv6yvUDx1A9L6W/view) | [Slides (PDF)](https://drive.google.com/file/d/1k8PT-xQKdtPLhCjN8vhttqo2R7jtvg9j/view) |
+
+::: {.content-visible when-format="html"}
+**Video 14: Lognormal, Pareto, Cauchy, Weibull and Laplace**
+
+<iframe src="https://drive.google.com/file/d/1sFxGgsGHmCcvE3peefjv6yvUDx1A9L6W/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+The syllabus requires only the definitions of these distributions. Their main properties are listed for reference.
+
+## Lognormal distribution
+
+::: {.callout-note}
+## Definition
+A positive random variable $X$ has a **lognormal distribution** with parameters $\mu$ and $\sigma^2$ if $Y = \log_e X$ is normal with mean $\mu$ and variance $\sigma^2$. Its pdf is
+
+$$
+f(x) = \frac{1}{x\sigma\sqrt{2\pi}}\,e^{-\frac{1}{2\sigma^2}(\log x - \mu)^2}, \qquad 0 < x < \infty;\ -\infty < \mu < \infty,\ \sigma > 0 .
+$$
+
+We write $X \sim \Lambda(\mu, \sigma^2)$.
+:::
+
+The pdf follows from the normal pdf of $Y = \log X$, since $dy = dx/x$.
+
+**Properties.** Since $X = e^Y$, $\mu_r' = E(e^{rY}) = M_Y(r) = e^{r\mu + r^2\sigma^2/2}$. Hence
+
+$$
+\text{mean} = e^{\mu + \sigma^2/2}, \qquad \text{median} = e^{\mu}, \qquad \text{variance} = e^{2\mu + \sigma^2}\left(e^{\sigma^2} - 1\right), \qquad \text{CV} = \sqrt{e^{\sigma^2} - 1}.
+$$
+
+If $X \sim \Lambda(\mu, \sigma^2)$ then $1/X \sim \Lambda(-\mu, \sigma^2)$, and the product of independent lognormal variables is lognormal. The distribution is positively skewed and is used to model incomes, the sizes of particles, the strength of received radio signals and many quantities in actuarial science.
+
+## Pareto distribution
+
+::: {.callout-note}
+## Definition
+A random variable $X$ has a **Pareto distribution** with parameters $x_0 > 0$ and $\theta > 0$ if
+
+$$
+f(x) = \frac{\theta}{x_0}\left(\frac{x_0}{x}\right)^{\theta+1}, \qquad x \ge x_0,
+$$
+
+and $0$ otherwise.
+:::
+
+**Properties.** Mean $= \dfrac{\theta x_0}{\theta - 1}$ for $\theta > 1$; variance $= \dfrac{\theta x_0^2}{\theta - 2} - \left(\dfrac{\theta x_0}{\theta - 1}\right)^2$ for $\theta > 2$. The MGF does not exist. It is used to model the distribution of incomes above a given level $x_0$.
+
+## Cauchy distribution
+
+::: {.callout-note}
+## Definition
+A continuous random variable $X$ has a **Cauchy distribution** with parameters $\alpha$ and $\beta$ if
+
+$$
+f(x) = \frac{1}{\pi\beta\left\{1 + \left(\frac{x-\alpha}{\beta}\right)^2\right\}}, \qquad -\infty < x < \infty;\ -\infty < \alpha < \infty,\ \beta > 0 .
+$$
+
+We write $X \sim C(\alpha, \beta)$. The **standard Cauchy** distribution, $C(0, 1)$, has $f(x) = \dfrac{1}{\pi(1+x^2)}$.
+:::
+
+**Properties.**
+
+1. The curve is symmetric and unimodal, with its maximum at $x = \alpha$, which is also the median.
+2. The **mean does not exist**: $\int |x| f(x)\,dx$ diverges. Hence the variance and higher moments do not exist either.
+3. The MGF does not exist. The characteristic function is $e^{i\alpha t - \beta|t|}$.
+4. If $X$ and $Y$ are independent standard normal variables, $X/Y$ has the standard Cauchy distribution.
+
+## Weibull distribution
+
+::: {.callout-note}
+## Definition
+A continuous random variable $X$ has a **Weibull distribution** with shape parameter $c > 0$ and scale parameter $\alpha > 0$ if
+
+$$
+f(x) = \frac{c}{\alpha}\left(\frac{x}{\alpha}\right)^{c-1}e^{-(x/\alpha)^c}, \qquad x > 0,
+$$
+
+and $0$ otherwise.
+:::
+
+**Properties.** The distribution function is $F(x) = 1 - e^{-(x/\alpha)^c}$, $x > 0$. The mean is $\alpha\,\Gamma\left(1 + \frac1c\right)$ and the variance is $\alpha^2\left[\Gamma\left(1 + \frac2c\right) - \Gamma^2\left(1 + \frac1c\right)\right]$. With $c = 1$ it reduces to the exponential distribution with mean $\alpha$. It is widely used in reliability and life testing, because by changing $c$ it can describe failure rates that decrease ($c < 1$), stay constant ($c = 1$) or increase ($c > 1$) with age.
+
+## Laplace distribution
+
+::: {.callout-note}
+## Definition
+A continuous random variable $X$ has a **Laplace** (or **double exponential**) distribution with parameters $\mu$ and $b > 0$ if
+
+$$
+f(x) = \frac{1}{2b}\,e^{-|x-\mu|/b}, \qquad -\infty < x < \infty .
+$$
+:::
+
+**Properties.** The curve is symmetric about $\mu$, which is its mean, median and mode; it has a sharp peak at $\mu$. The variance is $2b^2$, the MGF is $\dfrac{e^{\mu t}}{1 - b^2t^2}$ for $|t| < 1/b$, and $\beta_2 = 6$, so it is leptokurtic. It is two exponential distributions placed back to back, one on each side of $\mu$.
+
+## Exercises {.unnumbered}
+
+1. Define lognormal distribution.
+2. Define Pareto distribution.
+3. Define Cauchy distribution.
+4. Define Weibull distribution.
+5. Define Laplace distribution.
+6. If $X \sim \Lambda(\mu, \sigma^2)$, show that $E(X) = e^{\mu + \sigma^2/2}$.
+7. Show that the Weibull distribution with $c = 1$ is the exponential distribution.
+8. Show that the mean of the Cauchy distribution does not exist.

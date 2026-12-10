@@ -1,0 +1,116 @@
+# The Exponential Distribution {#sec-exponential}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| 09 | Exponential distribution | [Watch video](https://drive.google.com/file/d/1mzZyMx-9lbYxkTGby-TMN-Mp2sUNJAxn/view) | [Slides (PDF)](https://drive.google.com/file/d/11ygTgTu8JkK2Dpzo6DQN9rA56AF-T_8r/view) |
+
+::: {.content-visible when-format="html"}
+**Video 09: Exponential distribution**
+
+<iframe src="https://drive.google.com/file/d/1mzZyMx-9lbYxkTGby-TMN-Mp2sUNJAxn/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+## Definition
+
+::: {.callout-note}
+## Definition
+A continuous random variable $X$ has an **exponential distribution** with parameter $\theta$ if
+
+$$
+f(x) = \theta e^{-\theta x}, \qquad x > 0,\ \theta > 0,
+$$
+
+and $0$ otherwise.
+:::
+
+$f$ is a pdf since $\int_0^\infty \theta e^{-\theta x}\,dx = \left[-e^{-\theta x}\right]_0^\infty = 1$. The distribution function and the tail are
+
+$$
+F(x) = 1 - e^{-\theta x}, \qquad P(X > x) = e^{-\theta x}, \qquad x > 0 .
+$$
+
+The exponential distribution is the standard model for **waiting times and lifetimes**: the time between successive arrivals of customers, the life of an electronic component, the time until the next telephone call. It is used widely in reliability theory and queuing theory. If events occur according to a Poisson process at rate $\theta$ per unit time, the waiting time between events is exponential with parameter $\theta$.
+
+## Mean and variance
+
+We use the gamma integral $\int_0^\infty e^{-\theta x}x^{n-1}\,dx = \dfrac{\Gamma(n)}{\theta^n}$ (@sec-gamma), with $\Gamma(n) = (n-1)!$ for a positive integer $n$.
+
+$$
+E(X) = \int_0^\infty x\,\theta e^{-\theta x}\,dx = \theta\int_0^\infty e^{-\theta x}x^{2-1}\,dx = \theta\cdot\frac{\Gamma(2)}{\theta^2} = \frac{1}{\theta}.
+$$
+
+$$
+E(X^2) = \theta\int_0^\infty e^{-\theta x}x^{3-1}\,dx = \theta\cdot\frac{\Gamma(3)}{\theta^3} = \frac{2}{\theta^2}, \qquad
+V(X) = \frac{2}{\theta^2} - \frac{1}{\theta^2} = \frac{1}{\theta^2}.
+$$
+
+So the mean and the standard deviation are equal, both $1/\theta$.
+
+## Moment generating function
+
+For $t < \theta$,
+
+$$
+M_X(t) = \int_0^\infty e^{tx}\theta e^{-\theta x}\,dx = \theta\int_0^\infty e^{-(\theta-t)x}\,dx = \theta\left[\frac{e^{-(\theta-t)x}}{-(\theta-t)}\right]_0^\infty = \frac{\theta}{\theta - t} = \left(1 - \frac{t}{\theta}\right)^{-1}.
+$$
+
+**Moments from the MGF.** Expanding, $\left(1 - \frac{t}{\theta}\right)^{-1} = \sum_{r=0}^{\infty}\left(\frac{t}{\theta}\right)^r$. The coefficient of $t^r/r!$ is $\mu_r' = \dfrac{r!}{\theta^r}$. So $\mu_1' = 1/\theta$, $\mu_2' = 2/\theta^2$, as before.
+
+## Memoryless property
+
+::: {.callout-note}
+## Theorem
+If $X$ is exponential with parameter $\theta$, then for any $a, b > 0$,
+
+$$
+P(X > a + b \mid X > a) = P(X > b).
+$$
+:::
+
+**Proof.** Since $\{X > a+b\} \subset \{X > a\}$,
+
+$$
+P(X > a+b \mid X > a) = \frac{P(X > a+b)}{P(X > a)} = \frac{e^{-\theta(a+b)}}{e^{-\theta a}} = e^{-\theta b} = P(X > b). \qquad\blacksquare
+$$
+
+**Meaning.** If a component has already worked for $a$ hours, the chance that it works for $b$ more hours is the same as for a new component. The component does not "age". The exponential distribution inherits this property from its discrete analogue, the geometric distribution (@sec-geometric), and it is the only continuous distribution with this property.
+
+## Relation with the gamma distribution
+
+The exponential distribution is the gamma distribution (@sec-gamma) with shape parameter $p = 1$ and $m = \theta$. Conversely, the sum of $n$ independent exponential variables with the same $\theta$ has a gamma distribution with parameters $\theta$ and $n$ (Example 9.2).
+
+## Worked examples
+
+**Example 8.1.** On average, 20 customers arrive at a shop every hour. Assuming exponential times between arrivals, find the probability that (a) the next customer arrives within 5 minutes, (b) no customer arrives during the next 10 minutes.
+
+*Solution.* Working in minutes, the arrival rate is $20/60 = 1/3$ per minute, so the waiting time $X$ is exponential with $\theta = \frac13$ (mean 3 minutes): $f(x) = \frac13 e^{-x/3}$.
+
+(a) $P(X < 5) = 1 - e^{-5/3} = 1 - 0.1889 = 0.8111$.
+(b) $P(X > 10) = e^{-10/3} = 0.0357$.
+
+**Example 8.2.** The life of a bulb is exponential with mean 1000 hours. Find the probability that a bulb lasts more than 1500 hours, given that it has already lasted 500 hours.
+
+*Solution.* By the memoryless property, this equals $P(X > 1000) = e^{-1000/1000} = e^{-1} = 0.3679$.
+
+## Exercises {.unnumbered}
+
+**Review questions**
+
+1. Define exponential distribution.
+2. State the memoryless property of exponential distribution.
+3. Derive the mean and MGF of exponential distribution.
+4. Obtain the mean and variance of exponential distribution.
+5. Prove the memoryless property of exponential distribution.
+6. State and prove the memoryless property of exponential distribution.
+
+**Problems**
+
+7. Find the median of the exponential distribution with parameter $\theta$. *(Ans. $\log 2/\theta$.)*
+8. If $X$ is exponential with mean 4, find $P(X > 6)$ and $P(2 < X < 6)$. *(Ans. $e^{-1.5} = 0.2231$; $e^{-0.5} - e^{-1.5} = 0.3834$.)*
+9. Show that for the exponential distribution, $\mu_r' = r!/\theta^r$.

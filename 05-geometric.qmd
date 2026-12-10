@@ -1,0 +1,198 @@
+# The Geometric Distribution {#sec-geometric}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| 06 | Geometric distribution | [Watch video](https://drive.google.com/file/d/11rWyiiIvqlNrjsDZUP3y37LbfyrzDTFd/view) | [Slides (PDF)](https://drive.google.com/file/d/1jGOnhGTnEsrCvr5_LPFnMnv-XO_CyZwf/view) |
+
+::: {.content-visible when-format="html"}
+**Video 06: Geometric distribution**
+
+<iframe src="https://drive.google.com/file/d/11rWyiiIvqlNrjsDZUP3y37LbfyrzDTFd/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+## Origin and definition
+
+Consider a sequence of Bernoulli trials with probability of success $p$ and failure $q = 1-p$. Let $X$ be the **number of failures before the first success**. Then $X = x$ means the first $x$ trials are failures and trial $x+1$ is a success, so
+
+$$
+P(X = x) = \underbrace{q \cdot q \cdots q}_{x} \cdot p = q^x p, \qquad x = 0, 1, 2, \ldots
+$$
+
+::: {.callout-note}
+## Definition
+A random variable $X$ has a **geometric distribution** with parameter $p$ if
+
+$$
+f(x) = P(X = x) = q^x p, \qquad x = 0, 1, 2, \ldots;\quad 0 < p < 1,\ q = 1 - p,
+$$
+
+and $0$ otherwise.
+:::
+
+The name comes from the probabilities $p, qp, q^2p, \ldots$, which are the terms of a geometric series. Their sum is
+
+$$
+\sum_{x=0}^{\infty} q^x p = p(1 + q + q^2 + \cdots) = \frac{p}{1-q} = \frac{p}{p} = 1 .
+$$
+
+Since each probability is $q$ times the previous one and $q < 1$, the probabilities decrease steadily. Hence **the mode of the geometric distribution is $0$**.
+
+The geometric distribution is a *discrete waiting-time* distribution: it tells how long (in failures) we wait for a success. It is the discrete analogue of the exponential distribution (@sec-exponential).
+
+## Mean and variance
+
+We use the expansions, valid for $|q| < 1$,
+
+$$
+(1-q)^{-2} = 1 + 2q + 3q^2 + 4q^3 + \cdots, \qquad
+(1-q)^{-3} = 1 + 3q + 6q^2 + 10q^3 + \cdots
+$$
+
+**Mean.**
+$$
+E(X) = \sum_{x=0}^{\infty} x q^x p = p(q + 2q^2 + 3q^3 + \cdots) = pq(1 + 2q + 3q^2 + \cdots) = pq(1-q)^{-2} = \frac{pq}{p^2} = \frac{q}{p}.
+$$
+
+**Second raw moment.** Write $x^2 = x(x-1) + x$:
+
+$$
+\begin{aligned}
+E[X(X-1)] &= \sum_{x=2}^{\infty} x(x-1) q^x p = p\,(2\cdot1\,q^2 + 3\cdot2\,q^3 + 4\cdot3\,q^4 + \cdots) \\
+          &= 2pq^2(1 + 3q + 6q^2 + \cdots) = 2pq^2(1-q)^{-3} = \frac{2pq^2}{p^3} = \frac{2q^2}{p^2},
+\end{aligned}
+$$
+
+$$
+E(X^2) = \frac{2q^2}{p^2} + \frac{q}{p}.
+$$
+
+**Variance.**
+$$
+V(X) = \frac{2q^2}{p^2} + \frac{q}{p} - \frac{q^2}{p^2} = \frac{q^2}{p^2} + \frac{q}{p} = \frac{q^2 + pq}{p^2} = \frac{q(q+p)}{p^2} = \frac{q}{p^2}.
+$$
+
+Since $p < 1$, $V(X) = \dfrac{q}{p^2} > \dfrac{q}{p} = E(X)$: **the variance exceeds the mean**.
+
+## Moment generating function
+
+$$
+M_X(t) = \sum_{x=0}^{\infty} e^{tx} q^x p = p\sum_{x=0}^{\infty}(qe^t)^x = p\left[1 + qe^t + (qe^t)^2 + \cdots\right] = \frac{p}{1 - qe^t}, \qquad qe^t < 1 .
+$$
+
+**Moments from the MGF.** $M_X(t) = p(1-qe^t)^{-1}$, so
+
+$$
+M_X'(t) = pqe^t(1-qe^t)^{-2}, \qquad M_X'(0) = \frac{pq}{p^2} = \frac{q}{p},
+$$
+
+$$
+M_X''(t) = pqe^t(1-qe^t)^{-2} + 2pq^2e^{2t}(1-qe^t)^{-3}, \qquad M_X''(0) = \frac{q}{p} + \frac{2q^2}{p^2},
+$$
+
+agreeing with the results above.
+
+## The other form of the geometric distribution
+
+Some authors count the **number of trials up to and including the first success**, $Y = X + 1$, taking values $1, 2, 3, \ldots$:
+
+$$
+P(Y = y) = q^{y-1}p, \qquad y = 1, 2, 3, \ldots
+$$
+
+Then $E(Y) = E(X) + 1 = \dfrac{q}{p} + 1 = \dfrac{1}{p}$, $V(Y) = V(X) = \dfrac{q}{p^2}$, and $M_Y(t) = e^t M_X(t) = \dfrac{pe^t}{1 - qe^t}$.
+
+Always read a problem carefully to see which form is meant.
+
+## Lack of memory property
+
+::: {.callout-note}
+## Theorem (lack of memory)
+If $X$ has the geometric distribution $q^x p$, $x = 0, 1, 2, \ldots$, then for all $s, t = 0, 1, 2, \ldots$
+
+$$
+P(X \ge s + t \mid X \ge s) = P(X \ge t).
+$$
+:::
+
+**Meaning.** Suppose we are waiting for a success and $s$ failures have already occurred. The probability of waiting at least $t$ more is the same as if we were starting afresh. The process does not "remember" the failures already seen. For example, a gambler who has lost ten times in a row is no more likely to win the next game than at the start.
+
+**Proof.** First, the tail probability:
+
+$$
+P(X \ge k) = \sum_{x=k}^{\infty} q^x p = pq^k(1 + q + q^2 + \cdots) = \frac{pq^k}{1-q} = q^k .
+$$
+
+Since the event $\{X \ge s+t\}$ is contained in $\{X \ge s\}$,
+
+$$
+P(X \ge s+t \mid X \ge s) = \frac{P(X \ge s+t)}{P(X \ge s)} = \frac{q^{s+t}}{q^s} = q^t = P(X \ge t). \qquad\blacksquare
+$$
+
+**Converse.** The geometric distribution is the *only* distribution on $0, 1, 2, \ldots$ with this property. If $P(X \ge k+1 \mid X \ge k) = P(X \ge 1)$ for every $k$, write $c = P(X \ge 1)$; then $P(X \ge k) = c^k$ and $P(X = k) = c^k - c^{k+1} = c^k(1-c)$, which is geometric with $q = c$.
+
+## Properties
+
+1. $f(x) = q^xp$, $x = 0, 1, 2, \ldots$; the probabilities form a geometric series.
+2. Mean $= q/p$, variance $= q/p^2$; the variance exceeds the mean.
+3. MGF $= p/(1 - qe^t)$.
+4. The mode is $0$.
+5. It has the lack of memory property, and it is the only discrete distribution that has it.
+6. It is the negative binomial distribution with $k = 1$ (@sec-negbin).
+
+## Worked examples
+
+**Example 5.1.** Let $X$ and $Y$ be independent, each with the geometric distribution $q^kp$, $k = 0, 1, 2, \ldots$ Show that the conditional distribution of $X$ given $X + Y = n$ is uniform.
+
+*Solution.* For $x = 0, 1, \ldots, n$,
+
+$$
+P(X = x \mid X+Y = n) = \frac{P(X = x,\ Y = n-x)}{P(X+Y = n)} = \frac{P(X=x)\,P(Y=n-x)}{P(X+Y = n)}
+$$
+
+by independence. The numerator is $q^xp \cdot q^{n-x}p = q^np^2$, which does not depend on $x$. The denominator is
+
+$$
+P(X+Y=n) = \sum_{x=0}^{n} q^xp \cdot q^{n-x}p = (n+1)q^np^2 .
+$$
+
+Hence
+
+$$
+P(X = x \mid X+Y = n) = \frac{q^np^2}{(n+1)q^np^2} = \frac{1}{n+1}, \qquad x = 0, 1, \ldots, n,
+$$
+
+which is the discrete uniform distribution on the $n+1$ values $0, 1, \ldots, n$.
+
+**Example 5.2.** The probability that a student passes an examination at any attempt is $0.25$, independently. Find (a) the probability that he passes at the third attempt, and (b) the expected number of attempts needed.
+
+*Solution.* Let $Y$ be the number of attempts up to and including the first pass: $P(Y = y) = (0.75)^{y-1}(0.25)$.
+(a) $P(Y = 3) = (0.75)^2(0.25) = 0.1406$.
+(b) $E(Y) = 1/p = 4$ attempts.
+
+**Example 5.3.** A random variable has pmf $f(x) = 2^{-x}$, $x = 1, 2, 3, \ldots$ Find its MGF and hence its mean and variance.
+
+*Solution.* This is the trials form with $p = q = \frac12$. $M_X(t) = \dfrac{\frac12 e^t}{1 - \frac12 e^t} = \dfrac{e^t}{2 - e^t}$. Hence mean $= 1/p = 2$ and variance $= q/p^2 = 2$.
+
+## Exercises {.unnumbered}
+
+**Review questions**
+
+1. Define geometric distribution.
+2. Write down any three properties of geometric distribution.
+3. State the memoryless property of geometric distribution.
+4. Derive the mean and variance of geometric distribution.
+5. Derive the mean and MGF of geometric distribution.
+6. Explain and prove the memoryless property of geometric distribution.
+7. Let two independent random variables $X$ and $Y$ have the same geometric distribution. Show that the conditional distribution of $X \mid X + Y = n$ is uniform.
+
+**Problems**
+
+8. If the probability of success in each trial is $0.3$, find the expected number of trials needed for the first success. *(Ans. $1/0.3 \approx 3.33$.)*
+9. A die is thrown until a six appears. Find the probability that more than 4 throws are needed. *(Ans. $(5/6)^4 \approx 0.482$.)*
+10. For the geometric distribution $q^xp$, $x = 0, 1, 2, \ldots$, find $p$ if the mean is $3$. Find also the variance. *(Ans. $p = 0.25$, variance $12$.)*

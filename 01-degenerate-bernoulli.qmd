@@ -1,0 +1,154 @@
+# Degenerate and Bernoulli Distributions {#sec-bernoulli}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| 0A | Degenerate and Bernoulli distributions | [Watch video](https://drive.google.com/file/d/1qjK2DaeEla0wGrjRGwOB4p2kzUchQRyC/view) | [Slides (PDF)](https://drive.google.com/file/d/1e_HmbEfxqtNhP02mWHlpfSDkWGjIt7mb/view) |
+
+::: {.content-visible when-format="html"}
+**Video 0A: Degenerate and Bernoulli distributions**
+
+<iframe src="https://drive.google.com/file/d/1qjK2DaeEla0wGrjRGwOB4p2kzUchQRyC/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+A *theoretical* (or *expected*) probability distribution is one whose probabilities are given by a mathematical formula, derived from assumptions about how the data arise, rather than from observed frequencies. This module studies the most important discrete ones. We start with the two simplest.
+
+## The degenerate distribution
+
+::: {.callout-note}
+## Definition
+A random variable $X$ has a **degenerate distribution** at a point $c$ if
+
+$$
+P(X = c) = 1 ,
+$$
+
+that is, $X$ takes the single value $c$ with certainty.
+:::
+
+All the probability is concentrated at one point, so there is no randomness at all. A constant is a degenerate random variable.
+
+**Properties.**
+
+- Mean: $E(X) = c \times 1 = c$.
+- $E(X^2) = c^2$, so $V(X) = c^2 - c^2 = 0$. A degenerate distribution is the only distribution with zero variance.
+- More generally, $\mu_r' = E(X^r) = c^r$ and every central moment of order $r \ge 1$ is zero.
+- MGF: $M_X(t) = E(e^{tX}) = e^{ct}$.
+
+The distribution function is a single step:
+
+$$
+F(x) = P(X \le x) = \begin{cases} 0, & x < c \\ 1, & x \ge c. \end{cases}
+$$
+
+## Bernoulli trials
+
+Many experiments have only two outcomes of interest:
+
+- a coin is tossed and we note whether a head appears;
+- a die is rolled and we note whether the number 3 appears or not;
+- a patient is given a drug and we note whether he responds or not.
+
+Such an experiment is called a **dichotomous** experiment. By convention, the outcome of interest is called a **success** ($S$) and the other a **failure** ($F$). "Success" is only a label; the event need not be desirable.
+
+::: {.callout-note}
+## Bernoulli trials
+A sequence of trials is called a sequence of **Bernoulli trials** (or a Bernoulli process) if
+
+1. each trial has only two outcomes, success and failure;
+2. the probability of success, $p$, is the same in every trial;
+3. the trials are independent.
+
+We write $q = 1 - p$ for the probability of failure.
+:::
+
+The name honours the Swiss mathematician James Bernoulli (1654–1705).
+
+## The Bernoulli distribution
+
+In a single Bernoulli trial, let $X = 1$ if the trial is a success and $X = 0$ if it is a failure.
+
+::: {.callout-note}
+## Definition
+A discrete random variable $X$ taking the values $0$ and $1$ has a **Bernoulli distribution** with parameter $p$ if
+
+$$
+P(X = x) = p^x q^{1-x}, \qquad x = 0, 1;\quad 0 < p < 1,\ q = 1 - p ,
+$$
+
+and $0$ otherwise. That is, $P(X=1) = p$ and $P(X=0) = q$.
+:::
+
+The Bernoulli distribution is also called the **point binomial distribution**, because it is the binomial distribution with $n = 1$ (@sec-binomial).
+
+**Total probability.** $\sum_x P(X=x) = q + p = 1$.
+
+**Raw moments.** Since $X$ takes only the values $0$ and $1$, $X^r = X$ for every $r \ge 1$. Hence
+
+$$
+\mu_r' = E(X^r) = 0^r \cdot q + 1^r \cdot p = p, \qquad r = 1, 2, 3, \ldots
+$$
+
+**Mean and variance.**
+
+$$
+E(X) = p, \qquad V(X) = E(X^2) - [E(X)]^2 = p - p^2 = p(1-p) = pq .
+$$
+
+**Third and fourth central moments.** Using $\mu_1' = \mu_2' = \mu_3' = \mu_4' = p$,
+
+$$
+\mu_3 = p - 3p\cdot p + 2p^3 = p(1-p)(1-2p) = pq(q-p),
+$$
+
+$$
+\mu_4 = p - 4p^2 + 6p^3 - 3p^4 = pq(1 - 3pq).
+$$
+
+**MGF.**
+
+$$
+M_X(t) = E(e^{tX}) = e^{0}\, q + e^{t}\, p = q + pe^{t}.
+$$
+
+::: {.callout-important}
+## Remember
+For the Bernoulli distribution: mean $= p$, variance $= pq$, MGF $= q + pe^t$. The variance $pq$ is largest, equal to $1/4$, when $p = q = 1/2$.
+:::
+
+## Link to the binomial distribution
+
+If $X_1, X_2, \ldots, X_n$ are independent Bernoulli variables with the same $p$, their sum
+
+$$
+X = X_1 + X_2 + \cdots + X_n
+$$
+
+counts the number of successes in $n$ Bernoulli trials. This sum has the **binomial distribution**, the subject of the next chapter. Since the MGF of a sum of independent variables is the product of their MGFs,
+
+$$
+M_X(t) = \prod_{i=1}^{n} (q + pe^t) = (q + pe^t)^n ,
+$$
+
+and the mean and variance add up: $E(X) = np$ and $V(X) = npq$.
+
+## Exercises {.unnumbered}
+
+**Review questions**
+
+1. Define degenerate distribution.
+2. Define point binomial distribution.
+3. Define Bernoulli distribution.
+4. Derive the mean and variance of point binomial distribution.
+
+**Problems**
+
+5. Show that a random variable has zero variance if and only if it has a degenerate distribution. (*Hint*: $V(X) = E[(X-\mu)^2]$ is a sum of non-negative terms.)
+6. A fair die is thrown once. Let $X = 1$ if a six appears and $X = 0$ otherwise. Find the mean, variance and MGF of $X$. *(Ans. $1/6$, $5/36$, $\frac{5}{6} + \frac{1}{6}e^t$.)*
+7. For a Bernoulli variable, find $p$ if the variance is $0.21$. *(Ans. $p = 0.3$ or $0.7$.)*
+8. Show that for a Bernoulli distribution, $\gamma_1 = (q-p)/\sqrt{pq}$, and hence that it is symmetric only when $p = 1/2$.

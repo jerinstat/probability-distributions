@@ -1,0 +1,370 @@
+# The Poisson Distribution {#sec-poisson}
+
+<!-- VIDEO-LESSONS-START -->
+::: {.callout-tip}
+## Video lessons for this chapter
+
+| No. | Topic | Video | Slides |
+|---|------------------------|----------|----------|
+| 01 | Poisson distribution: introduction | [Watch video](https://drive.google.com/file/d/12nVeORPhTCuMa0DKfuSasLxTCNnRJJK4/view) | [Slides (PDF)](https://drive.google.com/file/d/1FsjLDtXbqNLii-e4fpC7L-2Wd2UwFdnj/view) |
+| 02 | Poisson distribution: moments | [Watch video](https://drive.google.com/file/d/17Fk-oBXhy5NFcgl-ZAxHeSZIdBYHEzxx/view) | [Slides (PDF)](https://drive.google.com/file/d/1ABaubeD-JRzBJcWS_fInhAh4F7KUsB4p/view) |
+| 03 | Poisson distribution: MGF and properties | [Watch video](https://drive.google.com/file/d/1-T5Q6Xf8N6S-IDM-mG2VZGuJN3qKWF9n/view) | [Slides (PDF)](https://drive.google.com/file/d/1nkxxXzybqOu36sZnDMGzNl1JbUV-14IT/view) |
+
+::: {.content-visible when-format="html"}
+**Video 01: Poisson distribution: introduction**
+
+<iframe src="https://drive.google.com/file/d/12nVeORPhTCuMa0DKfuSasLxTCNnRJJK4/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+**Video 02: Poisson distribution: moments**
+
+<iframe src="https://drive.google.com/file/d/17Fk-oBXhy5NFcgl-ZAxHeSZIdBYHEzxx/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+
+**Video 03: Poisson distribution: MGF and properties**
+
+<iframe src="https://drive.google.com/file/d/1-T5Q6Xf8N6S-IDM-mG2VZGuJN3qKWF9n/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen loading="lazy" style="border:0"></iframe>
+:::
+:::
+<!-- VIDEO-LESSONS-END -->
+
+The Poisson distribution was introduced by the French mathematician Siméon Denis Poisson in 1837. It is the natural model for **counts of rare events**: events that have many opportunities to happen, but only a small chance at each one. Examples:
+
+1. the number of traffic accidents per week in a state;
+2. the number of radioactive particles emitted per unit time;
+3. the number of printing mistakes per page of a book;
+4. the number of defects per unit of a material;
+5. the number of customers reaching a bank counter in 20 minutes;
+6. the number of defective screws per hour from a production line;
+7. the number of organisms per unit volume of a fluid.
+
+A famous early application was to the number of soldiers killed each year by horse kicks in the Prussian cavalry (1875–1894). Deaths were rare, but there were many soldiers and many horses, and the yearly counts followed the Poisson distribution closely.
+
+## Definition
+
+::: {.callout-note}
+## Definition
+A discrete random variable $X$ has a **Poisson distribution** with parameter $\lambda$ if
+
+$$
+f(x) = P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!}, \qquad x = 0, 1, 2, \ldots;\quad \lambda > 0,
+$$
+
+and $0$ otherwise. We write $X \sim P(\lambda)$.
+:::
+
+The distribution has a single parameter, $\lambda$, and $X$ can take infinitely many values. We will see that $\lambda$ is both its mean and its variance.
+
+**$f(x)$ is a probability mass function.** Clearly $f(x) > 0$, since $e^{-\lambda}$, $\lambda^x$ and $x!$ are all positive. Using the exponential series $e^{\lambda} = \sum_{x=0}^{\infty} \lambda^x / x!$,
+
+$$
+\sum_{x=0}^{\infty} f(x) = e^{-\lambda}\sum_{x=0}^{\infty}\frac{\lambda^x}{x!} = e^{-\lambda}\, e^{\lambda} = 1.
+$$
+
+## Poisson as a limiting form of the binomial
+
+::: {.callout-note}
+## Theorem
+If $X \sim B(n, p)$ and $n \to \infty$, $p \to 0$ in such a way that $np = \lambda$ stays finite, then
+$$
+\lim_{n\to\infty} \binom{n}{x} p^x q^{n-x} = \frac{e^{-\lambda}\lambda^x}{x!}, \qquad x = 0, 1, 2, \ldots
+$$
+:::
+
+**Proof.** Write the binomial coefficient out and cancel $(n-x)!$:
+
+$$
+\begin{aligned}
+f(x) &= \frac{n!}{x!\,(n-x)!}\, p^x (1-p)^{n-x}
+      = \frac{n(n-1)(n-2)\cdots(n-x+1)\,(n-x)!}{x!\,(n-x)!}\, p^x (1-p)^{n-x} \\
+     &= \frac{n(n-1)\cdots(n-x+1)}{x!}\, p^x (1-p)^{n-x}
+      = \frac{n^x\left(1-\frac{1}{n}\right)\left(1-\frac{2}{n}\right)\cdots\left(1-\frac{x-1}{n}\right)}{x!}\, p^x (1-p)^{n-x}.
+\end{aligned}
+$$
+
+Now use $n^x p^x = (np)^x = \lambda^x$, $p = \lambda/n$ and $(1-p)^{n-x} = (1-p)^n/(1-p)^x$:
+
+$$
+f(x) = \frac{\lambda^x}{x!}\left(1-\tfrac{1}{n}\right)\left(1-\tfrac{2}{n}\right)\cdots\left(1-\tfrac{x-1}{n}\right)\frac{\left(1-\frac{\lambda}{n}\right)^n}{\left(1-\frac{\lambda}{n}\right)^x}.
+$$
+
+As $n \to \infty$ with $x$ fixed:
+
+- each of the $x - 1$ brackets $\left(1 - \frac{k}{n}\right)$ tends to $1$, so their product tends to $1$;
+- $\left(1 - \frac{\lambda}{n}\right)^x \to 1$, since the power $x$ is fixed;
+- using the standard limit $\lim_{n\to\infty}\left(1 + \frac{a}{n}\right)^n = e^{a}$ with $a = -\lambda$, $\left(1 - \frac{\lambda}{n}\right)^n \to e^{-\lambda}$.
+
+Hence
+
+$$
+\lim_{n\to\infty} f(x) = \frac{\lambda^x}{x!}\cdot 1 \cdot \frac{e^{-\lambda}}{1} = \frac{e^{-\lambda}\lambda^x}{x!}. \qquad\blacksquare
+$$
+
+In practice, when $n$ is large and $p$ is small, binomial probabilities can be approximated by Poisson probabilities with $\lambda = np$.
+
+## Moments
+
+The key step in every Poisson moment is the cancellation
+
+$$
+\frac{x}{x!} = \frac{1}{(x-1)!}, \qquad \frac{x(x-1)}{x!} = \frac{1}{(x-2)!}, \qquad \frac{x(x-1)(x-2)}{x!} = \frac{1}{(x-3)!}.
+$$
+
+**Mean.** The term for $x = 0$ is zero, so
+
+$$
+\mu_1' = E(X) = \sum_{x=1}^{\infty} x\,\frac{e^{-\lambda}\lambda^x}{x!} = \lambda e^{-\lambda}\sum_{x=1}^{\infty}\frac{\lambda^{x-1}}{(x-1)!} = \lambda e^{-\lambda} e^{\lambda} = \lambda.
+$$
+
+**Second raw moment.** With $x^2 = x(x-1) + x$,
+
+$$
+\mu_2' = \sum_{x=2}^{\infty} x(x-1)\frac{e^{-\lambda}\lambda^x}{x!} + E(X) = \lambda^2 e^{-\lambda}\sum_{x=2}^{\infty}\frac{\lambda^{x-2}}{(x-2)!} + \lambda = \lambda^2 + \lambda .
+$$
+
+**Variance.** $\mu_2 = \mu_2' - (\mu_1')^2 = \lambda^2 + \lambda - \lambda^2 = \lambda$, and $\text{SD} = \sqrt{\lambda}$.
+
+::: {.callout-important}
+## Mean = Variance
+For the Poisson distribution, **mean = variance = $\lambda$**. (Compare the binomial, where variance < mean.) When count data have a mean close to their variance, the Poisson distribution is a natural first model.
+:::
+
+**Third raw moment.** With $x^3 = x(x-1)(x-2) + 3x^2 - 2x$,
+
+$$
+\mu_3' = \lambda^3 e^{-\lambda}\sum_{x=3}^{\infty}\frac{\lambda^{x-3}}{(x-3)!} + 3E(X^2) - 2E(X) = \lambda^3 + 3(\lambda^2 + \lambda) - 2\lambda = \lambda^3 + 3\lambda^2 + \lambda .
+$$
+
+**Fourth raw moment.** With $x^4 = x(x-1)(x-2)(x-3) + 6x^3 - 11x^2 + 6x$,
+
+$$
+\mu_4' = \lambda^4 + 6(\lambda^3 + 3\lambda^2 + \lambda) - 11(\lambda^2 + \lambda) + 6\lambda = \lambda^4 + 6\lambda^3 + 7\lambda^2 + \lambda .
+$$
+
+**Third central moment.**
+
+$$
+\mu_3 = (\lambda^3 + 3\lambda^2 + \lambda) - 3(\lambda^2 + \lambda)\lambda + 2\lambda^3
+      = \lambda^3 + 3\lambda^2 + \lambda - 3\lambda^3 - 3\lambda^2 + 2\lambda^3 = \lambda .
+$$
+
+**Fourth central moment.**
+
+$$
+\begin{aligned}
+\mu_4 &= (\lambda^4+6\lambda^3+7\lambda^2+\lambda) - 4(\lambda^3+3\lambda^2+\lambda)\lambda + 6(\lambda^2+\lambda)\lambda^2 - 3\lambda^4 \\
+      &= \lambda^4+6\lambda^3+7\lambda^2+\lambda - 4\lambda^4-12\lambda^3-4\lambda^2 + 6\lambda^4+6\lambda^3 - 3\lambda^4 .
+\end{aligned}
+$$
+
+Collecting powers: $\lambda^4$: $1 - 4 + 6 - 3 = 0$; $\lambda^3$: $6 - 12 + 6 = 0$; $\lambda^2$: $7 - 4 = 3$. Hence
+
+$$
+\mu_4 = 3\lambda^2 + \lambda .
+$$
+
+## Skewness and kurtosis
+
+$$
+\beta_1 = \frac{\mu_3^2}{\mu_2^3} = \frac{\lambda^2}{\lambda^3} = \frac{1}{\lambda}, \qquad \gamma_1 = \frac{1}{\sqrt{\lambda}},
+\qquad
+\beta_2 = \frac{\mu_4}{\mu_2^2} = \frac{3\lambda^2 + \lambda}{\lambda^2} = 3 + \frac{1}{\lambda}, \qquad \gamma_2 = \frac{1}{\lambda}.
+$$
+
+Since $\lambda > 0$, the Poisson distribution is always **positively skewed** and **leptokurtic**. As $\lambda \to \infty$, $\gamma_1 \to 0$ and $\beta_2 \to 3$: for a large mean it looks like a normal distribution.
+
+| Raw moments | Central moments | Shape |
+|---|---|---|
+| $\mu_1' = \lambda$ | $\mu_2 = \lambda$ | $\beta_1 = 1/\lambda,\ \gamma_1 = 1/\sqrt{\lambda}$ |
+| $\mu_2' = \lambda^2 + \lambda$ | $\mu_3 = \lambda$ | $\beta_2 = 3 + 1/\lambda,\ \gamma_2 = 1/\lambda$ |
+| $\mu_3' = \lambda^3 + 3\lambda^2 + \lambda$ | $\mu_4 = 3\lambda^2 + \lambda$ | positively skewed |
+| $\mu_4' = \lambda^4 + 6\lambda^3 + 7\lambda^2 + \lambda$ | $\text{SD} = \sqrt{\lambda}$ | leptokurtic |
+
+: Moments of the Poisson distribution
+
+## Moment generating function
+
+$$
+M_X(t) = \sum_{x=0}^{\infty} e^{tx}\frac{e^{-\lambda}\lambda^x}{x!} = e^{-\lambda}\sum_{x=0}^{\infty}\frac{(\lambda e^t)^x}{x!} = e^{-\lambda} e^{\lambda e^t} = e^{\lambda(e^t - 1)} .
+$$
+
+**Moments from the MGF.**
+
+$$
+M_X'(t) = \lambda e^t\, e^{\lambda(e^t-1)}, \qquad M_X''(t) = (\lambda e^t + \lambda^2 e^{2t})\, e^{\lambda(e^t-1)} .
+$$
+
+At $t = 0$: $\mu_1' = \lambda$, $\mu_2' = \lambda + \lambda^2$, and $V(X) = \lambda$.
+
+## Additive property
+
+::: {.callout-note}
+## Theorem
+If $X \sim P(\lambda_1)$ and $Y \sim P(\lambda_2)$ are independent, then $X + Y \sim P(\lambda_1 + \lambda_2)$.
+:::
+
+**Proof.**
+
+$$
+M_{X+Y}(t) = M_X(t)\, M_Y(t) = e^{\lambda_1(e^t-1)}\, e^{\lambda_2(e^t-1)} = e^{(\lambda_1+\lambda_2)(e^t-1)},
+$$
+
+the MGF of $P(\lambda_1 + \lambda_2)$. By uniqueness of MGFs the result follows. $\blacksquare$
+
+More generally, if $X_1, \ldots, X_n$ are independent with $X_i \sim P(\lambda_i)$, then $\sum X_i \sim P\left(\sum \lambda_i\right)$.
+
+**Caution.** $X - Y$ is **not** a Poisson variable: it can take negative values.
+
+## Recurrence relation for central moments
+
+::: {.callout-note}
+## Theorem
+For $X \sim P(\lambda)$,
+$$
+\mu_{r+1} = \lambda\left[\, r\,\mu_{r-1} + \frac{d\mu_r}{d\lambda} \,\right].
+$$
+:::
+
+**Proof.** $\mu_r = \sum_{x=0}^{\infty}(x-\lambda)^r \dfrac{e^{-\lambda}\lambda^x}{x!}$. Differentiating each term with respect to $\lambda$ (product of three factors),
+
+$$
+\frac{d\mu_r}{d\lambda} = \sum_{x=0}^{\infty}\frac{1}{x!}\Big[-r(x-\lambda)^{r-1}e^{-\lambda}\lambda^x - (x-\lambda)^r e^{-\lambda}\lambda^x + (x-\lambda)^r e^{-\lambda}\, x\,\lambda^{x-1}\Big].
+$$
+
+The first part is $-r\mu_{r-1}$. In the other two, take out $\dfrac{e^{-\lambda}\lambda^x}{x!}$, leaving $-1 + \dfrac{x}{\lambda} = \dfrac{x - \lambda}{\lambda}$. So
+
+$$
+\frac{d\mu_r}{d\lambda} = -r\mu_{r-1} + \frac{1}{\lambda}\sum_{x=0}^{\infty}(x-\lambda)^{r+1} f(x) = -r\mu_{r-1} + \frac{\mu_{r+1}}{\lambda},
+$$
+
+which rearranges to the result. $\blacksquare$
+
+With $\mu_0 = 1$ and $\mu_1 = 0$:
+
+- $r = 1$: $\mu_2 = \lambda[1 + 0] = \lambda$;
+- $r = 2$: $\mu_3 = \lambda[2 \cdot 0 + 1] = \lambda$;
+- $r = 3$: $\mu_4 = \lambda[3\lambda + 1] = 3\lambda^2 + \lambda$.
+
+## Recurrence relation for raw moments
+
+::: {.callout-note}
+## Theorem
+For $X \sim P(\lambda)$,
+$$
+\mu_{k+1}' = \lambda\left[\, \mu_k' + \frac{d\mu_k'}{d\lambda} \,\right].
+$$
+:::
+
+**Proof.** In $\mu_k' = \sum x^k e^{-\lambda}\lambda^x/x!$ only $e^{-\lambda}\lambda^x$ depends on $\lambda$:
+
+$$
+\frac{d\mu_k'}{d\lambda} = \sum_{x=0}^{\infty} x^k\,\frac{e^{-\lambda}\lambda^x}{x!}\left[\frac{x}{\lambda} - 1\right] = \frac{1}{\lambda}\mu_{k+1}' - \mu_k' . \qquad\blacksquare
+$$
+
+Starting from $\mu_0' = 1$: $\mu_1' = \lambda$, $\mu_2' = \lambda(\lambda + 1) = \lambda^2 + \lambda$, $\mu_3' = \lambda(\lambda^2 + \lambda + 2\lambda + 1) = \lambda^3 + 3\lambda^2 + \lambda$.
+
+## Recurrence relation for probabilities
+
+$$
+\frac{P(X = x+1)}{P(X = x)} = \frac{e^{-\lambda}\lambda^{x+1}/(x+1)!}{e^{-\lambda}\lambda^x/x!} = \frac{\lambda}{x+1},
+\qquad\text{so}\qquad
+P(X = x+1) = \frac{\lambda}{x+1}\,P(X = x),\quad P(X = 0) = e^{-\lambda}.
+$$
+
+## Mode
+
+If $x$ is the mode, $f(x) \ge f(x+1)$ and $f(x) \ge f(x-1)$. Using the recurrence relation,
+
+- $f(x) \ge f(x+1) \iff 1 \ge \dfrac{\lambda}{x+1} \iff x \ge \lambda - 1$;
+- $f(x) \ge f(x-1) \iff \dfrac{\lambda}{x} \ge 1 \iff x \le \lambda$.
+
+::: {.callout-important}
+## Mode of the Poisson distribution
+$$
+\lambda - 1 \le x \le \lambda .
+$$
+
+- If $\lambda$ is not an integer, the mode is the integral part of $\lambda$. (E.g. $\lambda = 3.6$: mode $= 3$.)
+- If $\lambda$ is an integer, the distribution is **bimodal** with modes $\lambda - 1$ and $\lambda$. (E.g. $\lambda = 3$: $P(X=2) = P(X=3) = 4.5e^{-3}$.)
+:::
+
+## Properties of the Poisson distribution
+
+1. It is a discrete distribution with a single parameter $\lambda > 0$; $X$ takes the values $0, 1, 2, \ldots$ without upper limit.
+2. **Mean = variance = $\lambda$.**
+3. $\mu_3 = \lambda$ and $\mu_4 = 3\lambda^2 + \lambda$; it is always positively skewed and leptokurtic, and approaches symmetry as $\lambda$ grows.
+4. MGF $= e^{\lambda(e^t-1)}$.
+5. Additive property: the sum of independent Poisson variables is Poisson.
+6. The mode lies between $\lambda - 1$ and $\lambda$.
+7. It is the limit of the binomial distribution when $n \to \infty$ and $p \to 0$ with $np = \lambda$ finite.
+
+## Worked examples
+
+**Example 3.1.** If $X$ follows a Poisson law such that $P(X = 1) = P(X = 2)$, find the mean and variance, and also $P(X = 4)$.
+
+*Solution.* $\lambda e^{-\lambda} = \dfrac{\lambda^2 e^{-\lambda}}{2}$ gives $\lambda = 2$. So mean = variance = 2, and
+
+$$
+P(X = 4) = \frac{e^{-2}2^4}{4!} = \frac{2}{3}e^{-2} = 0.0902 .
+$$
+
+**Example 3.2.** A random variable $X$ follows a Poisson distribution with mean 1. Find (i) $P(X=0)$, (ii) $P(X=1)$, (iii) $P(X>2)$.
+
+*Solution.* (i) $P(X=0) = e^{-1} = 0.3679$. (ii) $P(X=1) = e^{-1} = 0.3679$.
+(iii) $P(X > 2) = 1 - e^{-1}\left(1 + 1 + \tfrac12\right) = 1 - 2.5e^{-1} = 1 - 0.9197 = 0.0803$.
+
+**Example 3.3.** In a factory, on average 2 defective bulbs are found in a box of 100. Find the probability that a box contains (i) no defective bulbs, (ii) more than 2 defective bulbs.
+
+*Solution.* $X \sim P(2)$. (i) $P(X=0) = e^{-2} = 0.1353$.
+(ii) $P(X > 2) = 1 - e^{-2}(1 + 2 + 2) = 1 - 5e^{-2} = 1 - 0.6767 = 0.3233$.
+
+**Example 3.4.** In a town, 10 accidents took place in 100 days. Assuming a Poisson distribution, find the probability of three or more accidents in a day.
+
+*Solution.* $\lambda = 10/100 = 0.1$ per day.
+
+$$
+P(X \ge 3) = 1 - e^{-0.1}\left(1 + 0.1 + \frac{0.01}{2}\right) = 1 - 1.105 \times 0.904837 = 1 - 0.999845 = 0.000155 .
+$$
+
+**Example 3.5.** On average there are 4 industrial accidents per month in a plant. Find the probability of fewer than 3 accidents in a year.
+
+*Solution.* By the additive property, the number of accidents in 12 months is Poisson with $\lambda = 12 \times 4 = 48$. Hence
+
+$$
+P(X < 3) = e^{-48}\left(1 + 48 + \frac{48^2}{2}\right) = 1201\,e^{-48} \approx 1.7 \times 10^{-18},
+$$
+
+practically zero.
+
+**Example 3.6.** 2% of the items made by a machine are defective. Find the probability that a box of 100 items contains at most 2 defectives.
+
+*Solution.* $n = 100$ is large and $p = 0.02$ is small, so use the Poisson approximation with $\lambda = np = 2$:
+
+$$
+P(X \le 2) = e^{-2}\left(1 + 2 + \frac{2^2}{2!}\right) = 5e^{-2} = 5 \times 0.13534 = 0.6767 .
+$$
+
+**Example 3.7.** $X \sim P(2)$ and $Y \sim P(3)$ are independent. Find $P(X + Y = 2)$.
+
+*Solution.* By the additive property $X + Y \sim P(5)$, so $P(X+Y=2) = \dfrac{e^{-5}5^2}{2!} = 12.5e^{-5} \approx 0.0842$.
+
+## Exercises {.unnumbered}
+
+**Review questions**
+
+1. Define Poisson distribution.
+2. Give any four real-life situations where Poisson law can be applied.
+3. What are the properties of Poisson distribution?
+4. Under what conditions does the binomial distribution tend to Poisson distribution?
+5. Obtain the moment generating function of Poisson distribution.
+6. Obtain the mean and variance of Poisson distribution.
+7. Show that for a Poisson distribution, mean = variance.
+8. Obtain the mode of Poisson distribution.
+9. State and prove the additive property of Poisson distribution.
+
+**Problems**
+
+10. If $X \sim P(1)$ and $Y \sim P(2)$ are independent, find $P(X + Y < 3)$. *(Ans. $8.5e^{-3}$.)*
+11. A Poisson variable has $P(X = 0) = P(X = 1)$. Find $P(X \ge 2)$. *(Ans. $1 - 2e^{-1}$.)*
+12. Find the mode of $P(4.5)$ and of $P(4)$.
+13. On average 3 telephone calls arrive at a switchboard per minute. Find the probability that in a given minute there are (a) no calls, (b) at least 2 calls.
+14. Show that for the Poisson distribution, $\mu_3 = \mu_2$ and $\mu_4 = 3\mu_2^2 + \mu_2$.
+15. A Poisson variable has variance 4. Find $\beta_1$ and $\beta_2$ and comment on the shape.
