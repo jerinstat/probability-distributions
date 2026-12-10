@@ -1,0 +1,1460 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Probability Distributions",
+    "section": "",
+    "text": "Preface\nProbability distributions are the language in which statistics describes chance. Almost every later course in the BSc Statistics programme, from sampling theory and estimation to testing of hypotheses, quality control and time series, takes for granted that the student can recognise the standard distributions, derive their properties, and use them to solve problems. This book has been written to give students of the IV Semester course Probability Distributions (STA4CJ201) at Vimala College (Autonomous), Thrissur, a complete and self-contained set of notes for that purpose.\nThe book follows the syllabus module by module. Module I treats the degenerate, Bernoulli, binomial and Poisson distributions; Module II the discrete uniform, geometric, negative binomial and hypergeometric distributions; Module III the rectangular, exponential, gamma and beta distributions; and Module IV the normal distribution, together with the lognormal, Pareto, Cauchy, Weibull and Laplace distributions. Module V, the practical part of the course, is covered in the last two chapters: the fitting of distributions by hand, and a practicum in R and RStudio covering probabilities, graphs, fitting and random number generation.\nThroughout, I have tried to write out every step of every derivation, so that a student working alone can follow the argument without a gap. Each chapter has fully solved examples in the style of the examination and a set of review questions and problems, with answers where a number is expected. All numerical answers have been checked by computer, and the R output in the last chapter was produced by running the code exactly as printed.\nI am grateful to my colleagues in the Department of Statistics for many discussions about how best to teach this material, and to my students, whose questions in class have shaped much of what is written here. Suggestions and corrections from readers will be gratefully received.",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "index.html#how-to-use-these-notes",
+    "href": "index.html#how-to-use-these-notes",
+    "title": "Probability Distributions",
+    "section": "How to use these notes",
+    "text": "How to use these notes\nEach chapter has three parts:\n\nNotes: definitions and properties, with every step of every derivation written out.\nWorked examples: problems solved in full, in the style of the examination.\nExercises: review questions and problems for you to try, with answers where a number is expected.\n\nThe last chapter is a practicum in R. Install R from https://cran.r-project.org and RStudio from https://posit.co/download/rstudio-desktop/, and type in the code as you read.\nA good way to study is to read each section slowly with a pen and paper, work through the examples yourself before reading the solutions, and then try the exercises.",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "index.html#video-lessons-and-slides",
+    "href": "index.html#video-lessons-and-slides",
+    "title": "Probability Distributions",
+    "section": "Video lessons and slides",
+    "text": "Video lessons and slides\nEvery chapter begins with links to its video lessons and slides. The videos play in the browser from Google Drive; no sign-in is needed. The complete list is below.\n\n\n\nNo.\nTopic\nVideo\nSlides\n\n\n\n\n0A\nDegenerate and Bernoulli distributions\nWatch\nSlides\n\n\n0B\nBinomial distribution, Part 1\nWatch\nSlides\n\n\n0C\nBinomial distribution, Part 2\nWatch\nSlides\n\n\n01\nPoisson distribution: introduction\nWatch\nSlides\n\n\n02\nPoisson distribution: moments\nWatch\nSlides\n\n\n03\nPoisson distribution: MGF and properties\nWatch\nSlides\n\n\n04\nFitting binomial and Poisson distributions\nWatch\nSlides\n\n\n05\nDiscrete uniform distribution\nWatch\nSlides\n\n\n06\nGeometric distribution\nWatch\nSlides\n\n\n07\nNegative binomial and hypergeometric distributions\nWatch\nSlides\n\n\n08\nRectangular distribution\nWatch\nSlides\n\n\n09\nExponential distribution\nWatch\nSlides\n\n\n10\nGamma distribution\nWatch\nSlides\n\n\n11\nBeta distribution\nWatch\nSlides\n\n\n12\nNormal distribution, Part 1\nWatch\nSlides\n\n\n13\nNormal distribution, Part 2\nWatch\nSlides\n\n\n14\nLognormal, Pareto, Cauchy, Weibull and Laplace\nWatch\nSlides\n\n\n15\nFitting a normal distribution\nWatch\nSlides\n\n\n\nAll videos: https://drive.google.com/drive/folders/1hDU3jr35zFrM3I8N2tScSuMSBKXo7pvq\nAll slides: https://drive.google.com/drive/folders/1bUI9FsKd3qfCCfpreh5qV8H0rqUX57mR",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "index.html#syllabus",
+    "href": "index.html#syllabus",
+    "title": "Probability Distributions",
+    "section": "Syllabus",
+    "text": "Syllabus\n\n\n\n\n\n\n\n\n\nModule\nTitle\nHours\nTopics\n\n\n\n\nI\nStandard Distributions – Discrete I\n10\nDegenerate, Bernoulli, binomial and Poisson distributions; relationship between binomial and Poisson\n\n\nII\nStandard Distributions – Discrete II\n10\nDiscrete uniform, geometric (with lack of memory), negative binomial and hypergeometric distributions\n\n\nIII\nStandard Distributions – Continuous\n10\nRectangular, exponential (with memoryless property), gamma and beta distributions; relationships between them\n\n\nIV\nNormal Distribution\n15\nDefinition, moments, median, mode, mean deviation, MGF, standard normal, additive and area properties; lognormal, Pareto, Cauchy, Weibull and Laplace (definitions)\n\n\nV\nPractical Applications\n30\nFitting of standard distributions; random number generation",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "index.html#notation",
+    "href": "index.html#notation",
+    "title": "Probability Distributions",
+    "section": "Notation",
+    "text": "Notation\n\n\n\n\n\n\n\nSymbol\nMeaning\n\n\n\n\n\\(f(x)\\) or \\(P(X=x)\\)\nprobability mass function (discrete) or probability density function (continuous)\n\n\n\\(E(X)\\)\nexpectation (mean) of \\(X\\)\n\n\n\\(\\mu_r' = E(X^r)\\)\n\\(r\\)-th raw moment (moment about the origin)\n\n\n\\(\\mu_r = E[(X-\\mu_1')^r]\\)\n\\(r\\)-th central moment (moment about the mean)\n\n\n\\(V(X) = \\mu_2\\)\nvariance\n\n\n\\(M_X(t) = E(e^{tX})\\)\nmoment generating function (MGF)\n\n\n\\(\\beta_1 = \\mu_3^2/\\mu_2^3,\\ \\gamma_1 = \\sqrt{\\beta_1}\\)\ncoefficients of skewness (\\(\\gamma_1\\) takes the sign of \\(\\mu_3\\))\n\n\n\\(\\beta_2 = \\mu_4/\\mu_2^2,\\ \\gamma_2 = \\beta_2 - 3\\)\ncoefficients of kurtosis\n\n\n\\(\\binom{n}{x} = {}^nC_x\\)\nbinomial coefficient\n\n\n\nThroughout these notes, \\(N(\\mu, \\sigma)\\) denotes a normal distribution with mean \\(\\mu\\) and standard deviation \\(\\sigma\\).\nCentral moments are obtained from raw moments by\n\\[\n\\mu_2 = \\mu_2' - (\\mu_1')^2,\\qquad\n\\mu_3 = \\mu_3' - 3\\mu_2'\\mu_1' + 2(\\mu_1')^3,\\qquad\n\\mu_4 = \\mu_4' - 4\\mu_3'\\mu_1' + 6\\mu_2'(\\mu_1')^2 - 3(\\mu_1')^4 .\n\\]",
+    "crumbs": [
+      "Preface"
+    ]
+  },
+  {
+    "objectID": "01-degenerate-bernoulli.html",
+    "href": "01-degenerate-bernoulli.html",
+    "title": "1  Degenerate and Bernoulli Distributions",
+    "section": "",
+    "text": "1.1 The degenerate distribution\nA theoretical (or expected) probability distribution is one whose probabilities are given by a mathematical formula, derived from assumptions about how the data arise, rather than from observed frequencies. This module studies the most important discrete ones. We start with the two simplest.\nAll the probability is concentrated at one point, so there is no randomness at all. A constant is a degenerate random variable.\nProperties.\nThe distribution function is a single step:\n\\[\nF(x) = P(X \\le x) = \\begin{cases} 0, & x &lt; c \\\\ 1, & x \\ge c. \\end{cases}\n\\]",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Degenerate and Bernoulli Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "01-degenerate-bernoulli.html#the-degenerate-distribution",
+    "href": "01-degenerate-bernoulli.html#the-degenerate-distribution",
+    "title": "1  Degenerate and Bernoulli Distributions",
+    "section": "",
+    "text": "NoteDefinition\n\n\n\nA random variable \\(X\\) has a degenerate distribution at a point \\(c\\) if\n\\[\nP(X = c) = 1 ,\n\\]\nthat is, \\(X\\) takes the single value \\(c\\) with certainty.\n\n\n\n\n\nMean: \\(E(X) = c \\times 1 = c\\).\n\\(E(X^2) = c^2\\), so \\(V(X) = c^2 - c^2 = 0\\). A degenerate distribution is the only distribution with zero variance.\nMore generally, \\(\\mu_r' = E(X^r) = c^r\\) and every central moment of order \\(r \\ge 1\\) is zero.\nMGF: \\(M_X(t) = E(e^{tX}) = e^{ct}\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Degenerate and Bernoulli Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "01-degenerate-bernoulli.html#bernoulli-trials",
+    "href": "01-degenerate-bernoulli.html#bernoulli-trials",
+    "title": "1  Degenerate and Bernoulli Distributions",
+    "section": "1.2 Bernoulli trials",
+    "text": "1.2 Bernoulli trials\nMany experiments have only two outcomes of interest:\n\na coin is tossed and we note whether a head appears;\na die is rolled and we note whether the number 3 appears or not;\na patient is given a drug and we note whether he responds or not.\n\nSuch an experiment is called a dichotomous experiment. By convention, the outcome of interest is called a success (\\(S\\)) and the other a failure (\\(F\\)). “Success” is only a label; the event need not be desirable.\n\n\n\n\n\n\nNoteBernoulli trials\n\n\n\nA sequence of trials is called a sequence of Bernoulli trials (or a Bernoulli process) if\n\neach trial has only two outcomes, success and failure;\nthe probability of success, \\(p\\), is the same in every trial;\nthe trials are independent.\n\nWe write \\(q = 1 - p\\) for the probability of failure.\n\n\nThe name honours the Swiss mathematician James Bernoulli (1654–1705).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Degenerate and Bernoulli Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "01-degenerate-bernoulli.html#the-bernoulli-distribution",
+    "href": "01-degenerate-bernoulli.html#the-bernoulli-distribution",
+    "title": "1  Degenerate and Bernoulli Distributions",
+    "section": "1.3 The Bernoulli distribution",
+    "text": "1.3 The Bernoulli distribution\nIn a single Bernoulli trial, let \\(X = 1\\) if the trial is a success and \\(X = 0\\) if it is a failure.\n\n\n\n\n\n\nNoteDefinition\n\n\n\nA discrete random variable \\(X\\) taking the values \\(0\\) and \\(1\\) has a Bernoulli distribution with parameter \\(p\\) if\n\\[\nP(X = x) = p^x q^{1-x}, \\qquad x = 0, 1;\\quad 0 &lt; p &lt; 1,\\ q = 1 - p ,\n\\]\nand \\(0\\) otherwise. That is, \\(P(X=1) = p\\) and \\(P(X=0) = q\\).\n\n\nThe Bernoulli distribution is also called the point binomial distribution, because it is the binomial distribution with \\(n = 1\\) (Chapter 2).\nTotal probability. \\(\\sum_x P(X=x) = q + p = 1\\).\nRaw moments. Since \\(X\\) takes only the values \\(0\\) and \\(1\\), \\(X^r = X\\) for every \\(r \\ge 1\\). Hence\n\\[\n\\mu_r' = E(X^r) = 0^r \\cdot q + 1^r \\cdot p = p, \\qquad r = 1, 2, 3, \\ldots\n\\]\nMean and variance.\n\\[\nE(X) = p, \\qquad V(X) = E(X^2) - [E(X)]^2 = p - p^2 = p(1-p) = pq .\n\\]\nThird and fourth central moments. Using \\(\\mu_1' = \\mu_2' = \\mu_3' = \\mu_4' = p\\),\n\\[\n\\mu_3 = p - 3p\\cdot p + 2p^3 = p(1-p)(1-2p) = pq(q-p),\n\\]\n\\[\n\\mu_4 = p - 4p^2 + 6p^3 - 3p^4 = pq(1 - 3pq).\n\\]\nMGF.\n\\[\nM_X(t) = E(e^{tX}) = e^{0}\\, q + e^{t}\\, p = q + pe^{t}.\n\\]\n\n\n\n\n\n\nImportantRemember\n\n\n\nFor the Bernoulli distribution: mean \\(= p\\), variance \\(= pq\\), MGF \\(= q + pe^t\\). The variance \\(pq\\) is largest, equal to \\(1/4\\), when \\(p = q = 1/2\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Degenerate and Bernoulli Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "01-degenerate-bernoulli.html#link-to-the-binomial-distribution",
+    "href": "01-degenerate-bernoulli.html#link-to-the-binomial-distribution",
+    "title": "1  Degenerate and Bernoulli Distributions",
+    "section": "1.4 Link to the binomial distribution",
+    "text": "1.4 Link to the binomial distribution\nIf \\(X_1, X_2, \\ldots, X_n\\) are independent Bernoulli variables with the same \\(p\\), their sum\n\\[\nX = X_1 + X_2 + \\cdots + X_n\n\\]\ncounts the number of successes in \\(n\\) Bernoulli trials. This sum has the binomial distribution, the subject of the next chapter. Since the MGF of a sum of independent variables is the product of their MGFs,\n\\[\nM_X(t) = \\prod_{i=1}^{n} (q + pe^t) = (q + pe^t)^n ,\n\\]\nand the mean and variance add up: \\(E(X) = np\\) and \\(V(X) = npq\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Degenerate and Bernoulli Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "01-degenerate-bernoulli.html#exercises",
+    "href": "01-degenerate-bernoulli.html#exercises",
+    "title": "1  Degenerate and Bernoulli Distributions",
+    "section": "Exercises",
+    "text": "Exercises\nReview questions\n\nDefine degenerate distribution.\nDefine point binomial distribution.\nDefine Bernoulli distribution.\nDerive the mean and variance of point binomial distribution.\n\nProblems\n\nShow that a random variable has zero variance if and only if it has a degenerate distribution. (Hint: \\(V(X) = E[(X-\\mu)^2]\\) is a sum of non-negative terms.)\nA fair die is thrown once. Let \\(X = 1\\) if a six appears and \\(X = 0\\) otherwise. Find the mean, variance and MGF of \\(X\\). (Ans. \\(1/6\\), \\(5/36\\), \\(\\frac{5}{6} + \\frac{1}{6}e^t\\).)\nFor a Bernoulli variable, find \\(p\\) if the variance is \\(0.21\\). (Ans. \\(p = 0.3\\) or \\(0.7\\).)\nShow that for a Bernoulli distribution, \\(\\gamma_1 = (q-p)/\\sqrt{pq}\\), and hence that it is symmetric only when \\(p = 1/2\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Degenerate and Bernoulli Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html",
+    "href": "02-binomial.html",
+    "title": "2  The Binomial Distribution",
+    "section": "",
+    "text": "2.1 Where the binomial distribution applies\nThe binomial distribution is a good model whenever we count successes in a fixed number of independent trials:\nIn each case the trials are Bernoulli trials (Chapter 1): two outcomes, a constant probability of success, and independence.\nThe binomial distribution can be used whenever the following four conditions hold:\nPractical situations include the number of defective items in a sample of \\(n\\) drawn from a large lot, the number of heads when \\(n\\) coins are tossed, the number of patients who recover out of \\(n\\) treated, the number of seeds that germinate out of \\(n\\) sown, and the number of correct answers when a student guesses \\(n\\) multiple-choice questions.",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html#where-the-binomial-distribution-applies",
+    "href": "02-binomial.html#where-the-binomial-distribution-applies",
+    "title": "2  The Binomial Distribution",
+    "section": "",
+    "text": "the number of trials, \\(n\\), is finite and fixed;\neach trial has only two outcomes, success and failure;\nthe probability of success, \\(p\\), is the same in every trial;\nthe trials are independent.",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html#derivation",
+    "href": "02-binomial.html#derivation",
+    "title": "2  The Binomial Distribution",
+    "section": "2.2 Derivation",
+    "text": "2.2 Derivation\nAn experiment is repeated \\(n\\) times. Each trial results in a success with probability \\(p\\) or a failure with probability \\(q = 1-p\\), and the trials are independent. Let \\(X\\) be the number of successes. Then \\(X\\) can take the values \\(0, 1, 2, \\ldots, n\\).\nConsider one particular sequence with \\(x\\) successes followed by \\(n - x\\) failures:\n\\[\n\\underbrace{S\\,S\\,\\cdots\\,S}_{x}\\ \\underbrace{F\\,F\\,\\cdots\\,F}_{n-x}\n\\]\nBy independence, its probability is\n\\[\n\\underbrace{p \\cdot p \\cdots p}_{x \\text{ times}} \\times \\underbrace{q \\cdot q \\cdots q}_{n-x \\text{ times}} = p^x q^{n-x}.\n\\]\nEvery other arrangement of \\(x\\) successes and \\(n-x\\) failures has the same probability \\(p^x q^{n-x}\\). The \\(x\\) places for the successes can be chosen from the \\(n\\) trials in \\(\\binom{n}{x}\\) ways, and these arrangements are mutually exclusive. Adding their probabilities,\n\\[\nP(X = x) = \\binom{n}{x} p^x q^{n-x}, \\qquad x = 0, 1, \\ldots, n.\n\\]",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html#definition",
+    "href": "02-binomial.html#definition",
+    "title": "2  The Binomial Distribution",
+    "section": "2.3 Definition",
+    "text": "2.3 Definition\n\n\n\n\n\n\nNoteDefinition\n\n\n\nA discrete random variable \\(X\\) has a binomial distribution with parameters \\(n\\) and \\(p\\) if its probability mass function is\n\\[\nf(x) = P(X = x) = \\binom{n}{x} p^x q^{n-x}, \\qquad x = 0, 1, 2, \\ldots, n;\\quad 0 \\le p \\le 1,\\ q = 1 - p,\n\\]\nand \\(0\\) otherwise. We write \\(X \\sim B(n, p)\\). The probability is also written \\(b(x; n, p)\\).\n\n\nThe name comes from the binomial theorem. The probabilities for \\(x = 0, 1, \\ldots, n\\),\n\\[\nq^n,\\quad \\binom{n}{1}q^{n-1}p,\\quad \\binom{n}{2}q^{n-2}p^2,\\quad \\ldots,\\quad p^n,\n\\]\nare the successive terms in the expansion of \\((q + p)^n\\). Since \\(q + p = 1\\),\n\\[\n\\sum_{x=0}^{n} f(x) = (q + p)^n = 1,\n\\]\nso \\(f(x)\\) is a probability mass function.",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html#mean-and-variance",
+    "href": "02-binomial.html#mean-and-variance",
+    "title": "2  The Binomial Distribution",
+    "section": "2.4 Mean and variance",
+    "text": "2.4 Mean and variance\nMean. The term for \\(x = 0\\) is zero, so the sum starts from \\(x = 1\\). Using \\(\\dfrac{x}{x!} = \\dfrac{1}{(x-1)!}\\),\n\\[\n\\begin{aligned}\nE(X) &= \\sum_{x=0}^{n} x \\binom{n}{x} p^x q^{n-x}\n      = \\sum_{x=1}^{n} \\frac{n!}{(x-1)!\\,(n-x)!}\\, p^x q^{n-x} \\\\\n     &= np \\sum_{x=1}^{n} \\frac{(n-1)!}{(x-1)!\\,(n-x)!}\\, p^{x-1} q^{n-x}\n      = np\\,(q+p)^{n-1} = np.\n\\end{aligned}\n\\]\nThe last sum is the binomial expansion of \\((q+p)^{n-1}\\) (put \\(y = x - 1\\)).\nSecond raw moment. Write \\(x^2 = x(x-1) + x\\). The terms for \\(x = 0, 1\\) vanish in the first part, so\n\\[\n\\begin{aligned}\nE(X^2) &= \\sum_{x=2}^{n} x(x-1) \\frac{n!}{x!\\,(n-x)!}\\, p^x q^{n-x} + E(X) \\\\\n       &= n(n-1)p^2 \\sum_{x=2}^{n} \\frac{(n-2)!}{(x-2)!\\,(n-x)!}\\, p^{x-2} q^{n-x} + np \\\\\n       &= n(n-1)p^2 (q+p)^{n-2} + np = n(n-1)p^2 + np.\n\\end{aligned}\n\\]\nVariance.\n\\[\nV(X) = n(n-1)p^2 + np - n^2p^2 = np - np^2 = np(1-p) = npq.\n\\]\n\n\n\n\n\n\nImportantResult\n\n\n\nFor \\(X \\sim B(n, p)\\): mean \\(= np\\), variance \\(= npq\\), standard deviation \\(= \\sqrt{npq}\\).\nSince \\(q &lt; 1\\), the variance \\(npq\\) is always less than the mean \\(np\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html#third-and-fourth-central-moments",
+    "href": "02-binomial.html#third-and-fourth-central-moments",
+    "title": "2  The Binomial Distribution",
+    "section": "2.5 Third and fourth central moments",
+    "text": "2.5 Third and fourth central moments\nUsing \\(x^3 = x(x-1)(x-2) + 3x(x-1) + x\\) and the same cancellation,\n\\[\n\\mu_3' = E(X^3) = n(n-1)(n-2)p^3 + 3n(n-1)p^2 + np.\n\\]\nSubstituting in \\(\\mu_3 = \\mu_3' - 3\\mu_2'\\mu_1' + 2(\\mu_1')^3\\) and simplifying,\n\\[\n\\mu_3 = npq(1 - 2p) = npq(q - p).\n\\]\nSimilarly, \\(x^4 = x(x-1)(x-2)(x-3) + 6x(x-1)(x-2) + 7x(x-1) + x\\) gives\n\\[\n\\mu_4' = n(n-1)(n-2)(n-3)p^4 + 6n(n-1)(n-2)p^3 + 7n(n-1)p^2 + np,\n\\]\nand on simplification\n\\[\n\\mu_4 = 3n^2p^2q^2 + npq(1 - 6pq).\n\\]\nThese two results are found more quickly with the recurrence relation in Section 2.9.",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html#skewness-and-kurtosis",
+    "href": "02-binomial.html#skewness-and-kurtosis",
+    "title": "2  The Binomial Distribution",
+    "section": "2.6 Skewness and kurtosis",
+    "text": "2.6 Skewness and kurtosis\n\\[\n\\beta_1 = \\frac{\\mu_3^2}{\\mu_2^3} = \\frac{n^2p^2q^2(q-p)^2}{n^3p^3q^3} = \\frac{(q-p)^2}{npq},\n\\qquad\n\\gamma_1 = \\frac{q-p}{\\sqrt{npq}} .\n\\]\nThe binomial distribution is\n\npositively skewed if \\(q &gt; p\\) (that is, \\(p &lt; 1/2\\)),\nsymmetric if \\(p = q = 1/2\\),\nnegatively skewed if \\(q &lt; p\\) (that is, \\(p &gt; 1/2\\)).\n\n\\[\n\\beta_2 = \\frac{\\mu_4}{\\mu_2^2} = \\frac{3n^2p^2q^2 + npq(1-6pq)}{n^2p^2q^2} = 3 + \\frac{1 - 6pq}{npq},\n\\qquad\n\\gamma_2 = \\frac{1 - 6pq}{npq}.\n\\]\nThe binomial distribution is\n\nleptokurtic (\\(\\beta_2 &gt; 3\\)) if \\(pq &lt; 1/6\\),\nmesokurtic (\\(\\beta_2 = 3\\)) if \\(pq = 1/6\\),\nplatykurtic (\\(\\beta_2 &lt; 3\\)) if \\(pq &gt; 1/6\\).\n\nAs \\(n \\to \\infty\\), both \\(\\gamma_1\\) and \\(\\gamma_2\\) tend to \\(0\\): for large \\(n\\) the binomial distribution becomes nearly symmetric and mesokurtic, like the normal distribution.",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html#moment-generating-function",
+    "href": "02-binomial.html#moment-generating-function",
+    "title": "2  The Binomial Distribution",
+    "section": "2.7 Moment generating function",
+    "text": "2.7 Moment generating function\n\\[\nM_X(t) = E(e^{tX}) = \\sum_{x=0}^{n} e^{tx} \\binom{n}{x} p^x q^{n-x}\n       = \\sum_{x=0}^{n} \\binom{n}{x} (pe^t)^x q^{n-x}\n       = (q + pe^t)^n .\n\\]\nMoments from the MGF. Differentiating,\n\\[\nM_X'(t) = n(q + pe^t)^{n-1} pe^t,\n\\qquad\nM_X''(t) = n(n-1)(q + pe^t)^{n-2} p^2 e^{2t} + n(q+pe^t)^{n-1} pe^t .\n\\]\nAt \\(t = 0\\), \\(q + pe^0 = 1\\), so\n\\[\n\\mu_1' = M_X'(0) = np, \\qquad \\mu_2' = M_X''(0) = n(n-1)p^2 + np,\n\\]\nand again \\(\\mu_2 = \\mu_2' - (\\mu_1')^2 = npq\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html#additive-property",
+    "href": "02-binomial.html#additive-property",
+    "title": "2  The Binomial Distribution",
+    "section": "2.8 Additive property",
+    "text": "2.8 Additive property\n\n\n\n\n\n\nNoteTheorem\n\n\n\nIf \\(X \\sim B(n_1, p)\\) and \\(Y \\sim B(n_2, p)\\) are independent, then \\(X + Y \\sim B(n_1 + n_2, p)\\).\n\n\nProof. Since \\(X\\) and \\(Y\\) are independent,\n\\[\nM_{X+Y}(t) = M_X(t)\\, M_Y(t) = (q + pe^t)^{n_1}(q + pe^t)^{n_2} = (q + pe^t)^{n_1 + n_2},\n\\]\nwhich is the MGF of \\(B(n_1 + n_2, p)\\). By the uniqueness of MGFs, \\(X + Y \\sim B(n_1 + n_2, p)\\). \\(\\blacksquare\\)\nThe result extends to any number of independent binomial variables with the same \\(p\\). If the values of \\(p\\) differ, the sum is not binomial.",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html#sec-binom-recurrence",
+    "href": "02-binomial.html#sec-binom-recurrence",
+    "title": "2  The Binomial Distribution",
+    "section": "2.9 Recurrence relation for central moments",
+    "text": "2.9 Recurrence relation for central moments\n\n\n\n\n\n\nNoteTheorem\n\n\n\nFor \\(X \\sim B(n, p)\\), \\[\n\\mu_{r+1} = pq\\left[\\, nr\\,\\mu_{r-1} + \\frac{d\\mu_r}{dp} \\,\\right].\n\\]\n\n\nProof. Since the mean is \\(np\\),\n\\[\n\\mu_r = \\sum_{x=0}^{n} (x - np)^r \\binom{n}{x} p^x (1-p)^{n-x}.\n\\]\nDifferentiate with respect to \\(p\\). Each term is a product of three factors depending on \\(p\\):\n\\[\n\\frac{d\\mu_r}{dp} = \\sum_{x=0}^{n} \\binom{n}{x}\\Big[ -nr(x-np)^{r-1} p^x q^{n-x} + (x-np)^r x p^{x-1} q^{n-x} - (x-np)^r p^x (n-x) q^{n-x-1} \\Big].\n\\]\nThe first part is \\(-nr\\mu_{r-1}\\). In the other two, take out \\(p^x q^{n-x}\\):\n\\[\n\\frac{x}{p} - \\frac{n-x}{q} = \\frac{xq - (n-x)p}{pq} = \\frac{x - np}{pq}.\n\\]\nHence\n\\[\n\\frac{d\\mu_r}{dp} = -nr\\,\\mu_{r-1} + \\frac{1}{pq}\\sum_{x=0}^{n}(x-np)^{r+1} f(x) = -nr\\,\\mu_{r-1} + \\frac{\\mu_{r+1}}{pq},\n\\]\nwhich rearranges to the result. \\(\\blacksquare\\)\nUsing the relation. Start from \\(\\mu_0 = 1\\), \\(\\mu_1 = 0\\), and write \\(pq = p - p^2\\), so \\(\\dfrac{d(pq)}{dp} = 1 - 2p = q - p\\).\n\n\\(r = 1\\): \\(\\mu_2 = pq[n \\cdot 1 + 0] = npq\\).\n\\(r = 2\\): \\(\\mu_3 = pq\\left[2n \\cdot 0 + \\dfrac{d(npq)}{dp}\\right] = npq(q - p)\\).\n\\(r = 3\\): \\(\\mu_4 = pq\\left[3n \\cdot npq + \\dfrac{d}{dp}\\{np(1-p)(1-2p)\\}\\right] = 3n^2p^2q^2 + npq(1 - 6pq)\\),\n\nusing \\(\\dfrac{d}{dp}\\{p(1-p)(1-2p)\\} = 1 - 6p + 6p^2 = 1 - 6pq\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html#recurrence-relation-for-probabilities",
+    "href": "02-binomial.html#recurrence-relation-for-probabilities",
+    "title": "2  The Binomial Distribution",
+    "section": "2.10 Recurrence relation for probabilities",
+    "text": "2.10 Recurrence relation for probabilities\n\\[\n\\frac{b(x+1; n, p)}{b(x; n, p)}\n= \\frac{\\binom{n}{x+1} p^{x+1} q^{n-x-1}}{\\binom{n}{x} p^{x} q^{n-x}}\n= \\frac{n!}{(x+1)!\\,(n-x-1)!} \\cdot \\frac{x!\\,(n-x)!}{n!} \\cdot \\frac{p}{q}\n= \\frac{n-x}{x+1}\\cdot\\frac{p}{q}.\n\\]\n\n\n\n\n\n\nImportantRecurrence formula\n\n\n\n\\[\nb(x+1; n, p) = \\frac{n-x}{x+1}\\cdot\\frac{p}{q}\\cdot b(x; n, p), \\qquad b(0; n, p) = q^n .\n\\] Starting from \\(b(0) = q^n\\), every binomial probability follows. This is used in fitting (Chapter 14).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html#mode",
+    "href": "02-binomial.html#mode",
+    "title": "2  The Binomial Distribution",
+    "section": "2.11 Mode",
+    "text": "2.11 Mode\nIf \\(x\\) is the mode, \\(f(x)\\) is at least as large as both its neighbours: \\(f(x) \\ge f(x+1)\\) and \\(f(x) \\ge f(x-1)\\).\nFrom \\(f(x) \\ge f(x+1)\\), using the recurrence formula, \\(1 \\ge \\dfrac{(n-x)p}{(x+1)q}\\), that is \\((x+1)q \\ge (n-x)p\\), which gives\n\\[\nx \\ge np + p - 1 = (n+1)p - 1.\n\\]\nFrom \\(f(x) \\ge f(x-1)\\), in the same way \\((n - x + 1)p \\ge xq\\), which gives\n\\[\nx \\le (n+1)p.\n\\]\n\n\n\n\n\n\nImportantMode of the binomial distribution\n\n\n\n\\[\n(n+1)p - 1 \\le x \\le (n+1)p .\n\\]\n\nIf \\((n+1)p\\) is not an integer, the mode is the integral part of \\((n+1)p\\).\nIf \\((n+1)p\\) is an integer, the distribution is bimodal, with modes \\((n+1)p - 1\\) and \\((n+1)p\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html#features-and-properties-of-the-binomial-distribution",
+    "href": "02-binomial.html#features-and-properties-of-the-binomial-distribution",
+    "title": "2  The Binomial Distribution",
+    "section": "2.12 Features and properties of the binomial distribution",
+    "text": "2.12 Features and properties of the binomial distribution\n\nIt is a discrete distribution with two parameters, \\(n\\) and \\(p\\); \\(X\\) takes the values \\(0, 1, \\ldots, n\\).\nThe probabilities are the successive terms of \\((q + p)^n\\).\nMean \\(= np\\), variance \\(= npq\\), and the mean is always greater than the variance.\n\\(\\mu_3 = npq(q-p)\\), \\(\\mu_4 = 3n^2p^2q^2 + npq(1-6pq)\\).\nIt is symmetric if \\(p = \\frac12\\), positively skewed if \\(p &lt; \\frac12\\) and negatively skewed if \\(p &gt; \\frac12\\).\nMGF \\(= (q + pe^t)^n\\).\nAdditive property: independent \\(B(n_1, p)\\) and \\(B(n_2, p)\\) add to \\(B(n_1+n_2, p)\\).\nThe mode lies between \\((n+1)p - 1\\) and \\((n+1)p\\).\nIt tends to the Poisson distribution when \\(n \\to \\infty\\), \\(p \\to 0\\) with \\(np = \\lambda\\) fixed (Chapter 3), and to the normal distribution when \\(n \\to \\infty\\) with \\(p\\) fixed.",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html#worked-examples",
+    "href": "02-binomial.html#worked-examples",
+    "title": "2  The Binomial Distribution",
+    "section": "2.13 Worked examples",
+    "text": "2.13 Worked examples\nExample 2.1. The MGF of a random variable is \\(M_X(t) = \\left(\\frac{1}{3}\\right)^5 (2 + e^t)^5\\). Find its mean and variance.\nSolution. \\(M_X(t) = \\left(\\frac{2}{3} + \\frac{1}{3}e^t\\right)^5\\), which is the MGF of \\(B(5, \\frac{1}{3})\\). Hence \\(n = 5\\), \\(p = \\frac13\\), \\(q = \\frac23\\):\n\\[\n\\text{mean} = np = \\tfrac{5}{3} \\approx 1.667, \\qquad \\text{variance} = npq = 5 \\cdot \\tfrac13 \\cdot \\tfrac23 = \\tfrac{10}{9} \\approx 1.111 .\n\\]\nExample 2.2. Comment on the statement: “The mean of a binomial distribution is 3 and its variance is 4.”\nSolution. \\(np = 3\\) and \\(npq = 4\\) give \\(q = 4/3\\) and so \\(p = -1/3\\), which is impossible. In any case, for a binomial distribution the variance \\(npq\\) is always less than the mean \\(np\\). The statement is incorrect.\nExample 2.3. Bring out the fallacy: “The mean of a binomial distribution is 5 and the standard deviation is 3.”\nSolution. \\(np = 5\\) and \\(npq = 3^2 = 9\\). Then \\(q = 9/5 &gt; 1\\), which is impossible. The variance of a binomial distribution must be less than its mean, but here \\(9 &gt; 5\\).\nExample 2.4. Find the binomial distribution with mean 3 and variance 2.\nSolution. \\(np = 3\\), \\(npq = 2\\), so \\(q = \\frac23\\), \\(p = \\frac13\\) and \\(n = 3/p = 9\\). The distribution is\n\\[\nP(X = x) = \\binom{9}{x}\\left(\\tfrac13\\right)^x\\left(\\tfrac23\\right)^{9-x}, \\qquad x = 0, 1, \\ldots, 9.\n\\]\nExample 2.5. For a binomial distribution, mean \\(= 4\\) and variance \\(= \\frac{12}{9}\\). Write down all the terms of the distribution.\nSolution. \\(q = \\dfrac{12/9}{4} = \\dfrac13\\), so \\(p = \\dfrac23\\) and \\(n = 4/p = 6\\). Then \\(P(X=x) = \\binom{6}{x}\\left(\\frac23\\right)^x\\left(\\frac13\\right)^{6-x} = \\dfrac{\\binom{6}{x}2^x}{729}\\):\n\n\n\n\n\n\n\n\n\n\n\n\n\n\\(x\\)\n0\n1\n2\n3\n4\n5\n6\n\n\n\n\n\\(P(X=x)\\)\n\\(\\frac{1}{729}\\)\n\\(\\frac{12}{729}\\)\n\\(\\frac{60}{729}\\)\n\\(\\frac{160}{729}\\)\n\\(\\frac{240}{729}\\)\n\\(\\frac{192}{729}\\)\n\\(\\frac{64}{729}\\)\n\n\n\nThe terms add to \\(729/729 = 1\\).\nExample 2.6. Four coins are tossed simultaneously. Find the probability of getting exactly two heads.\nSolution. \\(X \\sim B(4, \\frac12)\\): \\(P(X=2) = \\binom42\\left(\\frac12\\right)^4 = \\dfrac{6}{16} = \\dfrac38\\).\nExample 2.7. Eight unbiased coins are tossed simultaneously. Find the probability of getting (i) exactly 4 heads, (ii) no heads, (iii) 6 or more heads, (iv) at most two heads, (v) between 3 and 5 heads (inclusive).\nSolution. \\(X \\sim B(8, \\frac12)\\), so \\(P(X=x) = \\binom8x/256\\). The coefficients \\(\\binom8x\\) for \\(x = 0, \\ldots, 8\\) are \\(1, 8, 28, 56, 70, 56, 28, 8, 1\\).\n\n\\(P(X=4) = 70/256 = 35/128 \\approx 0.273\\).\n\\(P(X=0) = 1/256\\).\n\\(P(X \\ge 6) = (28 + 8 + 1)/256 = 37/256\\).\n\\(P(X \\le 2) = (1 + 8 + 28)/256 = 37/256\\).\n\\(P(3 \\le X \\le 5) = (56 + 70 + 56)/256 = 182/256 = 91/128 \\approx 0.711\\).\n\nExample 2.8. The probability that a batsman scores a century in a match is \\(\\frac13\\). Find the probability that in 5 matches he scores a century in (i) exactly 2 matches, (ii) no match.\nSolution. \\(X \\sim B(5, \\frac13)\\). (i) \\(P(X=2) = \\binom52\\left(\\frac13\\right)^2\\left(\\frac23\\right)^3 = 10 \\cdot \\frac19 \\cdot \\frac{8}{27} = \\frac{80}{243} \\approx 0.329\\). (ii) \\(P(X=0) = \\left(\\frac23\\right)^5 = \\frac{32}{243} \\approx 0.132\\).\nExample 2.9. In families with four children each, what percentage would you expect to have (a) two boys and two girls, (b) at least one boy, (c) no girls, (d) at most two girls? Assume boys and girls are equally likely.\nSolution. Let \\(X\\) = number of boys, \\(X \\sim B(4, \\frac12)\\), \\(P(X=x) = \\binom4x/16\\). (a) \\(P(X=2) = 6/16 = 37.5\\%\\). (b) \\(P(X \\ge 1) = 1 - 1/16 = 15/16 = 93.75\\%\\). (c) No girls means 4 boys: \\(1/16 = 6.25\\%\\). (d) At most two girls means at least two boys: \\((6 + 4 + 1)/16 = 11/16 = 68.75\\%\\).\nExample 2.10. 5% of the electrical components made by a factory are defective. A sample of 25 is taken. (a) Find the probability of (i) exactly one defective, (ii) more than one defective. (b) If 100 such samples are taken, in how many would you expect no defective?\nSolution. \\(X \\sim B(25, 0.05)\\), with \\(q = 0.95\\).\n(a)(i) \\(P(X = 1) = 25 \\times 0.05 \\times (0.95)^{24} = 1.25 \\times (0.95)^{24} \\approx 0.365\\).\n(a)(ii) \\[\nP(X &gt; 1) = 1 - (0.95)^{25} - 1.25(0.95)^{24} = 1 - (0.95)^{24}(0.95 + 1.25) = 1 - 2.2(0.95)^{24} \\approx 0.358.\n\\]\n\nExpected number \\(= 100 \\times (0.95)^{25} = 100 \\times 0.2774 \\approx 28\\).\n\nExample 2.11. In a bombing attack, each bomb has a 50% chance of hitting the target. Two direct hits are needed to destroy it. How many bombs must be dropped for at least a 99% chance of destroying the target?\nSolution. With \\(n\\) bombs, \\(X \\sim B(n, \\frac12)\\), and we need \\(P(X \\ge 2) \\ge 0.99\\):\n\\[\n1 - \\left[\\left(\\tfrac12\\right)^n + n\\left(\\tfrac12\\right)^n\\right] \\ge 0.99\n\\iff \\frac{1+n}{2^n} \\le 0.01\n\\iff 2^n \\ge 100(1 + n).\n\\]\nFor \\(n = 10\\): \\(1024 &lt; 1100\\). For \\(n = 11\\): \\(2048 \\ge 1200\\). So at least 11 bombs are needed.\nExample 2.12. In 256 sets of 12 tosses of a fair coin, in how many sets would you expect 8 heads and 4 tails?\nSolution. \\(P(X = 8) = \\binom{12}{8}\\left(\\frac12\\right)^{12} = \\frac{495}{4096}\\). Expected number \\(= 256 \\times \\frac{495}{4096} = 30.94 \\approx 31\\).\nExample 2.13. If \\(X \\sim B(n_1, p)\\) and \\(Y \\sim B(n_2, p)\\) are independent, show that the conditional distribution of \\(X\\) given \\(X + Y = n\\) is \\[\nP(X = x \\mid X + Y = n) = \\frac{\\binom{n_1}{x}\\binom{n_2}{n-x}}{\\binom{n_1+n_2}{n}} .\n\\]\nSolution. By the additive property \\(X + Y \\sim B(n_1+n_2, p)\\). Then\n\\[\n\\begin{aligned}\nP(X = x \\mid X+Y = n) &= \\frac{P(X = x)\\,P(Y = n-x)}{P(X+Y = n)} \\\\\n&= \\frac{\\binom{n_1}{x}p^x q^{n_1-x}\\,\\binom{n_2}{n-x}p^{n-x}q^{n_2-n+x}}{\\binom{n_1+n_2}{n}p^n q^{n_1+n_2-n}}\n= \\frac{\\binom{n_1}{x}\\binom{n_2}{n-x}}{\\binom{n_1+n_2}{n}},\n\\end{aligned}\n\\]\nsince all the powers of \\(p\\) and \\(q\\) cancel. This is the hypergeometric distribution, which we meet in Module II.",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "02-binomial.html#exercises",
+    "href": "02-binomial.html#exercises",
+    "title": "2  The Binomial Distribution",
+    "section": "Exercises",
+    "text": "Exercises\nReview questions\n\nDefine binomial distribution.\nWhat is meant by binomial distribution? Give some practical situations in which it is applicable.\nGive two instances where binomial distribution can be applied.\nWhat are the features of binomial distribution?\nWhat are the properties of binomial distribution?\nDerive the binomial distribution in the usual notation.\nObtain the mean and variance of binomial distribution.\nObtain the moment generating function of binomial distribution and establish its additive property.\nObtain the mode of binomial distribution.\nDerive the recurrence relation for central moments of binomial distribution.\nPoint out the fallacy: “The mean of the binomial distribution is 10 and the standard deviation is 4.” (Ans. variance \\(16 &gt;\\) mean \\(10\\), giving \\(q = 1.6\\).)\n\nProblems\n\nThe mean and variance of a binomial distribution are 16 and 8. Find \\(P(X = 1)\\). (Ans. \\(n = 32\\), \\(p = \\frac12\\), \\(P(X=1) = 32/2^{32} = 1/2^{27}\\).)\nA manufacturer knows that 5% of his product is defective. He guarantees that a box of 100 contains not more than 10 defectives. Write down the probability that a box fails to meet the guarantee.\nFind the mode of \\(B(10, 0.3)\\) and of \\(B(11, 0.5)\\). (Ans. 3; 5 and 6.)\nShow that for \\(B(n, p)\\), \\(\\mu_3 = 0\\) if and only if \\(p = \\frac12\\).\nA couple decides to have children until they have a male child. Is the number of children binomial? Give a reason.\nIf \\(X \\sim B(n, p)\\), show that \\(E\\left[\\dfrac{X}{n}\\right] = p\\) and \\(V\\left[\\dfrac{X}{n}\\right] = \\dfrac{pq}{n}\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>The Binomial Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "03-poisson.html",
+    "href": "03-poisson.html",
+    "title": "3  The Poisson Distribution",
+    "section": "",
+    "text": "3.1 Definition\nThe Poisson distribution was introduced by the French mathematician Siméon Denis Poisson in 1837. It is the natural model for counts of rare events: events that have many opportunities to happen, but only a small chance at each one. Examples:\nA famous early application was to the number of soldiers killed each year by horse kicks in the Prussian cavalry (1875–1894). Deaths were rare, but there were many soldiers and many horses, and the yearly counts followed the Poisson distribution closely.\nThe distribution has a single parameter, \\(\\lambda\\), and \\(X\\) can take infinitely many values. We will see that \\(\\lambda\\) is both its mean and its variance.\n\\(f(x)\\) is a probability mass function. Clearly \\(f(x) &gt; 0\\), since \\(e^{-\\lambda}\\), \\(\\lambda^x\\) and \\(x!\\) are all positive. Using the exponential series \\(e^{\\lambda} = \\sum_{x=0}^{\\infty} \\lambda^x / x!\\),\n\\[\n\\sum_{x=0}^{\\infty} f(x) = e^{-\\lambda}\\sum_{x=0}^{\\infty}\\frac{\\lambda^x}{x!} = e^{-\\lambda}\\, e^{\\lambda} = 1.\n\\]",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Poisson Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "03-poisson.html#definition",
+    "href": "03-poisson.html#definition",
+    "title": "3  The Poisson Distribution",
+    "section": "",
+    "text": "NoteDefinition\n\n\n\nA discrete random variable \\(X\\) has a Poisson distribution with parameter \\(\\lambda\\) if\n\\[\nf(x) = P(X = x) = \\frac{e^{-\\lambda}\\lambda^x}{x!}, \\qquad x = 0, 1, 2, \\ldots;\\quad \\lambda &gt; 0,\n\\]\nand \\(0\\) otherwise. We write \\(X \\sim P(\\lambda)\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Poisson Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "03-poisson.html#poisson-as-a-limiting-form-of-the-binomial",
+    "href": "03-poisson.html#poisson-as-a-limiting-form-of-the-binomial",
+    "title": "3  The Poisson Distribution",
+    "section": "3.2 Poisson as a limiting form of the binomial",
+    "text": "3.2 Poisson as a limiting form of the binomial\n\n\n\n\n\n\nNoteTheorem\n\n\n\nIf \\(X \\sim B(n, p)\\) and \\(n \\to \\infty\\), \\(p \\to 0\\) in such a way that \\(np = \\lambda\\) stays finite, then \\[\n\\lim_{n\\to\\infty} \\binom{n}{x} p^x q^{n-x} = \\frac{e^{-\\lambda}\\lambda^x}{x!}, \\qquad x = 0, 1, 2, \\ldots\n\\]\n\n\nProof. Write the binomial coefficient out and cancel \\((n-x)!\\):\n\\[\n\\begin{aligned}\nf(x) &= \\frac{n!}{x!\\,(n-x)!}\\, p^x (1-p)^{n-x}\n      = \\frac{n(n-1)(n-2)\\cdots(n-x+1)\\,(n-x)!}{x!\\,(n-x)!}\\, p^x (1-p)^{n-x} \\\\\n     &= \\frac{n(n-1)\\cdots(n-x+1)}{x!}\\, p^x (1-p)^{n-x}\n      = \\frac{n^x\\left(1-\\frac{1}{n}\\right)\\left(1-\\frac{2}{n}\\right)\\cdots\\left(1-\\frac{x-1}{n}\\right)}{x!}\\, p^x (1-p)^{n-x}.\n\\end{aligned}\n\\]\nNow use \\(n^x p^x = (np)^x = \\lambda^x\\), \\(p = \\lambda/n\\) and \\((1-p)^{n-x} = (1-p)^n/(1-p)^x\\):\n\\[\nf(x) = \\frac{\\lambda^x}{x!}\\left(1-\\tfrac{1}{n}\\right)\\left(1-\\tfrac{2}{n}\\right)\\cdots\\left(1-\\tfrac{x-1}{n}\\right)\\frac{\\left(1-\\frac{\\lambda}{n}\\right)^n}{\\left(1-\\frac{\\lambda}{n}\\right)^x}.\n\\]\nAs \\(n \\to \\infty\\) with \\(x\\) fixed:\n\neach of the \\(x - 1\\) brackets \\(\\left(1 - \\frac{k}{n}\\right)\\) tends to \\(1\\), so their product tends to \\(1\\);\n\\(\\left(1 - \\frac{\\lambda}{n}\\right)^x \\to 1\\), since the power \\(x\\) is fixed;\nusing the standard limit \\(\\lim_{n\\to\\infty}\\left(1 + \\frac{a}{n}\\right)^n = e^{a}\\) with \\(a = -\\lambda\\), \\(\\left(1 - \\frac{\\lambda}{n}\\right)^n \\to e^{-\\lambda}\\).\n\nHence\n\\[\n\\lim_{n\\to\\infty} f(x) = \\frac{\\lambda^x}{x!}\\cdot 1 \\cdot \\frac{e^{-\\lambda}}{1} = \\frac{e^{-\\lambda}\\lambda^x}{x!}. \\qquad\\blacksquare\n\\]\nIn practice, when \\(n\\) is large and \\(p\\) is small, binomial probabilities can be approximated by Poisson probabilities with \\(\\lambda = np\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Poisson Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "03-poisson.html#moments",
+    "href": "03-poisson.html#moments",
+    "title": "3  The Poisson Distribution",
+    "section": "3.3 Moments",
+    "text": "3.3 Moments\nThe key step in every Poisson moment is the cancellation\n\\[\n\\frac{x}{x!} = \\frac{1}{(x-1)!}, \\qquad \\frac{x(x-1)}{x!} = \\frac{1}{(x-2)!}, \\qquad \\frac{x(x-1)(x-2)}{x!} = \\frac{1}{(x-3)!}.\n\\]\nMean. The term for \\(x = 0\\) is zero, so\n\\[\n\\mu_1' = E(X) = \\sum_{x=1}^{\\infty} x\\,\\frac{e^{-\\lambda}\\lambda^x}{x!} = \\lambda e^{-\\lambda}\\sum_{x=1}^{\\infty}\\frac{\\lambda^{x-1}}{(x-1)!} = \\lambda e^{-\\lambda} e^{\\lambda} = \\lambda.\n\\]\nSecond raw moment. With \\(x^2 = x(x-1) + x\\),\n\\[\n\\mu_2' = \\sum_{x=2}^{\\infty} x(x-1)\\frac{e^{-\\lambda}\\lambda^x}{x!} + E(X) = \\lambda^2 e^{-\\lambda}\\sum_{x=2}^{\\infty}\\frac{\\lambda^{x-2}}{(x-2)!} + \\lambda = \\lambda^2 + \\lambda .\n\\]\nVariance. \\(\\mu_2 = \\mu_2' - (\\mu_1')^2 = \\lambda^2 + \\lambda - \\lambda^2 = \\lambda\\), and \\(\\text{SD} = \\sqrt{\\lambda}\\).\n\n\n\n\n\n\nImportantMean = Variance\n\n\n\nFor the Poisson distribution, mean = variance = \\(\\lambda\\). (Compare the binomial, where variance &lt; mean.) When count data have a mean close to their variance, the Poisson distribution is a natural first model.\n\n\nThird raw moment. With \\(x^3 = x(x-1)(x-2) + 3x^2 - 2x\\),\n\\[\n\\mu_3' = \\lambda^3 e^{-\\lambda}\\sum_{x=3}^{\\infty}\\frac{\\lambda^{x-3}}{(x-3)!} + 3E(X^2) - 2E(X) = \\lambda^3 + 3(\\lambda^2 + \\lambda) - 2\\lambda = \\lambda^3 + 3\\lambda^2 + \\lambda .\n\\]\nFourth raw moment. With \\(x^4 = x(x-1)(x-2)(x-3) + 6x^3 - 11x^2 + 6x\\),\n\\[\n\\mu_4' = \\lambda^4 + 6(\\lambda^3 + 3\\lambda^2 + \\lambda) - 11(\\lambda^2 + \\lambda) + 6\\lambda = \\lambda^4 + 6\\lambda^3 + 7\\lambda^2 + \\lambda .\n\\]\nThird central moment.\n\\[\n\\mu_3 = (\\lambda^3 + 3\\lambda^2 + \\lambda) - 3(\\lambda^2 + \\lambda)\\lambda + 2\\lambda^3\n      = \\lambda^3 + 3\\lambda^2 + \\lambda - 3\\lambda^3 - 3\\lambda^2 + 2\\lambda^3 = \\lambda .\n\\]\nFourth central moment.\n\\[\n\\begin{aligned}\n\\mu_4 &= (\\lambda^4+6\\lambda^3+7\\lambda^2+\\lambda) - 4(\\lambda^3+3\\lambda^2+\\lambda)\\lambda + 6(\\lambda^2+\\lambda)\\lambda^2 - 3\\lambda^4 \\\\\n      &= \\lambda^4+6\\lambda^3+7\\lambda^2+\\lambda - 4\\lambda^4-12\\lambda^3-4\\lambda^2 + 6\\lambda^4+6\\lambda^3 - 3\\lambda^4 .\n\\end{aligned}\n\\]\nCollecting powers: \\(\\lambda^4\\): \\(1 - 4 + 6 - 3 = 0\\); \\(\\lambda^3\\): \\(6 - 12 + 6 = 0\\); \\(\\lambda^2\\): \\(7 - 4 = 3\\). Hence\n\\[\n\\mu_4 = 3\\lambda^2 + \\lambda .\n\\]",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Poisson Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "03-poisson.html#skewness-and-kurtosis",
+    "href": "03-poisson.html#skewness-and-kurtosis",
+    "title": "3  The Poisson Distribution",
+    "section": "3.4 Skewness and kurtosis",
+    "text": "3.4 Skewness and kurtosis\n\\[\n\\beta_1 = \\frac{\\mu_3^2}{\\mu_2^3} = \\frac{\\lambda^2}{\\lambda^3} = \\frac{1}{\\lambda}, \\qquad \\gamma_1 = \\frac{1}{\\sqrt{\\lambda}},\n\\qquad\n\\beta_2 = \\frac{\\mu_4}{\\mu_2^2} = \\frac{3\\lambda^2 + \\lambda}{\\lambda^2} = 3 + \\frac{1}{\\lambda}, \\qquad \\gamma_2 = \\frac{1}{\\lambda}.\n\\]\nSince \\(\\lambda &gt; 0\\), the Poisson distribution is always positively skewed and leptokurtic. As \\(\\lambda \\to \\infty\\), \\(\\gamma_1 \\to 0\\) and \\(\\beta_2 \\to 3\\): for a large mean it looks like a normal distribution.\n\nMoments of the Poisson distribution\n\n\n\n\n\n\n\nRaw moments\nCentral moments\nShape\n\n\n\n\n\\(\\mu_1' = \\lambda\\)\n\\(\\mu_2 = \\lambda\\)\n\\(\\beta_1 = 1/\\lambda,\\ \\gamma_1 = 1/\\sqrt{\\lambda}\\)\n\n\n\\(\\mu_2' = \\lambda^2 + \\lambda\\)\n\\(\\mu_3 = \\lambda\\)\n\\(\\beta_2 = 3 + 1/\\lambda,\\ \\gamma_2 = 1/\\lambda\\)\n\n\n\\(\\mu_3' = \\lambda^3 + 3\\lambda^2 + \\lambda\\)\n\\(\\mu_4 = 3\\lambda^2 + \\lambda\\)\npositively skewed\n\n\n\\(\\mu_4' = \\lambda^4 + 6\\lambda^3 + 7\\lambda^2 + \\lambda\\)\n\\(\\text{SD} = \\sqrt{\\lambda}\\)\nleptokurtic",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Poisson Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "03-poisson.html#moment-generating-function",
+    "href": "03-poisson.html#moment-generating-function",
+    "title": "3  The Poisson Distribution",
+    "section": "3.5 Moment generating function",
+    "text": "3.5 Moment generating function\n\\[\nM_X(t) = \\sum_{x=0}^{\\infty} e^{tx}\\frac{e^{-\\lambda}\\lambda^x}{x!} = e^{-\\lambda}\\sum_{x=0}^{\\infty}\\frac{(\\lambda e^t)^x}{x!} = e^{-\\lambda} e^{\\lambda e^t} = e^{\\lambda(e^t - 1)} .\n\\]\nMoments from the MGF.\n\\[\nM_X'(t) = \\lambda e^t\\, e^{\\lambda(e^t-1)}, \\qquad M_X''(t) = (\\lambda e^t + \\lambda^2 e^{2t})\\, e^{\\lambda(e^t-1)} .\n\\]\nAt \\(t = 0\\): \\(\\mu_1' = \\lambda\\), \\(\\mu_2' = \\lambda + \\lambda^2\\), and \\(V(X) = \\lambda\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Poisson Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "03-poisson.html#additive-property",
+    "href": "03-poisson.html#additive-property",
+    "title": "3  The Poisson Distribution",
+    "section": "3.6 Additive property",
+    "text": "3.6 Additive property\n\n\n\n\n\n\nNoteTheorem\n\n\n\nIf \\(X \\sim P(\\lambda_1)\\) and \\(Y \\sim P(\\lambda_2)\\) are independent, then \\(X + Y \\sim P(\\lambda_1 + \\lambda_2)\\).\n\n\nProof.\n\\[\nM_{X+Y}(t) = M_X(t)\\, M_Y(t) = e^{\\lambda_1(e^t-1)}\\, e^{\\lambda_2(e^t-1)} = e^{(\\lambda_1+\\lambda_2)(e^t-1)},\n\\]\nthe MGF of \\(P(\\lambda_1 + \\lambda_2)\\). By uniqueness of MGFs the result follows. \\(\\blacksquare\\)\nMore generally, if \\(X_1, \\ldots, X_n\\) are independent with \\(X_i \\sim P(\\lambda_i)\\), then \\(\\sum X_i \\sim P\\left(\\sum \\lambda_i\\right)\\).\nCaution. \\(X - Y\\) is not a Poisson variable: it can take negative values.",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Poisson Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "03-poisson.html#recurrence-relation-for-central-moments",
+    "href": "03-poisson.html#recurrence-relation-for-central-moments",
+    "title": "3  The Poisson Distribution",
+    "section": "3.7 Recurrence relation for central moments",
+    "text": "3.7 Recurrence relation for central moments\n\n\n\n\n\n\nNoteTheorem\n\n\n\nFor \\(X \\sim P(\\lambda)\\), \\[\n\\mu_{r+1} = \\lambda\\left[\\, r\\,\\mu_{r-1} + \\frac{d\\mu_r}{d\\lambda} \\,\\right].\n\\]\n\n\nProof. \\(\\mu_r = \\sum_{x=0}^{\\infty}(x-\\lambda)^r \\dfrac{e^{-\\lambda}\\lambda^x}{x!}\\). Differentiating each term with respect to \\(\\lambda\\) (product of three factors),\n\\[\n\\frac{d\\mu_r}{d\\lambda} = \\sum_{x=0}^{\\infty}\\frac{1}{x!}\\Big[-r(x-\\lambda)^{r-1}e^{-\\lambda}\\lambda^x - (x-\\lambda)^r e^{-\\lambda}\\lambda^x + (x-\\lambda)^r e^{-\\lambda}\\, x\\,\\lambda^{x-1}\\Big].\n\\]\nThe first part is \\(-r\\mu_{r-1}\\). In the other two, take out \\(\\dfrac{e^{-\\lambda}\\lambda^x}{x!}\\), leaving \\(-1 + \\dfrac{x}{\\lambda} = \\dfrac{x - \\lambda}{\\lambda}\\). So\n\\[\n\\frac{d\\mu_r}{d\\lambda} = -r\\mu_{r-1} + \\frac{1}{\\lambda}\\sum_{x=0}^{\\infty}(x-\\lambda)^{r+1} f(x) = -r\\mu_{r-1} + \\frac{\\mu_{r+1}}{\\lambda},\n\\]\nwhich rearranges to the result. \\(\\blacksquare\\)\nWith \\(\\mu_0 = 1\\) and \\(\\mu_1 = 0\\):\n\n\\(r = 1\\): \\(\\mu_2 = \\lambda[1 + 0] = \\lambda\\);\n\\(r = 2\\): \\(\\mu_3 = \\lambda[2 \\cdot 0 + 1] = \\lambda\\);\n\\(r = 3\\): \\(\\mu_4 = \\lambda[3\\lambda + 1] = 3\\lambda^2 + \\lambda\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Poisson Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "03-poisson.html#recurrence-relation-for-raw-moments",
+    "href": "03-poisson.html#recurrence-relation-for-raw-moments",
+    "title": "3  The Poisson Distribution",
+    "section": "3.8 Recurrence relation for raw moments",
+    "text": "3.8 Recurrence relation for raw moments\n\n\n\n\n\n\nNoteTheorem\n\n\n\nFor \\(X \\sim P(\\lambda)\\), \\[\n\\mu_{k+1}' = \\lambda\\left[\\, \\mu_k' + \\frac{d\\mu_k'}{d\\lambda} \\,\\right].\n\\]\n\n\nProof. In \\(\\mu_k' = \\sum x^k e^{-\\lambda}\\lambda^x/x!\\) only \\(e^{-\\lambda}\\lambda^x\\) depends on \\(\\lambda\\):\n\\[\n\\frac{d\\mu_k'}{d\\lambda} = \\sum_{x=0}^{\\infty} x^k\\,\\frac{e^{-\\lambda}\\lambda^x}{x!}\\left[\\frac{x}{\\lambda} - 1\\right] = \\frac{1}{\\lambda}\\mu_{k+1}' - \\mu_k' . \\qquad\\blacksquare\n\\]\nStarting from \\(\\mu_0' = 1\\): \\(\\mu_1' = \\lambda\\), \\(\\mu_2' = \\lambda(\\lambda + 1) = \\lambda^2 + \\lambda\\), \\(\\mu_3' = \\lambda(\\lambda^2 + \\lambda + 2\\lambda + 1) = \\lambda^3 + 3\\lambda^2 + \\lambda\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Poisson Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "03-poisson.html#recurrence-relation-for-probabilities",
+    "href": "03-poisson.html#recurrence-relation-for-probabilities",
+    "title": "3  The Poisson Distribution",
+    "section": "3.9 Recurrence relation for probabilities",
+    "text": "3.9 Recurrence relation for probabilities\n\\[\n\\frac{P(X = x+1)}{P(X = x)} = \\frac{e^{-\\lambda}\\lambda^{x+1}/(x+1)!}{e^{-\\lambda}\\lambda^x/x!} = \\frac{\\lambda}{x+1},\n\\qquad\\text{so}\\qquad\nP(X = x+1) = \\frac{\\lambda}{x+1}\\,P(X = x),\\quad P(X = 0) = e^{-\\lambda}.\n\\]",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Poisson Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "03-poisson.html#mode",
+    "href": "03-poisson.html#mode",
+    "title": "3  The Poisson Distribution",
+    "section": "3.10 Mode",
+    "text": "3.10 Mode\nIf \\(x\\) is the mode, \\(f(x) \\ge f(x+1)\\) and \\(f(x) \\ge f(x-1)\\). Using the recurrence relation,\n\n\\(f(x) \\ge f(x+1) \\iff 1 \\ge \\dfrac{\\lambda}{x+1} \\iff x \\ge \\lambda - 1\\);\n\\(f(x) \\ge f(x-1) \\iff \\dfrac{\\lambda}{x} \\ge 1 \\iff x \\le \\lambda\\).\n\n\n\n\n\n\n\nImportantMode of the Poisson distribution\n\n\n\n\\[\n\\lambda - 1 \\le x \\le \\lambda .\n\\]\n\nIf \\(\\lambda\\) is not an integer, the mode is the integral part of \\(\\lambda\\). (E.g. \\(\\lambda = 3.6\\): mode \\(= 3\\).)\nIf \\(\\lambda\\) is an integer, the distribution is bimodal with modes \\(\\lambda - 1\\) and \\(\\lambda\\). (E.g. \\(\\lambda = 3\\): \\(P(X=2) = P(X=3) = 4.5e^{-3}\\).)",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Poisson Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "03-poisson.html#properties-of-the-poisson-distribution",
+    "href": "03-poisson.html#properties-of-the-poisson-distribution",
+    "title": "3  The Poisson Distribution",
+    "section": "3.11 Properties of the Poisson distribution",
+    "text": "3.11 Properties of the Poisson distribution\n\nIt is a discrete distribution with a single parameter \\(\\lambda &gt; 0\\); \\(X\\) takes the values \\(0, 1, 2, \\ldots\\) without upper limit.\nMean = variance = \\(\\lambda\\).\n\\(\\mu_3 = \\lambda\\) and \\(\\mu_4 = 3\\lambda^2 + \\lambda\\); it is always positively skewed and leptokurtic, and approaches symmetry as \\(\\lambda\\) grows.\nMGF \\(= e^{\\lambda(e^t-1)}\\).\nAdditive property: the sum of independent Poisson variables is Poisson.\nThe mode lies between \\(\\lambda - 1\\) and \\(\\lambda\\).\nIt is the limit of the binomial distribution when \\(n \\to \\infty\\) and \\(p \\to 0\\) with \\(np = \\lambda\\) finite.",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Poisson Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "03-poisson.html#worked-examples",
+    "href": "03-poisson.html#worked-examples",
+    "title": "3  The Poisson Distribution",
+    "section": "3.12 Worked examples",
+    "text": "3.12 Worked examples\nExample 3.1. If \\(X\\) follows a Poisson law such that \\(P(X = 1) = P(X = 2)\\), find the mean and variance, and also \\(P(X = 4)\\).\nSolution. \\(\\lambda e^{-\\lambda} = \\dfrac{\\lambda^2 e^{-\\lambda}}{2}\\) gives \\(\\lambda = 2\\). So mean = variance = 2, and\n\\[\nP(X = 4) = \\frac{e^{-2}2^4}{4!} = \\frac{2}{3}e^{-2} = 0.0902 .\n\\]\nExample 3.2. A random variable \\(X\\) follows a Poisson distribution with mean 1. Find (i) \\(P(X=0)\\), (ii) \\(P(X=1)\\), (iii) \\(P(X&gt;2)\\).\nSolution. (i) \\(P(X=0) = e^{-1} = 0.3679\\). (ii) \\(P(X=1) = e^{-1} = 0.3679\\). (iii) \\(P(X &gt; 2) = 1 - e^{-1}\\left(1 + 1 + \\tfrac12\\right) = 1 - 2.5e^{-1} = 1 - 0.9197 = 0.0803\\).\nExample 3.3. In a factory, on average 2 defective bulbs are found in a box of 100. Find the probability that a box contains (i) no defective bulbs, (ii) more than 2 defective bulbs.\nSolution. \\(X \\sim P(2)\\). (i) \\(P(X=0) = e^{-2} = 0.1353\\). (ii) \\(P(X &gt; 2) = 1 - e^{-2}(1 + 2 + 2) = 1 - 5e^{-2} = 1 - 0.6767 = 0.3233\\).\nExample 3.4. In a town, 10 accidents took place in 100 days. Assuming a Poisson distribution, find the probability of three or more accidents in a day.\nSolution. \\(\\lambda = 10/100 = 0.1\\) per day.\n\\[\nP(X \\ge 3) = 1 - e^{-0.1}\\left(1 + 0.1 + \\frac{0.01}{2}\\right) = 1 - 1.105 \\times 0.904837 = 1 - 0.999845 = 0.000155 .\n\\]\nExample 3.5. On average there are 4 industrial accidents per month in a plant. Find the probability of fewer than 3 accidents in a year.\nSolution. By the additive property, the number of accidents in 12 months is Poisson with \\(\\lambda = 12 \\times 4 = 48\\). Hence\n\\[\nP(X &lt; 3) = e^{-48}\\left(1 + 48 + \\frac{48^2}{2}\\right) = 1201\\,e^{-48} \\approx 1.7 \\times 10^{-18},\n\\]\npractically zero.\nExample 3.6. 2% of the items made by a machine are defective. Find the probability that a box of 100 items contains at most 2 defectives.\nSolution. \\(n = 100\\) is large and \\(p = 0.02\\) is small, so use the Poisson approximation with \\(\\lambda = np = 2\\):\n\\[\nP(X \\le 2) = e^{-2}\\left(1 + 2 + \\frac{2^2}{2!}\\right) = 5e^{-2} = 5 \\times 0.13534 = 0.6767 .\n\\]\nExample 3.7. \\(X \\sim P(2)\\) and \\(Y \\sim P(3)\\) are independent. Find \\(P(X + Y = 2)\\).\nSolution. By the additive property \\(X + Y \\sim P(5)\\), so \\(P(X+Y=2) = \\dfrac{e^{-5}5^2}{2!} = 12.5e^{-5} \\approx 0.0842\\).",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Poisson Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "03-poisson.html#exercises",
+    "href": "03-poisson.html#exercises",
+    "title": "3  The Poisson Distribution",
+    "section": "Exercises",
+    "text": "Exercises\nReview questions\n\nDefine Poisson distribution.\nGive any four real-life situations where Poisson law can be applied.\nWhat are the properties of Poisson distribution?\nUnder what conditions does the binomial distribution tend to Poisson distribution?\nObtain the moment generating function of Poisson distribution.\nObtain the mean and variance of Poisson distribution.\nShow that for a Poisson distribution, mean = variance.\nObtain the mode of Poisson distribution.\nState and prove the additive property of Poisson distribution.\n\nProblems\n\nIf \\(X \\sim P(1)\\) and \\(Y \\sim P(2)\\) are independent, find \\(P(X + Y &lt; 3)\\). (Ans. \\(8.5e^{-3}\\).)\nA Poisson variable has \\(P(X = 0) = P(X = 1)\\). Find \\(P(X \\ge 2)\\). (Ans. \\(1 - 2e^{-1}\\).)\nFind the mode of \\(P(4.5)\\) and of \\(P(4)\\).\nOn average 3 telephone calls arrive at a switchboard per minute. Find the probability that in a given minute there are (a) no calls, (b) at least 2 calls.\nShow that for the Poisson distribution, \\(\\mu_3 = \\mu_2\\) and \\(\\mu_4 = 3\\mu_2^2 + \\mu_2\\).\nA Poisson variable has variance 4. Find \\(\\beta_1\\) and \\(\\beta_2\\) and comment on the shape.",
+    "crumbs": [
+      "Module I: Standard Distributions – Discrete I",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>The Poisson Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "04-uniform.html",
+    "href": "04-uniform.html",
+    "title": "4  The Discrete Uniform Distribution",
+    "section": "",
+    "text": "4.1 Definition\nThe discrete uniform distribution is the simplest discrete distribution: a finite number of values, all equally likely.\nExamples. The number shown by a fair die is uniform on \\(1, \\ldots, 6\\). The number on a ticket drawn at random from tickets numbered \\(1\\) to \\(n\\) is uniform on \\(1, \\ldots, n\\). A random digit is uniform on the ten values \\(0, 1, \\ldots, 9\\).\nMore generally, a random variable taking \\(n\\) distinct values \\(x_1, \\ldots, x_n\\) each with probability \\(1/n\\) is also called discrete uniform. In this chapter we use the standard form on \\(1, \\ldots, n\\).\nGraph. Plotting \\(P(X = x)\\) as vertical bars at \\(x = 1, 2, \\ldots, n\\) gives \\(n\\) bars of the same height \\(1/n\\). Unlike the binomial and Poisson distributions, there is no peak: the graph is flat.\nTotal probability. \\(\\sum_{x=1}^{n} f(x) = n \\cdot \\frac1n = 1\\).",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>The Discrete Uniform Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "04-uniform.html#definition",
+    "href": "04-uniform.html#definition",
+    "title": "4  The Discrete Uniform Distribution",
+    "section": "",
+    "text": "NoteDefinition\n\n\n\nA discrete random variable \\(X\\) has a discrete uniform distribution on \\(1, 2, \\ldots, n\\) if\n\\[\nf(x) = P(X = x) = \\frac{1}{n}, \\qquad x = 1, 2, \\ldots, n,\n\\]\nand \\(0\\) otherwise. Such an \\(X\\) is called a discrete uniform random variable; its only parameter is \\(n\\).",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>The Discrete Uniform Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "04-uniform.html#mean-and-variance",
+    "href": "04-uniform.html#mean-and-variance",
+    "title": "4  The Discrete Uniform Distribution",
+    "section": "4.2 Mean and variance",
+    "text": "4.2 Mean and variance\nWe use the two standard sums\n\\[\n1 + 2 + \\cdots + n = \\frac{n(n+1)}{2}, \\qquad 1^2 + 2^2 + \\cdots + n^2 = \\frac{n(n+1)(2n+1)}{6}.\n\\]\nMean. \\[\nE(X) = \\sum_{x=1}^{n} x\\cdot\\frac1n = \\frac1n\\cdot\\frac{n(n+1)}{2} = \\frac{n+1}{2}.\n\\]\nThe mean lies exactly halfway between the smallest value \\(1\\) and the largest value \\(n\\).\nSecond raw moment. \\[\nE(X^2) = \\frac1n\\sum_{x=1}^{n} x^2 = \\frac1n\\cdot\\frac{n(n+1)(2n+1)}{6} = \\frac{(n+1)(2n+1)}{6}.\n\\]\nVariance. \\[\n\\begin{aligned}\nV(X) &= \\frac{(n+1)(2n+1)}{6} - \\left(\\frac{n+1}{2}\\right)^2\n      = \\frac{n+1}{2}\\left[\\frac{2n+1}{3} - \\frac{n+1}{2}\\right] \\\\\n     &= \\frac{n+1}{2}\\cdot\\frac{4n+2-3n-3}{6} = \\frac{n+1}{2}\\cdot\\frac{n-1}{6} = \\frac{n^2-1}{12}.\n\\end{aligned}\n\\]",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>The Discrete Uniform Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "04-uniform.html#moment-generating-function",
+    "href": "04-uniform.html#moment-generating-function",
+    "title": "4  The Discrete Uniform Distribution",
+    "section": "4.3 Moment generating function",
+    "text": "4.3 Moment generating function\n\\[\nM_X(t) = \\sum_{x=1}^{n} e^{tx}\\cdot\\frac1n = \\frac1n\\left(e^t + e^{2t} + \\cdots + e^{nt}\\right).\n\\]\nThe bracket is a geometric series with first term \\(e^t\\), common ratio \\(e^t\\) and \\(n\\) terms. Its sum is \\(\\dfrac{e^t(e^{nt}-1)}{e^t - 1}\\), so\n\\[\nM_X(t) = \\frac{e^t\\left(e^{nt}-1\\right)}{n\\left(e^t-1\\right)}, \\qquad t \\ne 0, \\qquad M_X(0) = 1.\n\\]",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>The Discrete Uniform Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "04-uniform.html#properties",
+    "href": "04-uniform.html#properties",
+    "title": "4  The Discrete Uniform Distribution",
+    "section": "4.4 Properties",
+    "text": "4.4 Properties\n\nAll \\(n\\) values are equally likely, each with probability \\(1/n\\); the graph is flat.\nMean \\(= (n+1)/2\\), which is also the median when \\(n\\) is odd.\nVariance \\(= (n^2-1)/12\\).\nThe distribution is symmetric about its mean, so all odd central moments are zero.\nEvery value is a mode; there is no unique mode.\nMGF \\(= e^t(e^{nt}-1)/[n(e^t-1)]\\).",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>The Discrete Uniform Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "04-uniform.html#worked-examples",
+    "href": "04-uniform.html#worked-examples",
+    "title": "4  The Discrete Uniform Distribution",
+    "section": "4.5 Worked examples",
+    "text": "4.5 Worked examples\nExample 4.1. \\(X\\) is the number on a fair die. Find its mean, variance and \\(P(X \\ge 5)\\).\nSolution. \\(n = 6\\): mean \\(= 7/2 = 3.5\\); variance \\(= (36-1)/12 = 35/12 \\approx 2.92\\); SD \\(\\approx 1.71\\). \\(P(X \\ge 5) = 2/6 = 1/3\\).\nExample 4.2. \\(X\\) is uniform on \\(1, 2, 3, 4, 5\\). Find its mean and variance.\nSolution. Mean \\(= 6/2 = 3\\); variance \\(= (25-1)/12 = 2\\).",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>The Discrete Uniform Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "04-uniform.html#exercises",
+    "href": "04-uniform.html#exercises",
+    "title": "4  The Discrete Uniform Distribution",
+    "section": "Exercises",
+    "text": "Exercises\nReview questions\n\nDefine discrete uniform distribution.\nWhat is meant by a discrete uniform random variable?\nWrite down any three properties of discrete uniform distribution.\nDerive the mean and variance of discrete uniform distribution.\nDerive the mean and MGF of discrete uniform distribution.\n\nProblems\n\nA number \\(X\\) is chosen at random from \\(1, 2, \\ldots, 10\\). Find the mean and variance of \\(X\\) and \\(P(X \\le 4)\\). (Ans. \\(5.5\\), \\(8.25\\), \\(0.4\\).)\n\\(X\\) is uniform on \\(1, \\ldots, n\\) and its variance is \\(4\\). Find \\(n\\) and the mean. (Ans. \\(n = 7\\), mean \\(4\\).)\nIf \\(X\\) is uniform on \\(0, 1, \\ldots, n\\), show that \\(E(X) = n/2\\) and \\(V(X) = n(n+2)/12\\).",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>The Discrete Uniform Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "05-geometric.html",
+    "href": "05-geometric.html",
+    "title": "5  The Geometric Distribution",
+    "section": "",
+    "text": "5.1 Origin and definition\nConsider a sequence of Bernoulli trials with probability of success \\(p\\) and failure \\(q = 1-p\\). Let \\(X\\) be the number of failures before the first success. Then \\(X = x\\) means the first \\(x\\) trials are failures and trial \\(x+1\\) is a success, so\n\\[\nP(X = x) = \\underbrace{q \\cdot q \\cdots q}_{x} \\cdot p = q^x p, \\qquad x = 0, 1, 2, \\ldots\n\\]\nThe name comes from the probabilities \\(p, qp, q^2p, \\ldots\\), which are the terms of a geometric series. Their sum is\n\\[\n\\sum_{x=0}^{\\infty} q^x p = p(1 + q + q^2 + \\cdots) = \\frac{p}{1-q} = \\frac{p}{p} = 1 .\n\\]\nSince each probability is \\(q\\) times the previous one and \\(q &lt; 1\\), the probabilities decrease steadily. Hence the mode of the geometric distribution is \\(0\\).\nThe geometric distribution is a discrete waiting-time distribution: it tells how long (in failures) we wait for a success. It is the discrete analogue of the exponential distribution (Chapter 8).",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>The Geometric Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "05-geometric.html#origin-and-definition",
+    "href": "05-geometric.html#origin-and-definition",
+    "title": "5  The Geometric Distribution",
+    "section": "",
+    "text": "NoteDefinition\n\n\n\nA random variable \\(X\\) has a geometric distribution with parameter \\(p\\) if\n\\[\nf(x) = P(X = x) = q^x p, \\qquad x = 0, 1, 2, \\ldots;\\quad 0 &lt; p &lt; 1,\\ q = 1 - p,\n\\]\nand \\(0\\) otherwise.",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>The Geometric Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "05-geometric.html#mean-and-variance",
+    "href": "05-geometric.html#mean-and-variance",
+    "title": "5  The Geometric Distribution",
+    "section": "5.2 Mean and variance",
+    "text": "5.2 Mean and variance\nWe use the expansions, valid for \\(|q| &lt; 1\\),\n\\[\n(1-q)^{-2} = 1 + 2q + 3q^2 + 4q^3 + \\cdots, \\qquad\n(1-q)^{-3} = 1 + 3q + 6q^2 + 10q^3 + \\cdots\n\\]\nMean. \\[\nE(X) = \\sum_{x=0}^{\\infty} x q^x p = p(q + 2q^2 + 3q^3 + \\cdots) = pq(1 + 2q + 3q^2 + \\cdots) = pq(1-q)^{-2} = \\frac{pq}{p^2} = \\frac{q}{p}.\n\\]\nSecond raw moment. Write \\(x^2 = x(x-1) + x\\):\n\\[\n\\begin{aligned}\nE[X(X-1)] &= \\sum_{x=2}^{\\infty} x(x-1) q^x p = p\\,(2\\cdot1\\,q^2 + 3\\cdot2\\,q^3 + 4\\cdot3\\,q^4 + \\cdots) \\\\\n          &= 2pq^2(1 + 3q + 6q^2 + \\cdots) = 2pq^2(1-q)^{-3} = \\frac{2pq^2}{p^3} = \\frac{2q^2}{p^2},\n\\end{aligned}\n\\]\n\\[\nE(X^2) = \\frac{2q^2}{p^2} + \\frac{q}{p}.\n\\]\nVariance. \\[\nV(X) = \\frac{2q^2}{p^2} + \\frac{q}{p} - \\frac{q^2}{p^2} = \\frac{q^2}{p^2} + \\frac{q}{p} = \\frac{q^2 + pq}{p^2} = \\frac{q(q+p)}{p^2} = \\frac{q}{p^2}.\n\\]\nSince \\(p &lt; 1\\), \\(V(X) = \\dfrac{q}{p^2} &gt; \\dfrac{q}{p} = E(X)\\): the variance exceeds the mean.",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>The Geometric Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "05-geometric.html#moment-generating-function",
+    "href": "05-geometric.html#moment-generating-function",
+    "title": "5  The Geometric Distribution",
+    "section": "5.3 Moment generating function",
+    "text": "5.3 Moment generating function\n\\[\nM_X(t) = \\sum_{x=0}^{\\infty} e^{tx} q^x p = p\\sum_{x=0}^{\\infty}(qe^t)^x = p\\left[1 + qe^t + (qe^t)^2 + \\cdots\\right] = \\frac{p}{1 - qe^t}, \\qquad qe^t &lt; 1 .\n\\]\nMoments from the MGF. \\(M_X(t) = p(1-qe^t)^{-1}\\), so\n\\[\nM_X'(t) = pqe^t(1-qe^t)^{-2}, \\qquad M_X'(0) = \\frac{pq}{p^2} = \\frac{q}{p},\n\\]\n\\[\nM_X''(t) = pqe^t(1-qe^t)^{-2} + 2pq^2e^{2t}(1-qe^t)^{-3}, \\qquad M_X''(0) = \\frac{q}{p} + \\frac{2q^2}{p^2},\n\\]\nagreeing with the results above.",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>The Geometric Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "05-geometric.html#the-other-form-of-the-geometric-distribution",
+    "href": "05-geometric.html#the-other-form-of-the-geometric-distribution",
+    "title": "5  The Geometric Distribution",
+    "section": "5.4 The other form of the geometric distribution",
+    "text": "5.4 The other form of the geometric distribution\nSome authors count the number of trials up to and including the first success, \\(Y = X + 1\\), taking values \\(1, 2, 3, \\ldots\\):\n\\[\nP(Y = y) = q^{y-1}p, \\qquad y = 1, 2, 3, \\ldots\n\\]\nThen \\(E(Y) = E(X) + 1 = \\dfrac{q}{p} + 1 = \\dfrac{1}{p}\\), \\(V(Y) = V(X) = \\dfrac{q}{p^2}\\), and \\(M_Y(t) = e^t M_X(t) = \\dfrac{pe^t}{1 - qe^t}\\).\nAlways read a problem carefully to see which form is meant.",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>The Geometric Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "05-geometric.html#lack-of-memory-property",
+    "href": "05-geometric.html#lack-of-memory-property",
+    "title": "5  The Geometric Distribution",
+    "section": "5.5 Lack of memory property",
+    "text": "5.5 Lack of memory property\n\n\n\n\n\n\nNoteTheorem (lack of memory)\n\n\n\nIf \\(X\\) has the geometric distribution \\(q^x p\\), \\(x = 0, 1, 2, \\ldots\\), then for all \\(s, t = 0, 1, 2, \\ldots\\)\n\\[\nP(X \\ge s + t \\mid X \\ge s) = P(X \\ge t).\n\\]\n\n\nMeaning. Suppose we are waiting for a success and \\(s\\) failures have already occurred. The probability of waiting at least \\(t\\) more is the same as if we were starting afresh. The process does not “remember” the failures already seen. For example, a gambler who has lost ten times in a row is no more likely to win the next game than at the start.\nProof. First, the tail probability:\n\\[\nP(X \\ge k) = \\sum_{x=k}^{\\infty} q^x p = pq^k(1 + q + q^2 + \\cdots) = \\frac{pq^k}{1-q} = q^k .\n\\]\nSince the event \\(\\{X \\ge s+t\\}\\) is contained in \\(\\{X \\ge s\\}\\),\n\\[\nP(X \\ge s+t \\mid X \\ge s) = \\frac{P(X \\ge s+t)}{P(X \\ge s)} = \\frac{q^{s+t}}{q^s} = q^t = P(X \\ge t). \\qquad\\blacksquare\n\\]\nConverse. The geometric distribution is the only distribution on \\(0, 1, 2, \\ldots\\) with this property. If \\(P(X \\ge k+1 \\mid X \\ge k) = P(X \\ge 1)\\) for every \\(k\\), write \\(c = P(X \\ge 1)\\); then \\(P(X \\ge k) = c^k\\) and \\(P(X = k) = c^k - c^{k+1} = c^k(1-c)\\), which is geometric with \\(q = c\\).",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>The Geometric Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "05-geometric.html#properties",
+    "href": "05-geometric.html#properties",
+    "title": "5  The Geometric Distribution",
+    "section": "5.6 Properties",
+    "text": "5.6 Properties\n\n\\(f(x) = q^xp\\), \\(x = 0, 1, 2, \\ldots\\); the probabilities form a geometric series.\nMean \\(= q/p\\), variance \\(= q/p^2\\); the variance exceeds the mean.\nMGF \\(= p/(1 - qe^t)\\).\nThe mode is \\(0\\).\nIt has the lack of memory property, and it is the only discrete distribution that has it.\nIt is the negative binomial distribution with \\(k = 1\\) (Chapter 6).",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>The Geometric Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "05-geometric.html#worked-examples",
+    "href": "05-geometric.html#worked-examples",
+    "title": "5  The Geometric Distribution",
+    "section": "5.7 Worked examples",
+    "text": "5.7 Worked examples\nExample 5.1. Let \\(X\\) and \\(Y\\) be independent, each with the geometric distribution \\(q^kp\\), \\(k = 0, 1, 2, \\ldots\\) Show that the conditional distribution of \\(X\\) given \\(X + Y = n\\) is uniform.\nSolution. For \\(x = 0, 1, \\ldots, n\\),\n\\[\nP(X = x \\mid X+Y = n) = \\frac{P(X = x,\\ Y = n-x)}{P(X+Y = n)} = \\frac{P(X=x)\\,P(Y=n-x)}{P(X+Y = n)}\n\\]\nby independence. The numerator is \\(q^xp \\cdot q^{n-x}p = q^np^2\\), which does not depend on \\(x\\). The denominator is\n\\[\nP(X+Y=n) = \\sum_{x=0}^{n} q^xp \\cdot q^{n-x}p = (n+1)q^np^2 .\n\\]\nHence\n\\[\nP(X = x \\mid X+Y = n) = \\frac{q^np^2}{(n+1)q^np^2} = \\frac{1}{n+1}, \\qquad x = 0, 1, \\ldots, n,\n\\]\nwhich is the discrete uniform distribution on the \\(n+1\\) values \\(0, 1, \\ldots, n\\).\nExample 5.2. The probability that a student passes an examination at any attempt is \\(0.25\\), independently. Find (a) the probability that he passes at the third attempt, and (b) the expected number of attempts needed.\nSolution. Let \\(Y\\) be the number of attempts up to and including the first pass: \\(P(Y = y) = (0.75)^{y-1}(0.25)\\). (a) \\(P(Y = 3) = (0.75)^2(0.25) = 0.1406\\). (b) \\(E(Y) = 1/p = 4\\) attempts.\nExample 5.3. A random variable has pmf \\(f(x) = 2^{-x}\\), \\(x = 1, 2, 3, \\ldots\\) Find its MGF and hence its mean and variance.\nSolution. This is the trials form with \\(p = q = \\frac12\\). \\(M_X(t) = \\dfrac{\\frac12 e^t}{1 - \\frac12 e^t} = \\dfrac{e^t}{2 - e^t}\\). Hence mean \\(= 1/p = 2\\) and variance \\(= q/p^2 = 2\\).",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>The Geometric Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "05-geometric.html#exercises",
+    "href": "05-geometric.html#exercises",
+    "title": "5  The Geometric Distribution",
+    "section": "Exercises",
+    "text": "Exercises\nReview questions\n\nDefine geometric distribution.\nWrite down any three properties of geometric distribution.\nState the memoryless property of geometric distribution.\nDerive the mean and variance of geometric distribution.\nDerive the mean and MGF of geometric distribution.\nExplain and prove the memoryless property of geometric distribution.\nLet two independent random variables \\(X\\) and \\(Y\\) have the same geometric distribution. Show that the conditional distribution of \\(X \\mid X + Y = n\\) is uniform.\n\nProblems\n\nIf the probability of success in each trial is \\(0.3\\), find the expected number of trials needed for the first success. (Ans. \\(1/0.3 \\approx 3.33\\).)\nA die is thrown until a six appears. Find the probability that more than 4 throws are needed. (Ans. \\((5/6)^4 \\approx 0.482\\).)\nFor the geometric distribution \\(q^xp\\), \\(x = 0, 1, 2, \\ldots\\), find \\(p\\) if the mean is \\(3\\). Find also the variance. (Ans. \\(p = 0.25\\), variance \\(12\\).)",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>The Geometric Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "06-negbin-hyper.html",
+    "href": "06-negbin-hyper.html",
+    "title": "6  Negative Binomial and Hypergeometric Distributions",
+    "section": "",
+    "text": "6.1 The negative binomial distribution",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Negative Binomial and Hypergeometric Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "06-negbin-hyper.html#the-negative-binomial-distribution",
+    "href": "06-negbin-hyper.html#the-negative-binomial-distribution",
+    "title": "6  Negative Binomial and Hypergeometric Distributions",
+    "section": "",
+    "text": "6.1.1 Origin\nIn a sequence of Bernoulli trials with probability of success \\(p\\), let \\(X\\) be the number of failures before the \\(k\\)-th success. Then \\(X = x\\) means that \\(x + k\\) trials are needed, and\n\nthe last trial, number \\(x + k\\), is a success (probability \\(p\\));\namong the first \\(x + k - 1\\) trials there are exactly \\(k - 1\\) successes and \\(x\\) failures, which has probability \\(\\binom{x+k-1}{k-1}p^{k-1}q^x\\).\n\nMultiplying,\n\\[\nP(X = x) = \\binom{x+k-1}{k-1}p^kq^x, \\qquad x = 0, 1, 2, \\ldots\n\\]\n\n\n\n\n\n\nNoteDefinition\n\n\n\nA random variable \\(X\\) has a negative binomial distribution with parameters \\(k\\) \\((k &gt; 0)\\) and \\(p\\) \\((0 &lt; p &lt; 1)\\) if\n\\[\nf(x) = P(X = x) = \\binom{x+k-1}{k-1}p^kq^x = \\binom{x+k-1}{x}p^kq^x, \\qquad x = 0, 1, 2, \\ldots;\\ q = 1-p,\n\\]\nand \\(0\\) otherwise.\n\n\n\n\n6.1.2 Why “negative binomial”\nWriting the binomial coefficient out,\n\\[\n\\binom{x+k-1}{x} = \\frac{(x+k-1)(x+k-2)\\cdots(k+1)k}{x!} = (-1)^x\\frac{(-k)(-k-1)\\cdots(-k-x+1)}{x!} = (-1)^x\\binom{-k}{x}.\n\\]\nSo \\(f(x) = \\binom{-k}{x}p^k(-q)^x\\), which is the \\((x+1)\\)-th term in the expansion of \\(p^k(1-q)^{-k}\\), a binomial expansion with a negative index. This also shows that the probabilities add to one:\n\\[\n\\sum_{x=0}^{\\infty} f(x) = p^k\\sum_{x=0}^{\\infty}\\binom{-k}{x}(-q)^x = p^k(1-q)^{-k} = p^kp^{-k} = 1.\n\\]\nWith \\(k = 1\\), \\(f(x) = q^xp\\): the geometric distribution is the negative binomial with \\(k = 1\\).\n\n\n6.1.3 Moment generating function, mean and variance\n\\[\nM_X(t) = \\sum_{x=0}^{\\infty} e^{tx}\\binom{x+k-1}{x}p^kq^x = p^k\\sum_{x=0}^{\\infty}\\binom{x+k-1}{x}(qe^t)^x = p^k(1-qe^t)^{-k} = \\left(\\frac{p}{1-qe^t}\\right)^k .\n\\]\nDifferentiating,\n\\[\nM_X'(t) = kp^kqe^t(1-qe^t)^{-k-1}, \\qquad\nM_X''(t) = kp^kqe^t(1-qe^t)^{-k-1} + k(k+1)p^kq^2e^{2t}(1-qe^t)^{-k-2}.\n\\]\nAt \\(t = 0\\), using \\(1 - q = p\\):\n\\[\n\\mu_1' = \\frac{kq}{p}, \\qquad \\mu_2' = \\frac{kq}{p} + \\frac{k(k+1)q^2}{p^2},\n\\]\n\\[\nV(X) = \\frac{kq}{p} + \\frac{k(k+1)q^2}{p^2} - \\frac{k^2q^2}{p^2} = \\frac{kq}{p} + \\frac{kq^2}{p^2} = \\frac{kq(p+q)}{p^2} = \\frac{kq}{p^2}.\n\\]\n\n\n\n\n\n\nImportantThe easy way to remember\n\n\n\nThe negative binomial is to the geometric what the binomial is to the Bernoulli. If \\(X_1, \\ldots, X_k\\) are independent geometric variables (failures before a success), their sum is the number of failures before the \\(k\\)-th success, which is negative binomial. So every result is \\(k\\) times, or the \\(k\\)-th power of, the geometric result:\n\n\n\n\nGeometric (\\(k=1\\))\nNegative binomial\n\n\n\n\nMean\n\\(q/p\\)\n\\(kq/p\\)\n\n\nVariance\n\\(q/p^2\\)\n\\(kq/p^2\\)\n\n\nMGF\n\\(p/(1-qe^t)\\)\n\\([p/(1-qe^t)]^k\\)\n\n\n\n\n\n\n\n6.1.4 Properties\n\nTwo parameters \\(k\\) and \\(p\\); \\(X\\) takes the values \\(0, 1, 2, \\ldots\\)\nMean \\(= kq/p\\), variance \\(= kq/p^2\\); since \\(p &lt; 1\\), the variance is greater than the mean.\nMGF \\(= p^k(1 - qe^t)^{-k}\\).\nWith \\(k = 1\\) it reduces to the geometric distribution.\nAs \\(k \\to \\infty\\) and \\(q \\to 0\\) with \\(kq = \\lambda\\) fixed, it tends to the Poisson distribution \\(P(\\lambda)\\).\nIt is also called the binomial waiting-time distribution, and is often used instead of the Poisson distribution for counts whose variance is larger than their mean, such as accident counts, insect counts and the demand for frequently bought products.",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Negative Binomial and Hypergeometric Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "06-negbin-hyper.html#the-hypergeometric-distribution",
+    "href": "06-negbin-hyper.html#the-hypergeometric-distribution",
+    "title": "6  Negative Binomial and Hypergeometric Distributions",
+    "section": "6.2 The hypergeometric distribution",
+    "text": "6.2 The hypergeometric distribution\n\n6.2.1 Origin and definition\nA lot contains \\(N\\) items, of which \\(M\\) are of one kind (“successes”, say defective) and \\(N - M\\) of the other. A sample of \\(n\\) items is drawn without replacement. Let \\(X\\) be the number of successes in the sample. The \\(x\\) successes can be chosen in \\(\\binom{M}{x}\\) ways and the \\(n - x\\) failures in \\(\\binom{N-M}{n-x}\\) ways, out of \\(\\binom{N}{n}\\) equally likely samples.\n\n\n\n\n\n\nNoteDefinition\n\n\n\nA random variable \\(X\\) has a hypergeometric distribution with parameters \\(N\\), \\(M\\) and \\(n\\) if\n\\[\nf(x) = P(X = x) = \\frac{\\binom{M}{x}\\binom{N-M}{n-x}}{\\binom{N}{n}}, \\qquad x = 0, 1, \\ldots, \\min(n, M),\n\\]\nand \\(0\\) otherwise (terms with \\(n - x &gt; N - M\\) are zero).\n\n\nThe probabilities add to one by Vandermonde’s identity, \\(\\sum_x \\binom{M}{x}\\binom{N-M}{n-x} = \\binom{N}{n}\\): choosing \\(n\\) from \\(N\\) is the same as choosing \\(x\\) from the \\(M\\) and the rest from the \\(N-M\\), summed over \\(x\\).\n\n\n6.2.2 Mean and variance\nUsing \\(x\\binom{M}{x} = M\\binom{M-1}{x-1}\\) and Vandermonde’s identity again,\n\\[\nE(X) = \\frac{M}{\\binom{N}{n}}\\sum_{x}\\binom{M-1}{x-1}\\binom{N-M}{n-x} = \\frac{M\\binom{N-1}{n-1}}{\\binom{N}{n}} = \\frac{nM}{N}.\n\\]\nIn the same way one finds\n\\[\nV(X) = \\frac{nM(N-M)(N-n)}{N^2(N-1)} = npq\\cdot\\frac{N-n}{N-1}, \\qquad p = \\frac{M}{N},\\ q = 1-p .\n\\]\n\n\n6.2.3 Properties\n\nThree parameters, \\(N\\), \\(M\\) and \\(n\\); sampling is without replacement, so the trials are not independent.\nMean \\(= nM/N = np\\), the same as for the binomial with \\(p = M/N\\).\nVariance \\(= npq\\,\\dfrac{N-n}{N-1}\\), which is smaller than the binomial variance \\(npq\\). The factor \\(\\dfrac{N-n}{N-1}\\) is the finite population correction.\nAs \\(N \\to \\infty\\) with \\(M/N = p\\) fixed, the hypergeometric distribution tends to the binomial \\(B(n, p)\\). So for a large lot, sampling without replacement is almost the same as sampling with replacement.\n\n\n\n6.2.4 Geometric and hypergeometric distributions compared\n\n\n\n\n\n\n\n\n\nGeometric\nHypergeometric\n\n\n\n\nExperiment\nIndependent Bernoulli trials, continued until the first success\nA fixed sample of \\(n\\) drawn without replacement from a finite lot\n\n\nRandom variable\nNumber of failures before the first success\nNumber of successes in the sample\n\n\nValues\n\\(0, 1, 2, \\ldots\\) (no upper limit)\n\\(0, 1, \\ldots, \\min(n, M)\\)\n\n\nParameters\n\\(p\\)\n\\(N, M, n\\)\n\n\nTrials independent?\nYes\nNo\n\n\nMean\n\\(q/p\\)\n\\(nM/N\\)\n\n\nVariance\n\\(q/p^2\\) (greater than mean)\n\\(npq(N-n)/(N-1)\\) (less than mean)",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Negative Binomial and Hypergeometric Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "06-negbin-hyper.html#worked-examples",
+    "href": "06-negbin-hyper.html#worked-examples",
+    "title": "6  Negative Binomial and Hypergeometric Distributions",
+    "section": "6.3 Worked examples",
+    "text": "6.3 Worked examples\nExample 6.1. The probability of success in each trial is \\(0.4\\). Find the probability that the 5th success occurs on the 8th trial.\nSolution. There are \\(x = 3\\) failures before the 5th success, so with \\(k = 5\\):\n\\[\nP(X = 3) = \\binom{7}{4}(0.4)^5(0.6)^3 = 35 \\times 0.01024 \\times 0.216 = 0.0774 .\n\\]\nExample 6.2. A basket contains 20 bad and 80 good oranges. Three are drawn at random. Find the probability that of the three (i) exactly two are good, (ii) at least one is good, (iii) at most two are good.\nSolution. \\(X\\) = number of good oranges is hypergeometric with \\(N = 100\\), \\(M = 80\\), \\(n = 3\\), and \\(\\binom{100}{3} = 161700\\).\n\n\\(P(X = 2) = \\dfrac{\\binom{80}{2}\\binom{20}{1}}{161700} = \\dfrac{3160 \\times 20}{161700} = 0.3909\\).\n\\(P(X \\ge 1) = 1 - P(X = 0) = 1 - \\dfrac{\\binom{20}{3}}{161700} = 1 - \\dfrac{1140}{161700} = 0.9930\\).\n\\(P(X \\le 2) = 1 - P(X = 3) = 1 - \\dfrac{\\binom{80}{3}}{161700} = 1 - \\dfrac{82160}{161700} = 0.4919\\).\n\nExample 6.3. A lot of 20 items contains 5 defectives. A sample of 4 is drawn without replacement. Find the probability of no defective, and the mean and variance of the number of defectives.\nSolution. \\(P(X = 0) = \\dfrac{\\binom{15}{4}}{\\binom{20}{4}} = \\dfrac{1365}{4845} = 0.2817\\). With \\(p = 5/20 = 0.25\\): mean \\(= 4 \\times 0.25 = 1\\), variance \\(= 4 \\times 0.25 \\times 0.75 \\times \\dfrac{16}{19} = 0.632\\).",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Negative Binomial and Hypergeometric Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "06-negbin-hyper.html#exercises",
+    "href": "06-negbin-hyper.html#exercises",
+    "title": "6  Negative Binomial and Hypergeometric Distributions",
+    "section": "Exercises",
+    "text": "Exercises\nReview questions\n\nDefine negative binomial distribution.\nWhat are the important properties of negative binomial distribution?\nObtain the mean and variance of negative binomial distribution.\nDerive the mean and variance of negative binomial distribution.\nDefine hypergeometric distribution.\nDefine hypergeometric distribution and mention any two important properties.\nDistinguish between geometric and hypergeometric distributions.\n\nProblems\n\nA box contains 10 red and 5 blue balls. Three are drawn without replacement. Find the probability that exactly two are red. (Ans. \\(225/455 = 0.4945\\).)\nA coin is tossed until the third head appears. Find the probability that exactly 6 tosses are needed. (Ans. \\(\\binom52/2^6 = 10/64\\).)\nFor a negative binomial distribution with \\(k = 4\\) and mean \\(6\\), find \\(p\\) and the variance. (Ans. \\(p = 0.4\\), variance \\(15\\).)\nShow that the hypergeometric variance never exceeds the corresponding binomial variance.",
+    "crumbs": [
+      "Module II: Standard Distributions – Discrete II",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Negative Binomial and Hypergeometric Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "07-rectangular.html",
+    "href": "07-rectangular.html",
+    "title": "7  The Rectangular Distribution",
+    "section": "",
+    "text": "7.1 Definition\nThis module turns to continuous distributions. For a continuous random variable, \\(f(x)\\) is a probability density function (pdf): \\(f(x) \\ge 0\\), \\(\\int_{-\\infty}^{\\infty} f(x)\\,dx = 1\\), and probabilities are areas, \\(P(a \\le X \\le b) = \\int_a^b f(x)\\,dx\\). Moments are defined by integrals, \\(\\mu_r' = \\int x^r f(x)\\,dx\\).\nThe graph of \\(f(x)\\) is a rectangle of base \\(b - a\\) and height \\(1/(b-a)\\), so its area is \\(1\\); hence the name. Every sub-interval of the same length has the same probability:\n\\[\nP(c &lt; X &lt; d) = \\frac{d - c}{b - a}, \\qquad a \\le c &lt; d \\le b .\n\\]\nDistribution function.\n\\[\nF(x) = P(X \\le x) = \\begin{cases} 0, & x \\le a, \\\\ \\dfrac{x-a}{b-a}, & a &lt; x &lt; b, \\\\ 1, & x \\ge b. \\end{cases}\n\\]",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>The Rectangular Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "07-rectangular.html#definition",
+    "href": "07-rectangular.html#definition",
+    "title": "7  The Rectangular Distribution",
+    "section": "",
+    "text": "NoteDefinition\n\n\n\nA continuous random variable \\(X\\) has a rectangular (or continuous uniform) distribution on \\((a, b)\\) if\n\\[\nf(x) = \\begin{cases} \\dfrac{1}{b-a}, & a &lt; x &lt; b, \\\\[2mm] 0, & \\text{otherwise}, \\end{cases} \\qquad -\\infty &lt; a &lt; b &lt; \\infty .\n\\]\nWe write \\(X \\sim U(a, b)\\).",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>The Rectangular Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "07-rectangular.html#mean-and-variance",
+    "href": "07-rectangular.html#mean-and-variance",
+    "title": "7  The Rectangular Distribution",
+    "section": "7.2 Mean and variance",
+    "text": "7.2 Mean and variance\n\\[\nE(X) = \\int_a^b \\frac{x}{b-a}\\,dx = \\frac{1}{b-a}\\left[\\frac{x^2}{2}\\right]_a^b = \\frac{b^2-a^2}{2(b-a)} = \\frac{a+b}{2}.\n\\]\n\\[\nE(X^2) = \\int_a^b \\frac{x^2}{b-a}\\,dx = \\frac{b^3-a^3}{3(b-a)} = \\frac{b^2+ab+a^2}{3}.\n\\]\n\\[\nV(X) = \\frac{b^2+ab+a^2}{3} - \\frac{(a+b)^2}{4} = \\frac{4b^2+4ab+4a^2-3b^2-6ab-3a^2}{12} = \\frac{(b-a)^2}{12}, \\qquad \\text{SD} = \\frac{b-a}{\\sqrt{12}} .\n\\]",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>The Rectangular Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "07-rectangular.html#moment-generating-function",
+    "href": "07-rectangular.html#moment-generating-function",
+    "title": "7  The Rectangular Distribution",
+    "section": "7.3 Moment generating function",
+    "text": "7.3 Moment generating function\n\\[\nM_X(t) = \\int_a^b \\frac{e^{tx}}{b-a}\\,dx = \\frac{1}{b-a}\\left[\\frac{e^{tx}}{t}\\right]_a^b = \\frac{e^{bt} - e^{at}}{t(b-a)}, \\qquad t \\ne 0 .\n\\]",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>The Rectangular Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "07-rectangular.html#worked-examples",
+    "href": "07-rectangular.html#worked-examples",
+    "title": "7  The Rectangular Distribution",
+    "section": "7.4 Worked examples",
+    "text": "7.4 Worked examples\nExample 7.1. For the rectangular distribution \\(f(x) = \\dfrac{1}{2a}\\), \\(-a &lt; x &lt; a\\), show that \\(\\mu_{2r} = \\dfrac{a^{2r}}{2r+1}\\).\nSolution. \\(E(X) = 0\\) by symmetry, so central moments equal raw moments:\n\\[\n\\mu_{2r} = \\int_{-a}^{a} \\frac{x^{2r}}{2a}\\,dx = \\frac{1}{2a}\\left[\\frac{x^{2r+1}}{2r+1}\\right]_{-a}^{a} = \\frac{1}{2a}\\cdot\\frac{2a^{2r+1}}{2r+1} = \\frac{a^{2r}}{2r+1}.\n\\]\nExample 7.2. If \\(X\\) has a continuous distribution function \\(F\\), show that \\(Y = F(X)\\) is uniform on \\((0, 1)\\).\nSolution. For \\(0 &lt; y &lt; 1\\), since \\(F\\) is increasing,\n\\[\nP(Y \\le y) = P(F(X) \\le y) = P(X \\le F^{-1}(y)) = F(F^{-1}(y)) = y,\n\\]\nwhich is the distribution function of \\(U(0, 1)\\). This result is the basis of random number generation (Chapter 15).\nExample 7.3. A bus arrives every 15 minutes. A passenger arrives at a random time. Find the probability that he waits more than 10 minutes, and his mean waiting time.\nSolution. Waiting time \\(X \\sim U(0, 15)\\). \\(P(X &gt; 10) = 5/15 = 1/3\\); mean \\(= 7.5\\) minutes.",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>The Rectangular Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "07-rectangular.html#exercises",
+    "href": "07-rectangular.html#exercises",
+    "title": "7  The Rectangular Distribution",
+    "section": "Exercises",
+    "text": "Exercises\n\nDefine the rectangular distribution and obtain its mean and variance.\nDerive the MGF of the rectangular distribution and hence find its mean.\n\\(X \\sim U(-3, 3)\\). Find \\(P(|X| &lt; 2)\\) and \\(V(X)\\). (Ans. \\(2/3\\); \\(3\\).)\nIf \\(X \\sim U(0, 1)\\), find the distribution of \\(Y = -2\\log X\\). (Ans. exponential with mean 2.)",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>The Rectangular Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "08-exponential.html",
+    "href": "08-exponential.html",
+    "title": "8  The Exponential Distribution",
+    "section": "",
+    "text": "8.1 Definition\n\\(f\\) is a pdf since \\(\\int_0^\\infty \\theta e^{-\\theta x}\\,dx = \\left[-e^{-\\theta x}\\right]_0^\\infty = 1\\). The distribution function and the tail are\n\\[\nF(x) = 1 - e^{-\\theta x}, \\qquad P(X &gt; x) = e^{-\\theta x}, \\qquad x &gt; 0 .\n\\]\nThe exponential distribution is the standard model for waiting times and lifetimes: the time between successive arrivals of customers, the life of an electronic component, the time until the next telephone call. It is used widely in reliability theory and queuing theory. If events occur according to a Poisson process at rate \\(\\theta\\) per unit time, the waiting time between events is exponential with parameter \\(\\theta\\).",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The Exponential Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "08-exponential.html#definition",
+    "href": "08-exponential.html#definition",
+    "title": "8  The Exponential Distribution",
+    "section": "",
+    "text": "NoteDefinition\n\n\n\nA continuous random variable \\(X\\) has an exponential distribution with parameter \\(\\theta\\) if\n\\[\nf(x) = \\theta e^{-\\theta x}, \\qquad x &gt; 0,\\ \\theta &gt; 0,\n\\]\nand \\(0\\) otherwise.",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The Exponential Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "08-exponential.html#mean-and-variance",
+    "href": "08-exponential.html#mean-and-variance",
+    "title": "8  The Exponential Distribution",
+    "section": "8.2 Mean and variance",
+    "text": "8.2 Mean and variance\nWe use the gamma integral \\(\\int_0^\\infty e^{-\\theta x}x^{n-1}\\,dx = \\dfrac{\\Gamma(n)}{\\theta^n}\\) (Chapter 9), with \\(\\Gamma(n) = (n-1)!\\) for a positive integer \\(n\\).\n\\[\nE(X) = \\int_0^\\infty x\\,\\theta e^{-\\theta x}\\,dx = \\theta\\int_0^\\infty e^{-\\theta x}x^{2-1}\\,dx = \\theta\\cdot\\frac{\\Gamma(2)}{\\theta^2} = \\frac{1}{\\theta}.\n\\]\n\\[\nE(X^2) = \\theta\\int_0^\\infty e^{-\\theta x}x^{3-1}\\,dx = \\theta\\cdot\\frac{\\Gamma(3)}{\\theta^3} = \\frac{2}{\\theta^2}, \\qquad\nV(X) = \\frac{2}{\\theta^2} - \\frac{1}{\\theta^2} = \\frac{1}{\\theta^2}.\n\\]\nSo the mean and the standard deviation are equal, both \\(1/\\theta\\).",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The Exponential Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "08-exponential.html#moment-generating-function",
+    "href": "08-exponential.html#moment-generating-function",
+    "title": "8  The Exponential Distribution",
+    "section": "8.3 Moment generating function",
+    "text": "8.3 Moment generating function\nFor \\(t &lt; \\theta\\),\n\\[\nM_X(t) = \\int_0^\\infty e^{tx}\\theta e^{-\\theta x}\\,dx = \\theta\\int_0^\\infty e^{-(\\theta-t)x}\\,dx = \\theta\\left[\\frac{e^{-(\\theta-t)x}}{-(\\theta-t)}\\right]_0^\\infty = \\frac{\\theta}{\\theta - t} = \\left(1 - \\frac{t}{\\theta}\\right)^{-1}.\n\\]\nMoments from the MGF. Expanding, \\(\\left(1 - \\frac{t}{\\theta}\\right)^{-1} = \\sum_{r=0}^{\\infty}\\left(\\frac{t}{\\theta}\\right)^r\\). The coefficient of \\(t^r/r!\\) is \\(\\mu_r' = \\dfrac{r!}{\\theta^r}\\). So \\(\\mu_1' = 1/\\theta\\), \\(\\mu_2' = 2/\\theta^2\\), as before.",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The Exponential Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "08-exponential.html#memoryless-property",
+    "href": "08-exponential.html#memoryless-property",
+    "title": "8  The Exponential Distribution",
+    "section": "8.4 Memoryless property",
+    "text": "8.4 Memoryless property\n\n\n\n\n\n\nNoteTheorem\n\n\n\nIf \\(X\\) is exponential with parameter \\(\\theta\\), then for any \\(a, b &gt; 0\\),\n\\[\nP(X &gt; a + b \\mid X &gt; a) = P(X &gt; b).\n\\]\n\n\nProof. Since \\(\\{X &gt; a+b\\} \\subset \\{X &gt; a\\}\\),\n\\[\nP(X &gt; a+b \\mid X &gt; a) = \\frac{P(X &gt; a+b)}{P(X &gt; a)} = \\frac{e^{-\\theta(a+b)}}{e^{-\\theta a}} = e^{-\\theta b} = P(X &gt; b). \\qquad\\blacksquare\n\\]\nMeaning. If a component has already worked for \\(a\\) hours, the chance that it works for \\(b\\) more hours is the same as for a new component. The component does not “age”. The exponential distribution inherits this property from its discrete analogue, the geometric distribution (Chapter 5), and it is the only continuous distribution with this property.",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The Exponential Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "08-exponential.html#relation-with-the-gamma-distribution",
+    "href": "08-exponential.html#relation-with-the-gamma-distribution",
+    "title": "8  The Exponential Distribution",
+    "section": "8.5 Relation with the gamma distribution",
+    "text": "8.5 Relation with the gamma distribution\nThe exponential distribution is the gamma distribution (Chapter 9) with shape parameter \\(p = 1\\) and \\(m = \\theta\\). Conversely, the sum of \\(n\\) independent exponential variables with the same \\(\\theta\\) has a gamma distribution with parameters \\(\\theta\\) and \\(n\\) (Example 9.2).",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The Exponential Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "08-exponential.html#worked-examples",
+    "href": "08-exponential.html#worked-examples",
+    "title": "8  The Exponential Distribution",
+    "section": "8.6 Worked examples",
+    "text": "8.6 Worked examples\nExample 8.1. On average, 20 customers arrive at a shop every hour. Assuming exponential times between arrivals, find the probability that (a) the next customer arrives within 5 minutes, (b) no customer arrives during the next 10 minutes.\nSolution. Working in minutes, the arrival rate is \\(20/60 = 1/3\\) per minute, so the waiting time \\(X\\) is exponential with \\(\\theta = \\frac13\\) (mean 3 minutes): \\(f(x) = \\frac13 e^{-x/3}\\).\n\n\\(P(X &lt; 5) = 1 - e^{-5/3} = 1 - 0.1889 = 0.8111\\).\n\\(P(X &gt; 10) = e^{-10/3} = 0.0357\\).\n\nExample 8.2. The life of a bulb is exponential with mean 1000 hours. Find the probability that a bulb lasts more than 1500 hours, given that it has already lasted 500 hours.\nSolution. By the memoryless property, this equals \\(P(X &gt; 1000) = e^{-1000/1000} = e^{-1} = 0.3679\\).",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The Exponential Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "08-exponential.html#exercises",
+    "href": "08-exponential.html#exercises",
+    "title": "8  The Exponential Distribution",
+    "section": "Exercises",
+    "text": "Exercises\nReview questions\n\nDefine exponential distribution.\nState the memoryless property of exponential distribution.\nDerive the mean and MGF of exponential distribution.\nObtain the mean and variance of exponential distribution.\nProve the memoryless property of exponential distribution.\nState and prove the memoryless property of exponential distribution.\n\nProblems\n\nFind the median of the exponential distribution with parameter \\(\\theta\\). (Ans. \\(\\log 2/\\theta\\).)\nIf \\(X\\) is exponential with mean 4, find \\(P(X &gt; 6)\\) and \\(P(2 &lt; X &lt; 6)\\). (Ans. \\(e^{-1.5} = 0.2231\\); \\(e^{-0.5} - e^{-1.5} = 0.3834\\).)\nShow that for the exponential distribution, \\(\\mu_r' = r!/\\theta^r\\).",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>The Exponential Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "09-gamma.html",
+    "href": "09-gamma.html",
+    "title": "9  The Gamma Distribution",
+    "section": "",
+    "text": "9.1 The gamma function\nFor \\(p &gt; 0\\), the gamma function is\n\\[\n\\Gamma(p) = \\int_0^\\infty e^{-x}x^{p-1}\\,dx .\n\\]\nIts key properties:\nFormula (G) is used for almost every integral in this chapter.",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The Gamma Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "09-gamma.html#the-gamma-function",
+    "href": "09-gamma.html#the-gamma-function",
+    "title": "9  The Gamma Distribution",
+    "section": "",
+    "text": "\\(\\Gamma(p+1) = p\\,\\Gamma(p)\\) (integration by parts);\n\\(\\Gamma(1) = 1\\), so \\(\\Gamma(n) = (n-1)!\\) for a positive integer \\(n\\);\n\\(\\Gamma\\left(\\frac12\\right) = \\sqrt{\\pi}\\);\nsubstituting \\(x = my\\), for \\(m &gt; 0\\), \\[\n\\int_0^\\infty e^{-mx}x^{p-1}\\,dx = \\frac{\\Gamma(p)}{m^p}. \\tag{G}\n\\]",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The Gamma Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "09-gamma.html#definition",
+    "href": "09-gamma.html#definition",
+    "title": "9  The Gamma Distribution",
+    "section": "9.2 Definition",
+    "text": "9.2 Definition\n\n\n\n\n\n\nNoteDefinition\n\n\n\nA continuous random variable \\(X\\) has a gamma distribution with parameters \\(m &gt; 0\\) and \\(p &gt; 0\\) if\n\\[\nf(x) = \\frac{m^p}{\\Gamma(p)}\\,e^{-mx}x^{p-1}, \\qquad x &gt; 0,\n\\]\nand \\(0\\) otherwise. We write \\(X \\sim G(m, p)\\). Here \\(p\\) is the shape parameter and \\(m\\) the scale (rate) parameter.\n\n\nBy (G), \\(\\int_0^\\infty f(x)\\,dx = \\dfrac{m^p}{\\Gamma(p)}\\cdot\\dfrac{\\Gamma(p)}{m^p} = 1\\).\nWhen \\(m = 1\\), \\(f(x) = \\dfrac{e^{-x}x^{p-1}}{\\Gamma(p)}\\); this is the standard gamma distribution with parameter \\(p\\), written \\(\\gamma(p)\\).\nRelation with the exponential distribution. Putting \\(p = 1\\), \\(f(x) = me^{-mx}\\), \\(x &gt; 0\\): the exponential distribution (Chapter 8) is the gamma distribution with \\(p = 1\\).",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The Gamma Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "09-gamma.html#mean-and-variance",
+    "href": "09-gamma.html#mean-and-variance",
+    "title": "9  The Gamma Distribution",
+    "section": "9.3 Mean and variance",
+    "text": "9.3 Mean and variance\n\\[\nE(X) = \\frac{m^p}{\\Gamma(p)}\\int_0^\\infty e^{-mx}x^{(p+1)-1}\\,dx = \\frac{m^p}{\\Gamma(p)}\\cdot\\frac{\\Gamma(p+1)}{m^{p+1}} = \\frac{m^p}{\\Gamma(p)}\\cdot\\frac{p\\,\\Gamma(p)}{m^{p+1}} = \\frac{p}{m}.\n\\]\n\\[\nE(X^2) = \\frac{m^p}{\\Gamma(p)}\\cdot\\frac{\\Gamma(p+2)}{m^{p+2}} = \\frac{(p+1)p}{m^2}, \\qquad\nV(X) = \\frac{p^2+p}{m^2} - \\frac{p^2}{m^2} = \\frac{p}{m^2}.\n\\]",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The Gamma Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "09-gamma.html#moment-generating-function",
+    "href": "09-gamma.html#moment-generating-function",
+    "title": "9  The Gamma Distribution",
+    "section": "9.4 Moment generating function",
+    "text": "9.4 Moment generating function\nFor \\(t &lt; m\\),\n\\[\nM_X(t) = \\frac{m^p}{\\Gamma(p)}\\int_0^\\infty e^{-(m-t)x}x^{p-1}\\,dx = \\frac{m^p}{\\Gamma(p)}\\cdot\\frac{\\Gamma(p)}{(m-t)^p} = \\left(\\frac{m}{m-t}\\right)^p = \\left(1 - \\frac{t}{m}\\right)^{-p}.\n\\]\nMoments from the MGF. \\(M_X'(t) = \\dfrac{p}{m}\\left(1 - \\dfrac{t}{m}\\right)^{-p-1}\\) and \\(M_X''(t) = \\dfrac{p(p+1)}{m^2}\\left(1 - \\dfrac{t}{m}\\right)^{-p-2}\\), so \\(\\mu_1' = p/m\\) and \\(\\mu_2' = p(p+1)/m^2\\), as above.",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The Gamma Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "09-gamma.html#additive-property",
+    "href": "09-gamma.html#additive-property",
+    "title": "9  The Gamma Distribution",
+    "section": "9.5 Additive property",
+    "text": "9.5 Additive property\n\n\n\n\n\n\nNoteTheorem\n\n\n\nIf \\(X_1, \\ldots, X_k\\) are independent with \\(X_i \\sim G(m, p_i)\\) (same \\(m\\)), then \\(\\sum X_i \\sim G\\left(m, \\sum p_i\\right)\\).\n\n\nProof. \\(M_{\\sum X_i}(t) = \\prod_i\\left(1 - \\frac{t}{m}\\right)^{-p_i} = \\left(1 - \\frac{t}{m}\\right)^{-\\sum p_i}\\), the MGF of \\(G(m, \\sum p_i)\\). \\(\\blacksquare\\)",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The Gamma Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "09-gamma.html#worked-examples",
+    "href": "09-gamma.html#worked-examples",
+    "title": "9  The Gamma Distribution",
+    "section": "9.6 Worked examples",
+    "text": "9.6 Worked examples\nExample 9.1. Evaluate \\(\\int_0^\\infty e^{-2x}x^4\\,dx\\).\nSolution. By (G) with \\(m = 2\\), \\(p = 5\\): \\(\\dfrac{\\Gamma(5)}{2^5} = \\dfrac{24}{32} = \\dfrac34\\).\nExample 9.2. If \\(X_1, \\ldots, X_n\\) are independent exponential variables with parameter \\(\\lambda\\), find the distribution of \\(Y = \\sum X_i\\).\nSolution. Each \\(M_{X_i}(t) = \\left(1 - \\frac{t}{\\lambda}\\right)^{-1}\\), so \\(M_Y(t) = \\left(1 - \\frac{t}{\\lambda}\\right)^{-n}\\), the MGF of \\(G(\\lambda, n)\\):\n\\[\nf(y) = \\frac{\\lambda^n}{\\Gamma(n)}\\,e^{-\\lambda y}y^{n-1}, \\qquad y &gt; 0.\n\\]\nExample 9.3. \\(X \\sim G(2, 3)\\). Find its mean, variance and MGF.\nSolution. Mean \\(= 3/2\\), variance \\(= 3/4\\), MGF \\(= (1 - t/2)^{-3}\\), \\(t &lt; 2\\).",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The Gamma Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "09-gamma.html#exercises",
+    "href": "09-gamma.html#exercises",
+    "title": "9  The Gamma Distribution",
+    "section": "Exercises",
+    "text": "Exercises\nReview questions\n\nDefine gamma distribution.\nDefine gamma distribution and its relation with the exponential distribution.\nWrite down the PDF of a gamma random variable and the expression for the mean.\nObtain the mean and variance of gamma distribution.\nDerive the mean and MGF of gamma distribution.\n\nProblems\n\nShow that \\(\\Gamma(p+1) = p\\Gamma(p)\\), and hence that \\(\\Gamma(n) = (n-1)!\\).\nUse \\(\\Gamma\\left(\\frac12\\right) = \\sqrt{\\pi}\\) to find \\(\\Gamma\\left(\\frac52\\right)\\). (Ans. \\(\\frac34\\sqrt{\\pi}\\).)\nFor a gamma distribution the mean is 4 and the variance is 8. Find \\(m\\) and \\(p\\). (Ans. \\(m = \\frac12\\), \\(p = 2\\).)",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>The Gamma Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "10-beta.html",
+    "href": "10-beta.html",
+    "title": "10  Beta Distributions",
+    "section": "",
+    "text": "10.1 The beta function\nFor \\(m, n &gt; 0\\), the beta function is\n\\[\nB(m, n) = \\int_0^1 x^{m-1}(1-x)^{n-1}\\,dx = \\frac{\\Gamma(m)\\Gamma(n)}{\\Gamma(m+n)} .\n\\]\nIt is symmetric, \\(B(m, n) = B(n, m)\\), and it also has the form\n\\[\nB(m, n) = \\int_0^\\infty \\frac{x^{m-1}}{(1+x)^{m+n}}\\,dx .\n\\]",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Beta Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "10-beta.html#beta-distribution-of-the-first-kind",
+    "href": "10-beta.html#beta-distribution-of-the-first-kind",
+    "title": "10  Beta Distributions",
+    "section": "10.2 Beta distribution of the first kind",
+    "text": "10.2 Beta distribution of the first kind\n\n\n\n\n\n\nNoteDefinition\n\n\n\nA continuous random variable \\(X\\) has a beta distribution of the first kind with parameters \\(m &gt; 0\\), \\(n &gt; 0\\) if\n\\[\nf(x) = \\frac{1}{B(m, n)}\\,x^{m-1}(1-x)^{n-1}, \\qquad 0 &lt; x &lt; 1,\n\\]\nand \\(0\\) otherwise. We write \\(X \\sim \\beta_1(m, n)\\).\n\n\nWith \\(m = n = 1\\) it reduces to the rectangular distribution on \\((0, 1)\\). The shape of the curve depends on \\(m\\) and \\(n\\): symmetric when \\(m = n\\), and skewed otherwise. It is the usual model for a random proportion.\nMean. \\[\nE(X) = \\frac{1}{B(m,n)}\\int_0^1 x^{(m+1)-1}(1-x)^{n-1}\\,dx = \\frac{B(m+1, n)}{B(m, n)} = \\frac{\\Gamma(m+1)\\Gamma(n)}{\\Gamma(m+n+1)}\\cdot\\frac{\\Gamma(m+n)}{\\Gamma(m)\\Gamma(n)} = \\frac{m}{m+n}.\n\\]\nVariance. \\[\nE(X^2) = \\frac{B(m+2, n)}{B(m, n)} = \\frac{m(m+1)}{(m+n)(m+n+1)}, \\qquad\nV(X) = \\frac{m(m+1)}{(m+n)(m+n+1)} - \\frac{m^2}{(m+n)^2} = \\frac{mn}{(m+n)^2(m+n+1)}.\n\\]\nIn general, \\(\\mu_r' = \\dfrac{B(m+r, n)}{B(m, n)} = \\dfrac{m(m+1)\\cdots(m+r-1)}{(m+n)(m+n+1)\\cdots(m+n+r-1)}\\).\nMGF. The beta distribution has no MGF in closed form. Expanding \\(e^{tx} = \\sum_r t^rx^r/r!\\) and integrating term by term,\n\\[\nM_X(t) = \\sum_{r=0}^{\\infty}\\frac{t^r}{r!}\\,\\mu_r' = 1 + \\sum_{r=1}^{\\infty}\\frac{t^r}{r!}\\prod_{j=0}^{r-1}\\frac{m+j}{m+n+j}.\n\\]\nThe coefficient of \\(t\\) gives the mean \\(\\dfrac{m}{m+n}\\) again. In practice, beta moments are found directly from the beta integral.",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Beta Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "10-beta.html#beta-distribution-of-the-second-kind",
+    "href": "10-beta.html#beta-distribution-of-the-second-kind",
+    "title": "10  Beta Distributions",
+    "section": "10.3 Beta distribution of the second kind",
+    "text": "10.3 Beta distribution of the second kind\n\n\n\n\n\n\nNoteDefinition\n\n\n\nA continuous random variable \\(X\\) has a beta distribution of the second kind with parameters \\(m &gt; 0\\), \\(n &gt; 0\\) if\n\\[\nf(x) = \\frac{1}{B(m, n)}\\cdot\\frac{x^{m-1}}{(1+x)^{m+n}}, \\qquad 0 &lt; x &lt; \\infty,\n\\]\nand \\(0\\) otherwise. We write \\(X \\sim \\beta_2(m, n)\\).\n\n\nMean (for \\(n &gt; 1\\)): \\[\nE(X) = \\frac{1}{B(m,n)}\\int_0^\\infty\\frac{x^{(m+1)-1}}{(1+x)^{(m+1)+(n-1)}}\\,dx = \\frac{B(m+1, n-1)}{B(m, n)} = \\frac{m\\,\\Gamma(m)\\,\\Gamma(n-1)}{\\Gamma(m)\\,(n-1)\\Gamma(n-1)} = \\frac{m}{n-1}.\n\\]\nVariance (for \\(n &gt; 2\\)): \\(E(X^2) = \\dfrac{B(m+2, n-2)}{B(m,n)} = \\dfrac{m(m+1)}{(n-1)(n-2)}\\), and\n\\[\nV(X) = \\frac{m(m+1)}{(n-1)(n-2)} - \\frac{m^2}{(n-1)^2} = \\frac{m(m+n-1)}{(n-1)^2(n-2)}.\n\\]\nLink between the two kinds. If \\(X \\sim \\beta_2(m, n)\\), then \\(Y = \\dfrac{X}{1+X} \\sim \\beta_1(m, n)\\), and \\(\\dfrac{1}{1+X} = 1 - Y \\sim \\beta_1(n, m)\\).\nProof. \\(x = \\dfrac{y}{1-y}\\), \\(\\dfrac{dx}{dy} = \\dfrac{1}{(1-y)^2}\\) and \\(1 + x = \\dfrac{1}{1-y}\\). So\n\\[\ng(y) = \\frac{1}{B(m,n)}\\left(\\frac{y}{1-y}\\right)^{m-1}(1-y)^{m+n}\\cdot\\frac{1}{(1-y)^2} = \\frac{1}{B(m,n)}\\,y^{m-1}(1-y)^{n-1}, \\quad 0 &lt; y &lt; 1. \\qquad\\blacksquare\n\\]",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Beta Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "10-beta.html#relationship-between-gamma-and-beta-distributions",
+    "href": "10-beta.html#relationship-between-gamma-and-beta-distributions",
+    "title": "10  Beta Distributions",
+    "section": "10.4 Relationship between gamma and beta distributions",
+    "text": "10.4 Relationship between gamma and beta distributions\n\n\n\n\n\n\nNoteTheorem\n\n\n\nLet \\(X \\sim \\gamma(l)\\) and \\(Y \\sim \\gamma(k)\\) be independent standard gamma variables. Then\n\n\\(U = \\dfrac{X}{X+Y} \\sim \\beta_1(l, k)\\);\n\\(V = \\dfrac{X}{Y} \\sim \\beta_2(l, k)\\);\n\\(X + Y \\sim \\gamma(l + k)\\), and it is independent of \\(U\\).\n\n\n\nProof. The joint pdf of \\(X\\) and \\(Y\\) is\n\\[\nf(x, y) = \\frac{1}{\\Gamma(l)\\Gamma(k)}\\,e^{-(x+y)}x^{l-1}y^{k-1}, \\qquad x, y &gt; 0.\n\\]\nPut \\(u = \\dfrac{x}{x+y}\\) and \\(w = x + y\\), so that \\(x = uw\\), \\(y = w(1-u)\\), with \\(0 &lt; u &lt; 1\\), \\(w &gt; 0\\). The Jacobian is\n\\[\nJ = \\begin{vmatrix} \\partial x/\\partial u & \\partial x/\\partial w \\\\ \\partial y/\\partial u & \\partial y/\\partial w \\end{vmatrix} = \\begin{vmatrix} w & u \\\\ -w & 1-u \\end{vmatrix} = w(1-u) + uw = w .\n\\]\nHence the joint pdf of \\(U\\) and \\(W\\) is\n\\[\ng(u, w) = \\frac{1}{\\Gamma(l)\\Gamma(k)}\\,e^{-w}(uw)^{l-1}\\{w(1-u)\\}^{k-1}\\,w\n= \\left[\\frac{u^{l-1}(1-u)^{k-1}}{B(l, k)}\\right]\\left[\\frac{e^{-w}w^{l+k-1}}{\\Gamma(l+k)}\\right],\n\\]\nusing \\(\\Gamma(l)\\Gamma(k) = B(l,k)\\Gamma(l+k)\\). The joint pdf factorises, so \\(U\\) and \\(W\\) are independent, \\(U \\sim \\beta_1(l, k)\\) and \\(W = X + Y \\sim \\gamma(l+k)\\). This proves (1) and (3).\nFor (2), \\(V = \\dfrac{X}{Y} = \\dfrac{U}{1-U}\\). By the link between the two kinds of beta distribution (with \\(Y = U\\)), \\(V \\sim \\beta_2(l, k)\\). \\(\\blacksquare\\)\nThe same results hold for \\(X \\sim G(m, l)\\) and \\(Y \\sim G(m, k)\\) with a common \\(m\\), since \\(m\\) cancels in the ratios.",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Beta Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "10-beta.html#worked-examples",
+    "href": "10-beta.html#worked-examples",
+    "title": "10  Beta Distributions",
+    "section": "10.5 Worked examples",
+    "text": "10.5 Worked examples\nExample 10.1. \\(X \\sim \\beta_1(2, 3)\\). Find its mean and variance, and \\(P(X &lt; \\frac12)\\).\nSolution. Mean \\(= 2/5 = 0.4\\); variance \\(= \\dfrac{6}{25 \\times 6} = 0.04\\). \\(B(2,3) = \\dfrac{1!\\,2!}{4!} = \\dfrac{1}{12}\\), so \\(f(x) = 12x(1-x)^2\\) and\n\\[\nP\\left(X &lt; \\tfrac12\\right) = 12\\int_0^{1/2}(x - 2x^2 + x^3)\\,dx = 12\\left(\\tfrac18 - \\tfrac{1}{12} + \\tfrac{1}{64}\\right) = \\tfrac{11}{16}.\n\\]\nExample 10.2. \\(X \\sim \\beta_2(3, 4)\\). Find its mean and variance.\nSolution. Mean \\(= 3/(4-1) = 1\\); variance \\(= \\dfrac{3(3+4-1)}{3^2 \\times 2} = \\dfrac{18}{18} = 1\\).",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Beta Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "10-beta.html#exercises",
+    "href": "10-beta.html#exercises",
+    "title": "10  Beta Distributions",
+    "section": "Exercises",
+    "text": "Exercises\nReview questions\n\nDefine beta distribution.\nDefine beta distribution of the first kind.\nDefine beta distribution of the second kind.\nWrite down the expression for the PDF of beta distribution of the first and second kind.\nObtain the mean and variance of beta distribution.\nDerive the mean and MGF of beta distribution.\nEstablish the relationship between gamma and beta distributions.\n\nProblems\n\nShow that \\(\\beta_1(1, 1)\\) is the rectangular distribution on \\((0, 1)\\).\nIf \\(X \\sim \\beta_1(m, n)\\), show that \\(1 - X \\sim \\beta_1(n, m)\\).\nIf \\(X\\) and \\(Y\\) are independent exponential variables with the same parameter, show that \\(X/(X+Y)\\) is uniform on \\((0, 1)\\).",
+    "crumbs": [
+      "Module III: Standard Distributions – Continuous",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Beta Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html",
+    "href": "11-normal.html",
+    "title": "11  The Normal Distribution",
+    "section": "",
+    "text": "11.1 Definition\nThe normal distribution is the most important distribution in statistics. It was first obtained by Abraham De Moivre (1667–1754) as a limiting form of the binomial distribution, and was later developed by Laplace (1749–1827) and Gauss (1777–1855), who found it to describe errors of observation in astronomy. For this reason it is also called the Gaussian distribution or the normal law of errors.\nOnce \\(\\mu\\) and \\(\\sigma\\) are known, the curve is completely determined. Changing \\(\\mu\\) shifts the curve along the \\(x\\)-axis; increasing \\(\\sigma\\) makes it flatter and wider.",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#definition",
+    "href": "11-normal.html#definition",
+    "title": "11  The Normal Distribution",
+    "section": "",
+    "text": "NoteDefinition\n\n\n\nA continuous random variable \\(X\\) has a normal distribution with parameters \\(\\mu\\) and \\(\\sigma\\) if\n\\[\nf(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}, \\qquad -\\infty &lt; x &lt; \\infty;\\quad -\\infty &lt; \\mu &lt; \\infty,\\ \\sigma &gt; 0 .\n\\]\nWe write \\(X \\sim N(\\mu, \\sigma)\\), where \\(\\mu\\) is the mean and \\(\\sigma\\) the standard deviation. (Many books write \\(N(\\mu, \\sigma^2)\\) with the variance instead; check which convention a question uses.)",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#standard-normal-distribution",
+    "href": "11-normal.html#standard-normal-distribution",
+    "title": "11  The Normal Distribution",
+    "section": "11.2 Standard normal distribution",
+    "text": "11.2 Standard normal distribution\n\n\n\n\n\n\nNoteDefinition\n\n\n\nIf \\(X \\sim N(\\mu, \\sigma)\\), the variable \\(Z = \\dfrac{X - \\mu}{\\sigma}\\) is the standard normal variate. Its pdf is\n\\[\n\\varphi(z) = \\frac{1}{\\sqrt{2\\pi}}\\,e^{-z^2/2}, \\qquad -\\infty &lt; z &lt; \\infty,\n\\]\nso \\(Z \\sim N(0, 1)\\): mean \\(0\\), standard deviation \\(1\\).\n\n\nDerivation. With \\(x = \\mu + \\sigma z\\), \\(dx = \\sigma\\,dz\\), so \\(\\varphi(z) = f(x)\\left|\\dfrac{dx}{dz}\\right| = \\dfrac{1}{\\sigma\\sqrt{2\\pi}}e^{-z^2/2}\\cdot\\sigma\\).\nEvery normal probability reduces to a standard normal probability:\n\\[\nP(a \\le X \\le b) = P\\left(\\frac{a-\\mu}{\\sigma} \\le Z \\le \\frac{b-\\mu}{\\sigma}\\right),\n\\]\nwhich is read from the table of areas under the standard normal curve.",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#the-total-area-is-one",
+    "href": "11-normal.html#the-total-area-is-one",
+    "title": "11  The Normal Distribution",
+    "section": "11.3 The total area is one",
+    "text": "11.3 The total area is one\nSince \\(\\varphi\\) is symmetric about \\(0\\), put \\(u = z^2/2\\), so \\(z = \\sqrt{2u}\\) and \\(dz = du/\\sqrt{2u}\\):\n\\[\n\\int_{-\\infty}^{\\infty}\\varphi(z)\\,dz = \\frac{2}{\\sqrt{2\\pi}}\\int_0^\\infty e^{-z^2/2}\\,dz = \\frac{2}{\\sqrt{2\\pi}}\\int_0^\\infty e^{-u}\\frac{du}{\\sqrt{2u}} = \\frac{1}{\\sqrt{\\pi}}\\int_0^\\infty e^{-u}u^{\\frac12-1}\\,du = \\frac{\\Gamma(\\frac12)}{\\sqrt{\\pi}} = 1 .\n\\]",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#properties-of-the-normal-curve",
+    "href": "11-normal.html#properties-of-the-normal-curve",
+    "title": "11  The Normal Distribution",
+    "section": "11.4 Properties of the normal curve",
+    "text": "11.4 Properties of the normal curve\n\nThe curve is bell-shaped and symmetric about the line \\(x = \\mu\\): \\(f(\\mu + c) = f(\\mu - c)\\) for every \\(c\\).\nMean = median = mode \\(= \\mu\\).\nThe maximum ordinate is at \\(x = \\mu\\), and equals \\(\\dfrac{1}{\\sigma\\sqrt{2\\pi}}\\).\nThe curve extends from \\(-\\infty\\) to \\(\\infty\\) and never touches the \\(x\\)-axis; the \\(x\\)-axis is an asymptote.\nThe points of inflexion are at \\(x = \\mu \\pm \\sigma\\).\nAll odd central moments are zero: \\(\\mu_{2r+1} = 0\\). Hence \\(\\beta_1 = 0\\).\nEven central moments: \\(\\mu_{2r} = 1\\cdot3\\cdot5\\cdots(2r-1)\\,\\sigma^{2r}\\). Hence \\(\\mu_2 = \\sigma^2\\), \\(\\mu_4 = 3\\sigma^4\\) and \\(\\beta_2 = 3\\) (mesokurtic).\nQuartile deviation \\(\\approx \\frac23\\sigma\\), mean deviation \\(\\approx \\frac45\\sigma\\), so \\(\\text{QD} : \\text{MD} : \\text{SD} \\approx 10 : 12 : 15\\).\nThe quartiles are equidistant from the median: \\(Q_1, Q_3 = \\mu \\mp 0.6745\\sigma\\).\nArea property: \\(P(\\mu-\\sigma \\le X \\le \\mu+\\sigma) = 0.6827\\), \\(P(\\mu-2\\sigma \\le X \\le \\mu+2\\sigma) = 0.9545\\), \\(P(\\mu-3\\sigma \\le X \\le \\mu+3\\sigma) = 0.9973\\).\nThe MGF is \\(e^{\\mu t + \\sigma^2t^2/2}\\).\nA linear combination of independent normal variables is normal (additive property).\n\nEach property is proved below.",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#mean-and-variance",
+    "href": "11-normal.html#mean-and-variance",
+    "title": "11  The Normal Distribution",
+    "section": "11.5 Mean and variance",
+    "text": "11.5 Mean and variance\nWith \\(x = \\mu + \\sigma z\\),\n\\[\nE(X) = \\int_{-\\infty}^{\\infty}(\\mu + \\sigma z)\\varphi(z)\\,dz = \\mu\\int\\varphi(z)\\,dz + \\sigma\\int z\\varphi(z)\\,dz = \\mu \\cdot 1 + \\sigma \\cdot 0 = \\mu,\n\\]\nsince \\(z\\varphi(z)\\) is an odd function. For the variance,\n\\[\nV(X) = E(X-\\mu)^2 = \\sigma^2\\int_{-\\infty}^{\\infty}z^2\\varphi(z)\\,dz = \\frac{2\\sigma^2}{\\sqrt{2\\pi}}\\int_0^\\infty z^2e^{-z^2/2}\\,dz .\n\\]\nWith \\(u = z^2/2\\) this is \\(\\dfrac{2\\sigma^2}{\\sqrt{2\\pi}}\\int_0^\\infty 2u\\,e^{-u}\\dfrac{du}{\\sqrt{2u}} = \\dfrac{2\\sigma^2}{\\sqrt{\\pi}}\\Gamma\\left(\\tfrac32\\right) = \\dfrac{2\\sigma^2}{\\sqrt{\\pi}}\\cdot\\dfrac{\\sqrt{\\pi}}{2} = \\sigma^2\\).\nSo the mean is \\(\\mu\\) and the standard deviation is \\(\\sigma\\).",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#median-and-mode",
+    "href": "11-normal.html#median-and-mode",
+    "title": "11  The Normal Distribution",
+    "section": "11.6 Median and mode",
+    "text": "11.6 Median and mode\nMedian. By symmetry about \\(\\mu\\), \\(\\int_{-\\infty}^{\\mu}f(x)\\,dx = \\frac12\\), so the median is \\(\\mu\\).\nMode. \\(\\log f(x) = \\text{const} - \\dfrac{(x-\\mu)^2}{2\\sigma^2}\\), so\n\\[\nf'(x) = -\\frac{x-\\mu}{\\sigma^2}\\,f(x), \\qquad f''(x) = f(x)\\left[\\frac{(x-\\mu)^2}{\\sigma^4} - \\frac{1}{\\sigma^2}\\right].\n\\]\n\\(f'(x) = 0\\) gives \\(x = \\mu\\), and \\(f''(\\mu) = -\\dfrac{f(\\mu)}{\\sigma^2} &lt; 0\\), so \\(f\\) has its maximum at \\(x = \\mu\\). The mode is \\(\\mu\\).\nHence mean = median = mode = \\(\\mu\\).\nPoints of inflexion. \\(f''(x) = 0\\) gives \\((x-\\mu)^2 = \\sigma^2\\), that is \\(x = \\mu \\pm \\sigma\\), and \\(f''\\) changes sign there.",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#central-moments",
+    "href": "11-normal.html#central-moments",
+    "title": "11  The Normal Distribution",
+    "section": "11.7 Central moments",
+    "text": "11.7 Central moments\nOdd order. \\(\\mu_{2r+1} = \\sigma^{2r+1}\\int_{-\\infty}^{\\infty}z^{2r+1}\\varphi(z)\\,dz = 0\\), since the integrand is an odd function. So all odd central moments vanish.\nEven order. Using symmetry and \\(u = z^2/2\\),\n\\[\n\\mu_{2r} = \\sigma^{2r}\\int_{-\\infty}^{\\infty}z^{2r}\\varphi(z)\\,dz = \\frac{2\\sigma^{2r}}{\\sqrt{2\\pi}}\\int_0^\\infty z^{2r}e^{-z^2/2}\\,dz\n= \\frac{2\\sigma^{2r}}{\\sqrt{2\\pi}}\\int_0^\\infty(2u)^re^{-u}\\frac{du}{\\sqrt{2u}} = \\frac{2^r\\sigma^{2r}}{\\sqrt{\\pi}}\\,\\Gamma\\left(r + \\tfrac12\\right).\n\\]\nNow \\(\\Gamma\\left(r+\\frac12\\right) = \\left(r-\\frac12\\right)\\left(r-\\frac32\\right)\\cdots\\frac12\\sqrt{\\pi} = \\dfrac{(2r-1)(2r-3)\\cdots3\\cdot1}{2^r}\\sqrt{\\pi}\\), so\n\\[\n\\mu_{2r} = 1\\cdot3\\cdot5\\cdots(2r-1)\\,\\sigma^{2r}.\n\\]\nRecurrence relation. Replacing \\(r\\) by \\(r+1\\),\n\\[\n\\frac{\\mu_{2r+2}}{\\mu_{2r}} = \\frac{2^{r+1}\\sigma^{2r+2}\\Gamma(r+\\frac32)}{2^r\\sigma^{2r}\\Gamma(r+\\frac12)} = 2\\sigma^2\\left(r+\\tfrac12\\right),\n\\qquad\\text{so}\\qquad \\mu_{2r+2} = (2r+1)\\sigma^2\\mu_{2r}.\n\\]\nWith \\(\\mu_0 = 1\\): \\(\\mu_2 = \\sigma^2\\) and \\(\\mu_4 = 3\\sigma^2\\cdot\\sigma^2 = 3\\sigma^4\\).\nSkewness and kurtosis. \\(\\beta_1 = \\mu_3^2/\\mu_2^3 = 0\\) and \\(\\beta_2 = \\mu_4/\\mu_2^2 = 3\\sigma^4/\\sigma^4 = 3\\), so \\(\\gamma_1 = \\gamma_2 = 0\\). The normal distribution is symmetric and mesokurtic; it is the standard against which the kurtosis of other distributions is judged.",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#mean-deviation-about-the-mean",
+    "href": "11-normal.html#mean-deviation-about-the-mean",
+    "title": "11  The Normal Distribution",
+    "section": "11.8 Mean deviation about the mean",
+    "text": "11.8 Mean deviation about the mean\n\\[\n\\text{MD} = E|X - \\mu| = \\sigma\\int_{-\\infty}^{\\infty}|z|\\varphi(z)\\,dz = \\frac{2\\sigma}{\\sqrt{2\\pi}}\\int_0^\\infty z\\,e^{-z^2/2}\\,dz = \\frac{2\\sigma}{\\sqrt{2\\pi}}\\left[-e^{-z^2/2}\\right]_0^\\infty = \\sigma\\sqrt{\\frac{2}{\\pi}} .\n\\]\nNumerically, \\(\\text{MD} = 0.7979\\,\\sigma \\approx \\dfrac45\\sigma\\).",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#quartile-deviation",
+    "href": "11-normal.html#quartile-deviation",
+    "title": "11  The Normal Distribution",
+    "section": "11.9 Quartile deviation",
+    "text": "11.9 Quartile deviation\nThe upper quartile \\(Q_3\\) satisfies \\(P(X \\le Q_3) = 0.75\\), that is \\(P\\left(0 \\le Z \\le \\frac{Q_3 - \\mu}{\\sigma}\\right) = 0.25\\). From the table, \\(\\frac{Q_3-\\mu}{\\sigma} = 0.6745\\). By symmetry \\(\\frac{Q_1-\\mu}{\\sigma} = -0.6745\\). Hence\n\\[\nQ_1 = \\mu - 0.6745\\sigma, \\qquad Q_3 = \\mu + 0.6745\\sigma, \\qquad \\text{QD} = \\frac{Q_3 - Q_1}{2} = 0.6745\\,\\sigma \\approx \\frac23\\sigma .\n\\]",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#moment-generating-function",
+    "href": "11-normal.html#moment-generating-function",
+    "title": "11  The Normal Distribution",
+    "section": "11.10 Moment generating function",
+    "text": "11.10 Moment generating function\nWith \\(x = \\mu + \\sigma z\\) and completing the square, \\(tz\\sigma - \\frac{z^2}{2} = -\\frac12(z - \\sigma t)^2 + \\frac{\\sigma^2t^2}{2}\\):\n\\[\nM_X(t) = E(e^{tX}) = e^{\\mu t}\\int_{-\\infty}^{\\infty}e^{t\\sigma z}\\frac{1}{\\sqrt{2\\pi}}e^{-z^2/2}\\,dz\n= e^{\\mu t + \\frac{\\sigma^2t^2}{2}}\\int_{-\\infty}^{\\infty}\\frac{1}{\\sqrt{2\\pi}}e^{-\\frac{(z-\\sigma t)^2}{2}}\\,dz = e^{\\mu t + \\frac{\\sigma^2t^2}{2}},\n\\]\nsince the last integral is the total area under a normal curve with mean \\(\\sigma t\\) and SD \\(1\\).\n\nStandard normal: with \\(\\mu = 0\\), \\(\\sigma = 1\\), \\(M_Z(t) = e^{t^2/2}\\).\nCentral MGF: \\(E\\left(e^{t(X-\\mu)}\\right) = e^{-\\mu t}M_X(t) = e^{\\sigma^2t^2/2} = \\sum_{r=0}^{\\infty}\\dfrac{(\\sigma^2t^2/2)^r}{r!}\\). The coefficient of \\(\\dfrac{t^{2r}}{(2r)!}\\) is \\(\\dfrac{(2r)!}{2^r r!}\\sigma^{2r} = 1\\cdot3\\cdots(2r-1)\\sigma^{2r}\\), which confirms the even moments, while odd powers of \\(t\\) are absent, so the odd moments are zero.",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#additive-property",
+    "href": "11-normal.html#additive-property",
+    "title": "11  The Normal Distribution",
+    "section": "11.11 Additive property",
+    "text": "11.11 Additive property\n\n\n\n\n\n\nNoteTheorem\n\n\n\n\nIf \\(X_1 \\sim N(\\mu_1, \\sigma_1)\\) and \\(X_2 \\sim N(\\mu_2, \\sigma_2)\\) are independent, then \\(X_1 + X_2 \\sim N\\left(\\mu_1 + \\mu_2,\\ \\sqrt{\\sigma_1^2 + \\sigma_2^2}\\right)\\).\nIf \\(X_i \\sim N(\\mu_i, \\sigma_i)\\), \\(i = 1, \\ldots, n\\), are independent, then \\(Y = \\sum X_i\\) is normal with mean \\(\\sum\\mu_i\\) and variance \\(\\sum\\sigma_i^2\\).\nMore generally, \\(Y = \\sum a_iX_i\\) (\\(a_i\\) constants) is normal with mean \\(\\sum a_i\\mu_i\\) and variance \\(\\sum a_i^2\\sigma_i^2\\).\n\n\n\nProof. Since \\(M_{aX}(t) = M_X(at)\\), for each \\(i\\), \\(M_{a_iX_i}(t) = e^{a_i\\mu_it + \\frac12a_i^2\\sigma_i^2t^2}\\). By independence,\n\\[\nM_Y(t) = \\prod_{i=1}^{n}M_{a_iX_i}(t) = \\exp\\left\\{\\left(\\sum a_i\\mu_i\\right)t + \\frac12\\left(\\sum a_i^2\\sigma_i^2\\right)t^2\\right\\},\n\\]\nwhich is the MGF of a normal distribution with mean \\(\\sum a_i\\mu_i\\) and variance \\(\\sum a_i^2\\sigma_i^2\\). By uniqueness of MGFs this proves (3). Taking every \\(a_i = 1\\) gives (2), and \\(n = 2\\) gives (1). \\(\\blacksquare\\)\nIn particular, \\(X_1 - X_2 \\sim N\\left(\\mu_1 - \\mu_2,\\ \\sqrt{\\sigma_1^2 + \\sigma_2^2}\\right)\\): the variances add even for a difference.",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#area-under-the-normal-curve",
+    "href": "11-normal.html#area-under-the-normal-curve",
+    "title": "11  The Normal Distribution",
+    "section": "11.12 Area under the normal curve",
+    "text": "11.12 Area under the normal curve\nThe table gives \\(A(z) = P(0 \\le Z \\le z)\\), the area between \\(0\\) and \\(z\\). By symmetry, \\(P(-z \\le Z \\le 0) = A(z)\\) and the area on each side of \\(0\\) is \\(0.5\\). Some useful values:\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\\(z\\)\n0.5\n0.6745\n1\n1.5\n1.96\n2\n2.58\n3\n\n\n\n\n\\(A(z)\\)\n0.1915\n0.2500\n0.3413\n0.4332\n0.4750\n0.4772\n0.4951\n0.49865\n\n\n\nHence\n\\[\nP(-1 \\le Z \\le 1) = 0.6827,\\qquad P(-2 \\le Z \\le 2) = 0.9545,\\qquad P(-3 \\le Z \\le 3) = 0.9973 .\n\\]\nSo 68.27% of the area lies within one SD of the mean, 95.45% within two and 99.73% within three. Practically all the area lies between \\(\\mu - 3\\sigma\\) and \\(\\mu + 3\\sigma\\).",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#normal-distribution-as-a-limiting-form-of-the-binomial",
+    "href": "11-normal.html#normal-distribution-as-a-limiting-form-of-the-binomial",
+    "title": "11  The Normal Distribution",
+    "section": "11.13 Normal distribution as a limiting form of the binomial",
+    "text": "11.13 Normal distribution as a limiting form of the binomial\nIf \\(X \\sim B(n, p)\\) and \\(n \\to \\infty\\) with \\(p\\) fixed (neither very small nor very large), then \\(Z = \\dfrac{X - np}{\\sqrt{npq}}\\) tends to the standard normal distribution.\nOutline of proof. \\(M_Z(t) = e^{-npt/\\sqrt{npq}}\\left(q + pe^{t/\\sqrt{npq}}\\right)^n\\). Taking logarithms and expanding in powers of \\(1/\\sqrt{n}\\), all terms vanish as \\(n \\to \\infty\\) except \\(t^2/2\\), so \\(M_Z(t) \\to e^{t^2/2}\\), the MGF of \\(N(0, 1)\\).\nIn the same way, the Poisson distribution \\(P(\\lambda)\\) tends to the normal as \\(\\lambda \\to \\infty\\).",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#importance-and-merits-of-the-normal-distribution",
+    "href": "11-normal.html#importance-and-merits-of-the-normal-distribution",
+    "title": "11  The Normal Distribution",
+    "section": "11.14 Importance and merits of the normal distribution",
+    "text": "11.14 Importance and merits of the normal distribution\n\nMany distributions met in practice (heights, weights, marks, measurement errors, yields) are approximately normal.\nThe binomial, Poisson and many other distributions tend to the normal for large samples, so normal probabilities can be used to approximate them.\nSampling distributions of most statistics (for example the sample mean) are approximately normal for large samples. This is the basis of large-sample tests of significance.\nThe theory of small-sample tests (\\(t\\), \\(\\chi^2\\), \\(F\\)) is built on the assumption that the population is normal.\nIt is mathematically convenient: all its properties have simple closed forms, and linear combinations of normal variables are normal.\nIt is used in statistical quality control, in the theory of errors, and in setting the confidence limits of estimates.",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "11-normal.html#exercises",
+    "href": "11-normal.html#exercises",
+    "title": "11  The Normal Distribution",
+    "section": "Exercises",
+    "text": "Exercises\nReview questions\n\nDefine normal distribution.\nDefine standard normal distribution.\nWrite down any four important properties of the normal curve.\nWhat are the merits of normal distribution?\nWhat is the area under the standard normal curve from \\(-3\\) to \\(+3\\)?\nShow that the odd order central moments of normal distribution are zero.\nDerive the recurrence relation for the even order central moments of a normal distribution.\nDerive the even order central moments of a normal distribution.\nShow that the even order central moments of a normal distribution are \\(\\mu_{2r} = 1\\cdot3\\cdot5\\cdots(2r-1)\\sigma^{2r}\\).\nShow that the kurtosis of a normal distribution is 3.\nDerive the mean and variance of a normal distribution.\nProve that for a normal distribution, mean = median = mode.\nDerive the mean deviation about the mean of a normal distribution.\nShow that the mean deviation about the mean of normal distribution is \\(\\frac45\\sigma\\) (approximately).\nDerive the quartile deviation of a normal distribution.\nShow that the quartile deviation of normal distribution is \\(\\frac23\\sigma\\) (approximately).\nDerive the MGF of a normal distribution.\nShow that the moment generating function of a normal distribution is \\(M_X(t) = e^{\\mu t + \\frac{t^2\\sigma^2}{2}}\\).\nDerive the MGF of a standard normal distribution.\nState the additive property of normal distribution.\nIf \\(X_1 \\sim N(\\mu_1, \\sigma_1)\\) and \\(X_2 \\sim N(\\mu_2, \\sigma_2)\\) are independent, show that \\(X_1 + X_2 \\sim N\\left(\\mu_1 + \\mu_2, \\sqrt{\\sigma_1^2 + \\sigma_2^2}\\right)\\).\nShow that if \\(X_i\\), \\(i = 1, 2, \\ldots, n\\), are \\(n\\) independent normal variates with mean \\(\\mu_i\\) and standard deviation \\(\\sigma_i\\), then \\(Y = \\sum_{i=1}^{n}X_i\\) is normally distributed with mean \\(\\sum\\mu_i\\) and variance \\(\\sum\\sigma_i^2\\).\nIf \\(X_i\\), \\(i = 1, 2, \\ldots, n\\), are \\(n\\) independent normal variates with mean \\(\\mu_i\\) and standard deviation \\(\\sigma_i\\), show that \\(Y = \\sum_{i=1}^{n}a_iX_i\\) is normally distributed with mean \\(\\sum a_i\\mu_i\\) and variance \\(\\sum a_i^2\\sigma_i^2\\), where the \\(a_i\\) are constants.\nFind the points of inflexion of the normal curve.\nUnder what conditions does the binomial distribution tend to the normal distribution?",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>The Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "12-normal-problems.html",
+    "href": "12-normal-problems.html",
+    "title": "12  Problems on the Normal Distribution",
+    "section": "",
+    "text": "12.1 Method\nTo find a probability for \\(X \\sim N(\\mu, \\sigma)\\):\nThe table values used in this chapter are:",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Problems on the Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "12-normal-problems.html#method",
+    "href": "12-normal-problems.html#method",
+    "title": "12  Problems on the Normal Distribution",
+    "section": "",
+    "text": "convert each limit to a standard score, \\(z = \\dfrac{x - \\mu}{\\sigma}\\);\ndraw a rough sketch of the standard normal curve and shade the required area;\nread the areas \\(A(z) = P(0 \\le Z \\le z)\\) from the table, using symmetry for negative \\(z\\) and the fact that each half of the curve has area \\(0.5\\).\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\\(z\\)\n0.25\n0.43\n0.5\n0.6\n0.75\n0.8\n1\n1.25\n1.5\n2\n2.4\n2.75\n\n\n\n\n\\(A(z)\\)\n0.0987\n0.1664\n0.1915\n0.2257\n0.2734\n0.2881\n0.3413\n0.3944\n0.4332\n0.4772\n0.4918\n0.4970",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Problems on the Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "12-normal-problems.html#worked-examples",
+    "href": "12-normal-problems.html#worked-examples",
+    "title": "12  Problems on the Normal Distribution",
+    "section": "12.2 Worked examples",
+    "text": "12.2 Worked examples\nExample 12.1. \\(X\\) is normal with mean 42 and SD 4. Find the probability that \\(X\\) is (i) less than 50, (ii) greater than 50, (iii) between 43 and 45, (iv) between 40 and 44.\nSolution. \\(z = (x - 42)/4\\).\n\n\\(x = 50\\) gives \\(z = 2\\): \\(P(X &lt; 50) = 0.5 + A(2) = 0.5 + 0.4772 = 0.9772\\).\n\\(P(X &gt; 50) = 1 - 0.9772 = 0.0228\\).\n\\(x = 43, 45\\) give \\(z = 0.25, 0.75\\): \\(P = A(0.75) - A(0.25) = 0.2734 - 0.0987 = 0.1747\\).\n\\(x = 40, 44\\) give \\(z = -0.5, 0.5\\): \\(P = 2A(0.5) = 2 \\times 0.1915 = 0.3830\\).\n\nExample 12.2. \\(X\\) is normal with mean 42 and SD 4. Find the probability that \\(X\\) is (i) less than 40, (ii) greater than 40, (iii) between 37 and 41.\nSolution. (i) \\(z = -0.5\\): \\(P(X &lt; 40) = 0.5 - 0.1915 = 0.3085\\). (ii) \\(P(X &gt; 40) = 1 - 0.3085 = 0.6915\\). (iii) \\(z = -1.25\\) and \\(-0.25\\): \\(P = A(1.25) - A(0.25) = 0.3944 - 0.0987 = 0.2957\\).\nExample 12.3. The heights of students are normal with mean 165 cm and SD 5 cm. Find the probability that a student’s height is (i) more than 177 cm, (ii) less than 162 cm, (iii) between 161 and 169 cm.\nSolution. \\(z = (x - 165)/5\\). (i) \\(z = 2.4\\): \\(P = 0.5 - 0.4918 = 0.0082\\). (ii) \\(z = -0.6\\): \\(P = 0.5 - 0.2257 = 0.2743\\). (iii) \\(z = \\pm 0.8\\): \\(P = 2 \\times 0.2881 = 0.5762\\).\nExample 12.4. The average IQ of 800 children is 98, with SD 8. Assuming normality, find the expected number of children with IQ (i) between 100 and 120, (ii) less than 100, (iii) greater than 110.\nSolution. \\(z = (x - 98)/8\\): \\(x = 100, 110, 120\\) give \\(z = 0.25, 1.5, 2.75\\).\n\n\\(P = A(2.75) - A(0.25) = 0.4970 - 0.0987 = 0.3983\\); number \\(= 800 \\times 0.3983 \\approx 319\\).\n\\(P = 0.5 + 0.0987 = 0.5987\\); number \\(= 800 \\times 0.5987 \\approx 479\\).\n\\(P = 0.5 - 0.4332 = 0.0668\\); number \\(= 800 \\times 0.0668 \\approx 53\\).\n\nExample 12.5. \\(X_1\\) and \\(X_2\\) are independent normal variables with means 3 and 4 and variances 4 and 5. Find \\(P(4 \\le X_1 + X_2 \\le 13)\\).\nSolution. By the additive property, \\(S = X_1 + X_2\\) is normal with mean \\(7\\) and variance \\(9\\), so SD \\(= 3\\). The limits give \\(z = (4-7)/3 = -1\\) and \\(z = (13-7)/3 = 2\\):\n\\[\nP(4 \\le S \\le 13) = A(1) + A(2) = 0.3413 + 0.4772 = 0.8185 .\n\\]\nExample 12.6. \\(X_1\\) and \\(X_2\\) are independent normal variables with means \\(-1\\) and \\(2\\) and variances \\(3\\) and \\(7\\). Find \\(a\\) and \\(b\\) such that \\(aX_1 + bX_2\\) is standard normal.\nSolution. \\(aX_1 + bX_2\\) is normal with mean \\(-a + 2b\\) and variance \\(3a^2 + 7b^2\\). For \\(N(0, 1)\\) we need\n\\[\n-a + 2b = 0, \\qquad 3a^2 + 7b^2 = 1 .\n\\]\nThe first gives \\(a = 2b\\); then \\(12b^2 + 7b^2 = 19b^2 = 1\\), so \\(b = \\pm\\dfrac{1}{\\sqrt{19}}\\) and \\(a = \\pm\\dfrac{2}{\\sqrt{19}}\\) (same sign).\nExample 12.7. \\(X \\sim N(\\mu, \\sigma)\\). Find \\(c\\) such that \\(P(X \\le c) = 2P(X &gt; c)\\).\nSolution. \\(P(X \\le c) + P(X &gt; c) = 1\\) and \\(P(X \\le c) = 2P(X &gt; c)\\) give \\(P(X \\le c) = \\frac23\\). So \\(A\\left(\\frac{c-\\mu}{\\sigma}\\right) = \\frac23 - \\frac12 = 0.1667\\), and from the table \\(\\frac{c-\\mu}{\\sigma} = 0.43\\). Hence \\(c = \\mu + 0.43\\sigma\\).\nExample 12.8. \\(X\\) is normal with mean 2 and variance 1. Find \\(P(Y \\le 10)\\) if (i) \\(Y = X + 10\\), (ii) \\(Y = X^2 + 1\\).\nSolution. (i) \\(Y \\le 10 \\iff X \\le 0 \\iff Z \\le -2\\): \\(P = 0.5 - 0.4772 = 0.0228\\). (ii) \\(Y \\le 10 \\iff X^2 \\le 9 \\iff -3 \\le X \\le 3 \\iff -5 \\le Z \\le 1\\): \\(P = A(5) + A(1) = 0.5 + 0.3413 = 0.8413\\).\nExample 12.9. In a normal distribution, 31% of the items are below 45 and 8% are above 64. Find the mean and SD.\nSolution. \\(P(X &lt; 45) = 0.31\\) gives \\(A(z_1) = 0.19\\), \\(z_1 = -0.5\\) (since 45 is below the mean). \\(P(X &gt; 64) = 0.08\\) gives \\(A(z_2) = 0.42\\), \\(z_2 = 1.4\\). So\n\\[\n\\frac{45 - \\mu}{\\sigma} = -0.5, \\qquad \\frac{64 - \\mu}{\\sigma} = 1.4 .\n\\]\nSubtracting, \\(19/\\sigma = 1.9\\), so \\(\\sigma = 10\\) and \\(\\mu = 50\\).",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Problems on the Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "12-normal-problems.html#exercises",
+    "href": "12-normal-problems.html#exercises",
+    "title": "12  Problems on the Normal Distribution",
+    "section": "Exercises",
+    "text": "Exercises\n\n\\(X\\) is normal with mean 42 and SD 4. Find \\(P(40 \\le X \\le 44)\\). (Ans. 0.3830.)\nMarks in an examination are normal with mean 60 and SD 10. Find the percentage of students scoring (a) above 75, (b) between 50 and 70. (Ans. 6.68%, 68.27%.)\nThe life of a battery is normal with mean 300 hours and SD 25 hours. Out of 1000 batteries, how many would last (a) less than 250 hours, (b) more than 340 hours? (Ans. about 23; about 55.)\n\\(X \\sim N(30, 5)\\) and \\(Y \\sim N(25, 12)\\) are independent. Find \\(P(X &gt; Y)\\). (Ans. \\(X - Y \\sim N(5, 13)\\); \\(P = 0.6497\\).)\nIn a normal distribution the lower and upper quartiles are 40 and 60. Find the mean and SD. (Ans. 50; 14.83.)",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Problems on the Normal Distribution</span>"
+    ]
+  },
+  {
+    "objectID": "13-other-continuous.html",
+    "href": "13-other-continuous.html",
+    "title": "13  Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions",
+    "section": "",
+    "text": "13.1 Lognormal distribution\nThe syllabus requires only the definitions of these distributions. Their main properties are listed for reference.\nThe pdf follows from the normal pdf of \\(Y = \\log X\\), since \\(dy = dx/x\\).\nProperties. Since \\(X = e^Y\\), \\(\\mu_r' = E(e^{rY}) = M_Y(r) = e^{r\\mu + r^2\\sigma^2/2}\\). Hence\n\\[\n\\text{mean} = e^{\\mu + \\sigma^2/2}, \\qquad \\text{median} = e^{\\mu}, \\qquad \\text{variance} = e^{2\\mu + \\sigma^2}\\left(e^{\\sigma^2} - 1\\right), \\qquad \\text{CV} = \\sqrt{e^{\\sigma^2} - 1}.\n\\]\nIf \\(X \\sim \\Lambda(\\mu, \\sigma^2)\\) then \\(1/X \\sim \\Lambda(-\\mu, \\sigma^2)\\), and the product of independent lognormal variables is lognormal. The distribution is positively skewed and is used to model incomes, the sizes of particles, the strength of received radio signals and many quantities in actuarial science.",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "13-other-continuous.html#lognormal-distribution",
+    "href": "13-other-continuous.html#lognormal-distribution",
+    "title": "13  Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions",
+    "section": "",
+    "text": "NoteDefinition\n\n\n\nA positive random variable \\(X\\) has a lognormal distribution with parameters \\(\\mu\\) and \\(\\sigma^2\\) if \\(Y = \\log_e X\\) is normal with mean \\(\\mu\\) and variance \\(\\sigma^2\\). Its pdf is\n\\[\nf(x) = \\frac{1}{x\\sigma\\sqrt{2\\pi}}\\,e^{-\\frac{1}{2\\sigma^2}(\\log x - \\mu)^2}, \\qquad 0 &lt; x &lt; \\infty;\\ -\\infty &lt; \\mu &lt; \\infty,\\ \\sigma &gt; 0 .\n\\]\nWe write \\(X \\sim \\Lambda(\\mu, \\sigma^2)\\).",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "13-other-continuous.html#pareto-distribution",
+    "href": "13-other-continuous.html#pareto-distribution",
+    "title": "13  Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions",
+    "section": "13.2 Pareto distribution",
+    "text": "13.2 Pareto distribution\n\n\n\n\n\n\nNoteDefinition\n\n\n\nA random variable \\(X\\) has a Pareto distribution with parameters \\(x_0 &gt; 0\\) and \\(\\theta &gt; 0\\) if\n\\[\nf(x) = \\frac{\\theta}{x_0}\\left(\\frac{x_0}{x}\\right)^{\\theta+1}, \\qquad x \\ge x_0,\n\\]\nand \\(0\\) otherwise.\n\n\nProperties. Mean \\(= \\dfrac{\\theta x_0}{\\theta - 1}\\) for \\(\\theta &gt; 1\\); variance \\(= \\dfrac{\\theta x_0^2}{\\theta - 2} - \\left(\\dfrac{\\theta x_0}{\\theta - 1}\\right)^2\\) for \\(\\theta &gt; 2\\). The MGF does not exist. It is used to model the distribution of incomes above a given level \\(x_0\\).",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "13-other-continuous.html#cauchy-distribution",
+    "href": "13-other-continuous.html#cauchy-distribution",
+    "title": "13  Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions",
+    "section": "13.3 Cauchy distribution",
+    "text": "13.3 Cauchy distribution\n\n\n\n\n\n\nNoteDefinition\n\n\n\nA continuous random variable \\(X\\) has a Cauchy distribution with parameters \\(\\alpha\\) and \\(\\beta\\) if\n\\[\nf(x) = \\frac{1}{\\pi\\beta\\left\\{1 + \\left(\\frac{x-\\alpha}{\\beta}\\right)^2\\right\\}}, \\qquad -\\infty &lt; x &lt; \\infty;\\ -\\infty &lt; \\alpha &lt; \\infty,\\ \\beta &gt; 0 .\n\\]\nWe write \\(X \\sim C(\\alpha, \\beta)\\). The standard Cauchy distribution, \\(C(0, 1)\\), has \\(f(x) = \\dfrac{1}{\\pi(1+x^2)}\\).\n\n\nProperties.\n\nThe curve is symmetric and unimodal, with its maximum at \\(x = \\alpha\\), which is also the median.\nThe mean does not exist: \\(\\int |x| f(x)\\,dx\\) diverges. Hence the variance and higher moments do not exist either.\nThe MGF does not exist. The characteristic function is \\(e^{i\\alpha t - \\beta|t|}\\).\nIf \\(X\\) and \\(Y\\) are independent standard normal variables, \\(X/Y\\) has the standard Cauchy distribution.",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "13-other-continuous.html#weibull-distribution",
+    "href": "13-other-continuous.html#weibull-distribution",
+    "title": "13  Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions",
+    "section": "13.4 Weibull distribution",
+    "text": "13.4 Weibull distribution\n\n\n\n\n\n\nNoteDefinition\n\n\n\nA continuous random variable \\(X\\) has a Weibull distribution with shape parameter \\(c &gt; 0\\) and scale parameter \\(\\alpha &gt; 0\\) if\n\\[\nf(x) = \\frac{c}{\\alpha}\\left(\\frac{x}{\\alpha}\\right)^{c-1}e^{-(x/\\alpha)^c}, \\qquad x &gt; 0,\n\\]\nand \\(0\\) otherwise.\n\n\nProperties. The distribution function is \\(F(x) = 1 - e^{-(x/\\alpha)^c}\\), \\(x &gt; 0\\). The mean is \\(\\alpha\\,\\Gamma\\left(1 + \\frac1c\\right)\\) and the variance is \\(\\alpha^2\\left[\\Gamma\\left(1 + \\frac2c\\right) - \\Gamma^2\\left(1 + \\frac1c\\right)\\right]\\). With \\(c = 1\\) it reduces to the exponential distribution with mean \\(\\alpha\\). It is widely used in reliability and life testing, because by changing \\(c\\) it can describe failure rates that decrease (\\(c &lt; 1\\)), stay constant (\\(c = 1\\)) or increase (\\(c &gt; 1\\)) with age.",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "13-other-continuous.html#laplace-distribution",
+    "href": "13-other-continuous.html#laplace-distribution",
+    "title": "13  Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions",
+    "section": "13.5 Laplace distribution",
+    "text": "13.5 Laplace distribution\n\n\n\n\n\n\nNoteDefinition\n\n\n\nA continuous random variable \\(X\\) has a Laplace (or double exponential) distribution with parameters \\(\\mu\\) and \\(b &gt; 0\\) if\n\\[\nf(x) = \\frac{1}{2b}\\,e^{-|x-\\mu|/b}, \\qquad -\\infty &lt; x &lt; \\infty .\n\\]\n\n\nProperties. The curve is symmetric about \\(\\mu\\), which is its mean, median and mode; it has a sharp peak at \\(\\mu\\). The variance is \\(2b^2\\), the MGF is \\(\\dfrac{e^{\\mu t}}{1 - b^2t^2}\\) for \\(|t| &lt; 1/b\\), and \\(\\beta_2 = 6\\), so it is leptokurtic. It is two exponential distributions placed back to back, one on each side of \\(\\mu\\).",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "13-other-continuous.html#exercises",
+    "href": "13-other-continuous.html#exercises",
+    "title": "13  Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions",
+    "section": "Exercises",
+    "text": "Exercises\n\nDefine lognormal distribution.\nDefine Pareto distribution.\nDefine Cauchy distribution.\nDefine Weibull distribution.\nDefine Laplace distribution.\nIf \\(X \\sim \\Lambda(\\mu, \\sigma^2)\\), show that \\(E(X) = e^{\\mu + \\sigma^2/2}\\).\nShow that the Weibull distribution with \\(c = 1\\) is the exponential distribution.\nShow that the mean of the Cauchy distribution does not exist.",
+    "crumbs": [
+      "Module IV: Normal Distribution",
+      "<span class='chapter-number'>13</span>  <span class='chapter-title'>Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "14-fitting.html",
+    "href": "14-fitting.html",
+    "title": "14  Fitting of Distributions",
+    "section": "",
+    "text": "14.1 What fitting means\nData collected in practice are arranged as a frequency distribution: the observed frequencies. Fitting a distribution means calculating the expected (theoretical) frequencies we would get if the data followed that distribution:\n\\[\n\\text{expected frequency of } x = N \\times P(X = x), \\qquad N = \\sum f .\n\\]\nFitting always has three steps:\nIf the expected frequencies are close to the observed ones, the distribution is a good model for the data. (Whether “close” is close enough is decided later by the chi-square test of goodness of fit.) The same calculations are done in R in Chapter 15.\nThe probabilities can be calculated in two ways: directly from the formula, or by the recurrence formula, which gets each frequency from the previous one.",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Fitting of Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "14-fitting.html#what-fitting-means",
+    "href": "14-fitting.html#what-fitting-means",
+    "title": "14  Fitting of Distributions",
+    "section": "",
+    "text": "estimate the unknown parameter from the data, by equating the population mean to the sample mean \\(\\bar{x} = \\sum fx / \\sum f\\);\ncalculate the probabilities \\(P(X = x)\\);\nmultiply each probability by \\(N\\).",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Fitting of Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "14-fitting.html#fitting-a-binomial-distribution",
+    "href": "14-fitting.html#fitting-a-binomial-distribution",
+    "title": "14  Fitting of Distributions",
+    "section": "14.2 Fitting a binomial distribution",
+    "text": "14.2 Fitting a binomial distribution\nHere \\(n\\), the number of trials, is known from the problem: it is the largest value \\(x\\) can take. Only \\(p\\) is estimated:\n\\[\nnp = \\bar{x} \\quad\\Rightarrow\\quad \\hat{p} = \\frac{\\bar{x}}{n}, \\qquad \\hat{q} = 1 - \\hat{p}.\n\\]\nMethod 1 (direct).\n\\[\nf(x) = N\\binom{n}{x}\\hat{p}^{\\,x}\\hat{q}^{\\,n-x}, \\qquad x = 0, 1, \\ldots, n.\n\\]\nMethod 2 (recurrence). From \\(\\dfrac{P(X=x+1)}{P(X=x)} = \\dfrac{n-x}{x+1}\\cdot\\dfrac{p}{q}\\),\n\\[\nf(x+1) = \\frac{n-x}{x+1}\\cdot\\frac{p}{q}\\cdot f(x),\n\\]\nstarting from the value at \\(x = 0\\): \\(f(0) = N\\binom{n}{0}p^0 q^{n-0} = Nq^n\\).\nExample 14.1. Four seeds were planted in each of 250 pots, and the number germinating in each pot was counted. Fit a binomial distribution.\n\n\n\nSeeds germinated (\\(x\\))\n0\n1\n2\n3\n4\nTotal\n\n\n\n\nPots (\\(f\\))\n31\n89\n85\n39\n6\n250\n\n\n\\(fx\\)\n0\n89\n170\n117\n24\n400\n\n\n\nSolution. \\(n = 4\\), \\(N = 250\\), \\(\\bar{x} = 400/250 = 1.6\\), so \\(\\hat{p} = 1.6/4 = 0.4\\), \\(\\hat{q} = 0.6\\) and \\(\\hat{p}/\\hat{q} = 2/3\\).\nMethod 1 (direct): \\(f(x) = 250\\binom{4}{x}(0.4)^x(0.6)^{4-x}\\).\n\n\n\n\\(x\\)\nCalculation\n\\(f(x)\\)\n\n\n\n\n0\n\\(250 \\times 1 \\times 1 \\times 0.1296\\)\n32.4\n\n\n1\n\\(250 \\times 4 \\times 0.4 \\times 0.216\\)\n86.4\n\n\n2\n\\(250 \\times 6 \\times 0.16 \\times 0.36\\)\n86.4\n\n\n3\n\\(250 \\times 4 \\times 0.064 \\times 0.6\\)\n38.4\n\n\n4\n\\(250 \\times 1 \\times 0.0256 \\times 1\\)\n6.4\n\n\n\nMethod 2 (recurrence): \\(f(0) = 250 \\times (0.6)^4 = 32.4\\), then\n\\[\nf(1) = \\tfrac{4}{1}\\cdot\\tfrac{2}{3}\\cdot 32.4 = 86.4,\\quad\nf(2) = \\tfrac{3}{2}\\cdot\\tfrac{2}{3}\\cdot 86.4 = 86.4,\\quad\nf(3) = \\tfrac{2}{3}\\cdot\\tfrac{2}{3}\\cdot 86.4 = 38.4,\\quad\nf(4) = \\tfrac{1}{4}\\cdot\\tfrac{2}{3}\\cdot 38.4 = 6.4 .\n\\]\n\n\n\n\\(x\\)\n0\n1\n2\n3\n4\nTotal\n\n\n\n\nObserved\n31\n89\n85\n39\n6\n250\n\n\nExpected\n32.4\n86.4\n86.4\n38.4\n6.4\n250\n\n\n\nThe agreement is close. As a check, the sample variance is \\(0.944\\), close to \\(npq = 4 \\times 0.4 \\times 0.6 = 0.96\\).",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Fitting of Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "14-fitting.html#fitting-a-poisson-distribution",
+    "href": "14-fitting.html#fitting-a-poisson-distribution",
+    "title": "14  Fitting of Distributions",
+    "section": "14.3 Fitting a Poisson distribution",
+    "text": "14.3 Fitting a Poisson distribution\nThe mean of \\(P(\\lambda)\\) is \\(\\lambda\\), so \\(\\hat{\\lambda} = \\bar{x}\\).\nMethod 1 (direct).\n\\[\nf(x) = N\\,\\frac{e^{-\\hat\\lambda}\\hat{\\lambda}^x}{x!}, \\qquad x = 0, 1, 2, \\ldots\n\\]\nMethod 2 (recurrence). From \\(\\dfrac{P(X=x+1)}{P(X=x)} = \\dfrac{\\lambda}{x+1}\\),\n\\[\nf(x+1) = \\frac{\\lambda}{x+1}\\cdot f(x),\n\\]\nstarting from \\(f(0) = N\\dfrac{e^{-\\lambda}\\lambda^0}{0!} = Ne^{-\\lambda}\\).\nExample 14.2. The number of printing mistakes on each of 200 pages of a book was counted. Fit a Poisson distribution.\n\n\n\nMistakes per page (\\(x\\))\n0\n1\n2\n3\n4\nTotal\n\n\n\n\nPages (\\(f\\))\n74\n72\n38\n12\n4\n200\n\n\n\\(fx\\)\n0\n72\n76\n36\n16\n200\n\n\n\nSolution. \\(\\hat{\\lambda} = \\bar{x} = 200/200 = 1\\) and \\(e^{-1} = 0.36788\\).\nMethod 1 (direct): \\(f(x) = 200 \\times e^{-1} \\times 1^x / x! = 73.576/x!\\), giving\n\\[\nf(0) = 73.58,\\quad f(1) = 73.58,\\quad f(2) = 36.79,\\quad f(3) = 12.26,\\quad f(4) = 3.07 .\n\\]\nMethod 2 (recurrence): \\(f(0) = 200 \\times 0.36788 = 73.58\\), and with \\(\\lambda = 1\\) the factor is \\(1/(x+1)\\):\n\\[\nf(1) = \\tfrac11 \\cdot 73.58 = 73.58,\\quad f(2) = \\tfrac12 \\cdot 73.58 = 36.79,\\quad f(3) = \\tfrac13 \\cdot 36.79 = 12.26,\\quad f(4) = \\tfrac14 \\cdot 12.26 = 3.07 .\n\\]\n\n\n\n\\(x\\)\n0\n1\n2\n3\n4\nTotal\n\n\n\n\nObserved\n74\n72\n38\n12\n4\n200\n\n\nExpected\n74\n74\n37\n12\n3\n200\n\n\n\nThe fit is excellent. As a check, the sample variance is \\(0.98\\), almost equal to the mean \\(1\\), as a Poisson distribution requires.",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Fitting of Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "14-fitting.html#practical-notes",
+    "href": "14-fitting.html#practical-notes",
+    "title": "14  Fitting of Distributions",
+    "section": "14.4 Practical notes",
+    "text": "14.4 Practical notes\n\nExpected frequencies are often rounded to whole numbers. If the rounded values do not add up to \\(N\\), adjust the largest one slightly.\nA Poisson variable has no upper limit. The small expected frequency beyond the last observed value (here about \\(0.7\\) for “5 or more”) is usually added to the last class.\nWhich model? If \\(n\\) is fixed and the variance is less than the mean, try the binomial. If we are counting rare events and the variance is close to the mean, try the Poisson.",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Fitting of Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "14-fitting.html#summary",
+    "href": "14-fitting.html#summary",
+    "title": "14  Fitting of Distributions",
+    "section": "14.5 Summary",
+    "text": "14.5 Summary\n\n\n\n\n\n\n\n\n\nBinomial\nPoisson\n\n\n\n\nEstimate\n\\(\\hat{p} = \\bar{x}/n\\)\n\\(\\hat{\\lambda} = \\bar{x}\\)\n\n\nStart\n\\(f(0) = Nq^n\\)\n\\(f(0) = Ne^{-\\lambda}\\)\n\n\nRecurrence\n\\(f(x+1) = \\dfrac{n-x}{x+1}\\cdot\\dfrac{p}{q}\\cdot f(x)\\)\n\\(f(x+1) = \\dfrac{\\lambda}{x+1}\\cdot f(x)\\)",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Fitting of Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "14-fitting.html#fitting-a-normal-distribution",
+    "href": "14-fitting.html#fitting-a-normal-distribution",
+    "title": "14  Fitting of Distributions",
+    "section": "14.6 Fitting a normal distribution",
+    "text": "14.6 Fitting a normal distribution\nTo fit a normal distribution to a grouped frequency distribution, estimate \\(\\mu\\) by \\(\\bar{x}\\) and \\(\\sigma\\) by the sample SD \\(s\\). For each class with limits \\(l_1\\) and \\(l_2\\), the expected frequency is\n\\[\nN\\left[\\Phi\\left(\\frac{l_2 - \\bar{x}}{s}\\right) - \\Phi\\left(\\frac{l_1 - \\bar{x}}{s}\\right)\\right],\n\\]\nwhere \\(\\Phi(z) = P(Z \\le z)\\) is read from the normal table. The first class is taken from \\(-\\infty\\) and the last to \\(+\\infty\\), so that the expected frequencies add to \\(N\\).",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Fitting of Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "14-fitting.html#exercises",
+    "href": "14-fitting.html#exercises",
+    "title": "14  Fitting of Distributions",
+    "section": "Exercises",
+    "text": "Exercises\n\nFive coins were tossed 320 times and the number of heads noted. Fit a binomial distribution.\n\n\n\nHeads\n0\n1\n2\n3\n4\n5\n\n\n\n\nFrequency\n14\n45\n105\n90\n52\n14\n\n\n\nIn litters of 4 mice, the number of female mice was noted. Fit a binomial distribution. (Ans. \\(\\hat{p} = 0.466\\); expected 8, 29, 38, 22, 5 to the nearest whole number.)\n\n\n\nFemale mice\n0\n1\n2\n3\n4\n\n\n\n\nLitters\n8\n32\n34\n24\n5\n\n\n\nFit a Poisson distribution to the number of accidents among 235 men. (Ans. \\(\\hat{\\lambda} = 230/235 \\approx 0.98\\); expected 88, 86, 43, 14, 3, 1.)\n\n\n\nAccidents\n0\n1\n2\n3\n4\n5\n\n\n\n\nMen\n95\n75\n44\n18\n2\n1\n\n\n\nFit a Poisson distribution to the deaths from horse kicks in the Prussian cavalry over 200 corps-years.\n\n\n\nDeaths\n0\n1\n2\n3\n4\n\n\n\n\nFrequency\n109\n65\n22\n3\n1",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>14</span>  <span class='chapter-title'>Fitting of Distributions</span>"
+    ]
+  },
+  {
+    "objectID": "15-practicum-r.html",
+    "href": "15-practicum-r.html",
+    "title": "15  Practicum with R",
+    "section": "",
+    "text": "15.1 Probability functions in R\nThis chapter carries out the work of the practical sessions in R, using RStudio. Type each block of code into the RStudio console (or an R script) and compare your output with the output printed below it. Lines of output begin with ##.\nFor every standard distribution, R has four functions. Their names are a prefix followed by the name of the distribution:\nNote that R’s geom and nbinom count failures before the success, exactly as in Chapter 5 and Chapter 6, and that norm uses the standard deviation, as in these notes.",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Practicum with R</span>"
+    ]
+  },
+  {
+    "objectID": "15-practicum-r.html#probability-functions-in-r",
+    "href": "15-practicum-r.html#probability-functions-in-r",
+    "title": "15  Practicum with R",
+    "section": "",
+    "text": "Prefix\nGives\nExample (normal)\n\n\n\n\nd\npmf \\(P(X=x)\\) or pdf \\(f(x)\\)\ndnorm(x, mean, sd)\n\n\np\ndistribution function \\(P(X \\le x)\\)\npnorm(x, mean, sd)\n\n\nq\nquantile: the \\(x\\) with \\(P(X \\le x) = p\\)\nqnorm(p, mean, sd)\n\n\nr\nrandom numbers\nrnorm(n, mean, sd)\n\n\n\n\n\n\n\n\n\n\n\nDistribution\nR name\nArguments\n\n\n\n\nBinomial \\(B(n, p)\\)\nbinom\nsize \\(= n\\), prob \\(= p\\)\n\n\nPoisson \\(P(\\lambda)\\)\npois\nlambda\n\n\nGeometric (\\(q^xp\\), \\(x = 0, 1, \\ldots\\))\ngeom\nprob \\(= p\\)\n\n\nNegative binomial\nnbinom\nsize \\(= k\\), prob \\(= p\\)\n\n\nHypergeometric\nhyper\nm \\(= M\\), n \\(= N - M\\), k \\(=\\) sample size\n\n\nRectangular \\(U(a, b)\\)\nunif\nmin \\(= a\\), max \\(= b\\)\n\n\nExponential\nexp\nrate \\(= \\theta\\)\n\n\nGamma \\(G(m, p)\\)\ngamma\nshape \\(= p\\), rate \\(= m\\)\n\n\nBeta \\(\\beta_1(m, n)\\)\nbeta\nshape1 \\(= m\\), shape2 \\(= n\\)\n\n\nNormal \\(N(\\mu, \\sigma)\\)\nnorm\nmean \\(= \\mu\\), sd \\(= \\sigma\\)\n\n\nLognormal, Cauchy, Weibull\nlnorm, cauchy, weibull\nsee ?dlnorm etc.",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Practicum with R</span>"
+    ]
+  },
+  {
+    "objectID": "15-practicum-r.html#computing-probabilities",
+    "href": "15-practicum-r.html#computing-probabilities",
+    "title": "15  Practicum with R",
+    "section": "15.2 Computing probabilities",
+    "text": "15.2 Computing probabilities\nBinomial. Eight coins are tossed (Example 2.7):\n\ndbinom(4, size = 8, prob = 0.5)             # P(X = 4)\n## [1] 0.2734375\nsum(dbinom(6:8, 8, 0.5))                    # P(X &gt;= 6)\n## [1] 0.1445313\npbinom(2, 8, 0.5)                           # P(X &lt;= 2)\n## [1] 0.1445313\nsum(dbinom(3:5, 8, 0.5))                    # P(3 &lt;= X &lt;= 5)\n## [1] 0.7109375\n\nPoisson. Mean 1 (Example 3.2):\n\ndpois(0:1, lambda = 1)                      # P(X = 0), P(X = 1)\n## [1] 0.3678794 0.3678794\n1 - ppois(2, 1)                             # P(X &gt; 2)\n## [1] 0.0803014\n\nHypergeometric. 80 good and 20 bad oranges, 3 drawn (Example 6.2):\n\ndhyper(2, m = 80, n = 20, k = 3)            # exactly two good\n## [1] 0.3908472\n1 - dhyper(0, 80, 20, 3)                    # at least one good\n## [1] 0.9929499\n\nNormal. Mean 42 and SD 4 (Example 12.1), and the quartile deviation constant:\n\npnorm(50, mean = 42, sd = 4)                          # P(X &lt; 50)\n## [1] 0.9772499\npnorm(45, 42, 4) - pnorm(43, 42, 4)                   # P(43 &lt; X &lt; 45)\n## [1] 0.1746663\nqnorm(0.75)                                           # 0.6745 for the QD\n## [1] 0.6744898\npnorm(3) - pnorm(-3)                                  # area from -3 to 3\n## [1] 0.9973002",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Practicum with R</span>"
+    ]
+  },
+  {
+    "objectID": "15-practicum-r.html#drawing-distributions",
+    "href": "15-practicum-r.html#drawing-distributions",
+    "title": "15  Practicum with R",
+    "section": "15.3 Drawing distributions",
+    "text": "15.3 Drawing distributions\nBinomial distributions for \\(n = 10\\) and three values of \\(p\\). The shape changes from positively skewed (\\(p &lt; \\frac12\\)) to symmetric (\\(p = \\frac12\\)) to negatively skewed (\\(p &gt; \\frac12\\)):\n\npar(mfrow = c(1, 3), mar = c(4, 4, 2.5, 0.5))\nfor (p in c(0.2, 0.5, 0.8)) {\n  plot(0:10, dbinom(0:10, 10, p), type = \"h\", lwd = 4, col = \"navy\",\n       xlab = \"x\", ylab = \"P(X = x)\", main = paste(\"p =\", p), ylim = c(0, 0.32))\n}\n\n\n\n\nBinomial distributions with n = 10.\n\n\n\n\nPoisson distributions. Always positively skewed, becoming more symmetric as \\(\\lambda\\) grows:\n\npar(mfrow = c(1, 3), mar = c(4, 4, 2.5, 0.5))\nfor (lam in c(1, 4, 10)) {\n  x &lt;- 0:20\n  plot(x, dpois(x, lam), type = \"h\", lwd = 4, col = \"darkred\",\n       xlab = \"x\", ylab = \"P(X = x)\", main = bquote(lambda == .(lam)))\n}\n\n\n\n\nPoisson distributions for three values of lambda.\n\n\n\n\nPoisson approximation to the binomial. \\(B(100, 0.03)\\) against \\(P(3)\\); the bars almost coincide:\n\npar_default()\nx &lt;- 0:10\nb &lt;- dbinom(x, 100, 0.03); p &lt;- dpois(x, 3)\nbarplot(rbind(b, p), beside = TRUE, names.arg = x, col = c(\"navy\", \"orange\"),\n        legend.text = c(\"Binomial\", \"Poisson\"), xlab = \"x\", ylab = \"Probability\")\n\n\n\n\nB(100, 0.03) and its Poisson approximation P(3).\n\n\n\n\nNormal curves. The effect of \\(\\mu\\) and \\(\\sigma\\):\n\npar_default()\ncurve(dnorm(x, 0, 1), -6, 8, lwd = 2, col = \"navy\", ylab = \"f(x)\", ylim = c(0, 0.42))\ncurve(dnorm(x, 2, 1), add = TRUE, lwd = 2, col = \"darkred\")\ncurve(dnorm(x, 0, 2), add = TRUE, lwd = 2, col = \"darkgreen\", lty = 2)\nlegend(\"topright\", c(\"N(0, 1)\", \"N(2, 1)\", \"N(0, 2)\"),\n       col = c(\"navy\", \"darkred\", \"darkgreen\"), lty = c(1, 1, 2), lwd = 2)\n\n\n\n\nNormal curves with different means and standard deviations.\n\n\n\n\nContinuous distributions of Module III.\n\npar(mfrow = c(1, 3), mar = c(4, 4, 2.5, 0.5))\ncurve(dexp(x, rate = 1), 0, 5, lwd = 2, ylab = \"f(x)\", main = \"Exponential (rate 1)\")\ncurve(dgamma(x, shape = 1, rate = 1), 0, 10, lwd = 2, ylab = \"f(x)\", main = \"Gamma, m = 1\")\ncurve(dgamma(x, shape = 3, rate = 1), add = TRUE, lwd = 2, col = \"darkred\")\ncurve(dgamma(x, shape = 6, rate = 1), add = TRUE, lwd = 2, col = \"navy\")\nlegend(\"topright\", c(\"p = 1\", \"p = 3\", \"p = 6\"), col = c(\"black\", \"darkred\", \"navy\"), lwd = 2, cex = 0.8)\ncurve(dbeta(x, 2, 5), 0, 1, lwd = 2, ylab = \"f(x)\", main = \"Beta first kind\", ylim = c(0, 3))\ncurve(dbeta(x, 5, 2), add = TRUE, lwd = 2, col = \"darkred\")\ncurve(dbeta(x, 3, 3), add = TRUE, lwd = 2, col = \"navy\")\nlegend(\"top\", c(\"(2,5)\", \"(5,2)\", \"(3,3)\"), col = c(\"black\", \"darkred\", \"navy\"), lwd = 2, cex = 0.8)\n\n\n\n\nExponential, gamma and beta densities.",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Practicum with R</span>"
+    ]
+  },
+  {
+    "objectID": "15-practicum-r.html#fitting-a-binomial-distribution",
+    "href": "15-practicum-r.html#fitting-a-binomial-distribution",
+    "title": "15  Practicum with R",
+    "section": "15.4 Fitting a binomial distribution",
+    "text": "15.4 Fitting a binomial distribution\nThe seeds data of Example 14.1: four seeds in each of 250 pots.\n\nx &lt;- 0:4\nf &lt;- c(31, 89, 85, 39, 6)\nN &lt;- sum(f); n &lt;- 4\nxbar &lt;- sum(f * x) / N\np &lt;- xbar / n\nexpected &lt;- N * dbinom(x, n, p)\ndata.frame(x, observed = f, expected = round(expected, 2))\n##   x observed expected\n## 1 0       31     32.4\n## 2 1       89     86.4\n## 3 2       85     86.4\n## 4 3       39     38.4\n## 5 4        6      6.4\nc(mean = xbar, p.hat = p)\n##  mean p.hat \n##   1.6   0.4\n\nThe same expected frequencies by the recurrence formula:\n\nq &lt;- 1 - p\ne &lt;- numeric(n + 1)\ne[1] &lt;- N * q^n\nfor (k in 0:(n - 1)) e[k + 2] &lt;- (n - k) / (k + 1) * (p / q) * e[k + 1]\nround(e, 2)\n## [1] 32.4 86.4 86.4 38.4  6.4\n\nA side-by-side bar chart compares the observed and expected frequencies:\n\npar_default()\nbarplot(rbind(f, expected), beside = TRUE, names.arg = x, col = c(\"grey40\", \"skyblue\"),\n        legend.text = c(\"Observed\", \"Expected (binomial)\"), args.legend = list(x = \"topright\"),\n        xlab = \"Seeds germinated\", ylab = \"Number of pots\")\n\n\n\n\nSeeds data: observed and fitted binomial frequencies.",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Practicum with R</span>"
+    ]
+  },
+  {
+    "objectID": "15-practicum-r.html#fitting-a-poisson-distribution",
+    "href": "15-practicum-r.html#fitting-a-poisson-distribution",
+    "title": "15  Practicum with R",
+    "section": "15.5 Fitting a Poisson distribution",
+    "text": "15.5 Fitting a Poisson distribution\nThe printing-mistakes data of Example 14.2:\n\nx &lt;- 0:4\nf &lt;- c(74, 72, 38, 12, 4)\nN &lt;- sum(f)\nlambda &lt;- sum(f * x) / N\nexpected &lt;- N * dpois(x, lambda)\ndata.frame(x, observed = f, expected = round(expected, 2))\n##   x observed expected\n## 1 0       74    73.58\n## 2 1       72    73.58\n## 3 2       38    36.79\n## 4 3       12    12.26\n## 5 4        4     3.07\nc(mean = lambda, variance = sum(f * (x - lambda)^2) / N)\n##     mean variance \n##     1.00     0.98\n\nThe mean and variance are almost equal, as a Poisson distribution requires. The last class is often taken as “4 or more”, so that the expected frequencies add to \\(N\\):\n\nexpected[5] &lt;- N * (1 - ppois(3, lambda))\nround(expected, 2); sum(expected)\n## [1] 73.58 73.58 36.79 12.26  3.80\n## [1] 200\n\n\npar_default()\nbarplot(rbind(f, expected), beside = TRUE, names.arg = c(0:3, \"4+\"),\n        col = c(\"grey40\", \"orange\"), legend.text = c(\"Observed\", \"Expected (Poisson)\"),\n        args.legend = list(x = \"topright\"), xlab = \"Mistakes per page\", ylab = \"Pages\")\n\n\n\n\nPrinting mistakes: observed and fitted Poisson frequencies.",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Practicum with R</span>"
+    ]
+  },
+  {
+    "objectID": "15-practicum-r.html#fitting-a-normal-distribution",
+    "href": "15-practicum-r.html#fitting-a-normal-distribution",
+    "title": "15  Practicum with R",
+    "section": "15.6 Fitting a normal distribution",
+    "text": "15.6 Fitting a normal distribution\nMarks of 100 students:\n\n\n\nMarks\n30–40\n40–50\n50–60\n60–70\n70–80\n80–90\n90–100\n\n\n\n\nStudents\n3\n12\n25\n30\n20\n8\n2\n\n\n\nThe mean and SD are found from the mid-values. Expected frequencies are \\(N\\) times the normal areas of the classes, with the first class from \\(-\\infty\\) and the last to \\(+\\infty\\):\n\nlower &lt;- seq(30, 90, by = 10); upper &lt;- lower + 10\nf &lt;- c(3, 12, 25, 30, 20, 8, 2)\nN &lt;- sum(f); mid &lt;- (lower + upper) / 2\nxbar &lt;- sum(f * mid) / N\ns &lt;- sqrt(sum(f * (mid - xbar)^2) / N)\nc(mean = xbar, sd = s)\n##     mean       sd \n## 63.40000 12.93986\ncuts &lt;- c(-Inf, upper[-7], Inf)\nexpected &lt;- N * diff(pnorm(cuts, xbar, s))\ndata.frame(class = paste(lower, upper, sep = \"-\"), observed = f, expected = round(expected, 2))\n##    class observed expected\n## 1  30-40        3     3.53\n## 2  40-50       12    11.49\n## 3  50-60       25    24.62\n## 4  60-70       30    29.86\n## 5  70-80       20    20.52\n## 6  80-90        8     7.99\n## 7 90-100        2     1.99\n\n\npar_default()\nmarks &lt;- rep(mid, f)\nhist(marks, breaks = seq(30, 100, 10), freq = FALSE, col = \"lightgrey\",\n     main = \"\", xlab = \"Marks\", ylab = \"Density\")\ncurve(dnorm(x, xbar, s), add = TRUE, lwd = 2, col = \"darkred\")\n\n\n\n\nMarks: histogram with the fitted normal curve.",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Practicum with R</span>"
+    ]
+  },
+  {
+    "objectID": "15-practicum-r.html#random-number-generation",
+    "href": "15-practicum-r.html#random-number-generation",
+    "title": "15  Practicum with R",
+    "section": "15.7 Random number generation",
+    "text": "15.7 Random number generation\nEvery random number generator in R starts from uniform random numbers on \\((0, 1)\\). Use set.seed() first so that the same numbers are produced each time; then your results will match the ones printed here.\n\n15.7.1 Uniform random numbers\n\nset.seed(2026)\nu &lt;- runif(10)\nround(u, 4)\n##  [1] 0.6987 0.5565 0.1401 0.2857 0.5554 0.0251 0.4662 0.8610 0.2525 0.5808\n\n\n\n15.7.2 Discrete distributions\n\nset.seed(1)\nrbinom(10, size = 8, prob = 0.5)      # 10 observations from B(8, 0.5)\n##  [1] 3 4 4 6 3 6 6 5 4 2\nrpois(10, lambda = 2)                 # 10 observations from P(2)\n##  [1] 1 1 3 1 3 2 3 6 1 3\nrgeom(10, prob = 0.3)                 # failures before the first success\n##  [1] 0 1 9 0 6 1 8 1 0 0\nsample(1:6, 10, replace = TRUE)       # 10 throws of a fair die (discrete uniform)\n##  [1] 4 1 6 1 4 1 6 2 3 2\n\nBernoulli and binomial from uniform numbers. A Bernoulli observation is 1 if \\(U \\le p\\); a binomial observation is the sum of \\(n\\) of them:\n\nset.seed(7)\nbern &lt;- as.integer(runif(20) &lt;= 0.3); bern\n##  [1] 0 0 1 1 1 0 0 0 1 0 1 1 0 1 0 1 0 1 0 0\nbinom1 &lt;- sum(runif(8) &lt;= 0.5); binom1\n## [1] 3\n\nChecking a sample against the theory. 1000 observations from \\(P(3)\\):\n\nset.seed(11)\ny &lt;- rpois(1000, 3)\nc(sample.mean = mean(y), sample.var = var(y))      # both close to 3\n## sample.mean  sample.var \n##     2.97700     2.95943\npar_default()\nobs &lt;- table(factor(y, levels = 0:10)) / 1000\nplot(0:10, as.numeric(obs), type = \"h\", lwd = 6, col = \"grey50\",\n     xlab = \"x\", ylab = \"Proportion\", ylim = c(0, 0.25))\npoints(0:10, dpois(0:10, 3), pch = 19, col = \"darkred\")\nlegend(\"topright\", c(\"Simulated\", \"Theoretical\"), lwd = c(6, NA), pch = c(NA, 19),\n       col = c(\"grey50\", \"darkred\"))\n\n\n\n\n1000 simulated Poisson(3) values against the theoretical probabilities.\n\n\n\n\n\n\n15.7.3 Continuous distributions: the inverse transform method\nIf \\(U \\sim U(0, 1)\\) and \\(F\\) is a continuous distribution function, \\(X = F^{-1}(U)\\) has distribution function \\(F\\) (Example 7.2). For the exponential distribution, \\(X = -\\frac{1}{\\theta}\\log U\\):\n\nset.seed(3)\ntheta &lt;- 0.5\nx &lt;- -log(runif(2000)) / theta\nc(mean = mean(x), theory = 1 / theta)\n##     mean   theory \n## 1.949908 2.000000\npar_default()\nhist(x, breaks = 40, freq = FALSE, col = \"lightblue\", main = \"\", xlab = \"x\")\ncurve(dexp(x, rate = theta), add = TRUE, lwd = 2, col = \"darkred\")\n\n\n\n\nExponential (rate 0.5) values from the inverse transform method.\n\n\n\n\nThe built-in function rexp(2000, rate = 0.5) does the same job. Similarly, a rectangular \\(U(a, b)\\) value is a + (b - a) * runif(1), or runif(1, a, b).\n\n\n15.7.4 Normal random numbers\nThe Box–Muller method turns two uniform numbers into a standard normal number, \\(Z = \\sqrt{-2\\log U_1}\\cos(2\\pi U_2)\\):\n\nset.seed(5)\nu1 &lt;- runif(2000); u2 &lt;- runif(2000)\nz &lt;- sqrt(-2 * log(u1)) * cos(2 * pi * u2)\nc(mean = mean(z), sd = sd(z))\n##       mean         sd \n## 0.01068536 1.00535976\npar_default()\nhist(z, breaks = 40, freq = FALSE, col = \"lightgreen\", main = \"\", xlab = \"z\")\ncurve(dnorm(x), add = TRUE, lwd = 2, col = \"darkred\")\n\n\n\n\nBox-Muller normal values with the N(0, 1) curve.\n\n\n\n\nIn practice we use rnorm(). For example, the heights of 500 students from \\(N(165, 5)\\), and the proportion above 177 cm compared with Example 12.3:\n\nset.seed(9)\nh &lt;- rnorm(500, mean = 165, sd = 5)\nc(simulated = mean(h &gt; 177), theory = 1 - pnorm(177, 165, 5))\n##   simulated      theory \n## 0.010000000 0.008197536\n\n\n\n15.7.5 Sums of random variables\nSimulation shows the additive properties at work. The sum of 4 independent exponential variables is gamma with \\(p = 4\\) (Example 9.2), and the binomial \\(B(50, 0.4)\\) is close to normal:\n\nset.seed(21)\npar(mfrow = c(1, 2), mar = c(4, 4, 2.5, 0.5))\ns4 &lt;- replicate(3000, sum(rexp(4, rate = 1)))\nhist(s4, breaks = 40, freq = FALSE, col = \"lightgrey\", main = \"Sum of 4 exponentials\", xlab = \"\")\ncurve(dgamma(x, shape = 4, rate = 1), add = TRUE, lwd = 2, col = \"darkred\")\nb &lt;- rbinom(3000, 50, 0.4)\nhist(b, breaks = seq(4.5, 35.5, 1), freq = FALSE, col = \"lightgrey\", main = \"B(50, 0.4)\", xlab = \"\")\ncurve(dnorm(x, 20, sqrt(50 * 0.4 * 0.6)), add = TRUE, lwd = 2, col = \"darkred\")\n\n\n\n\nLeft: sum of four exponentials with the gamma density. Right: B(50, 0.4) with the normal curve.",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Practicum with R</span>"
+    ]
+  },
+  {
+    "objectID": "15-practicum-r.html#exercises",
+    "href": "15-practicum-r.html#exercises",
+    "title": "15  Practicum with R",
+    "section": "Exercises",
+    "text": "Exercises\n\nUse R to find, for \\(X \\sim B(12, 0.3)\\), (a) \\(P(X = 4)\\), (b) \\(P(X \\le 2)\\), (c) the mean and variance from the probabilities dbinom(0:12, 12, 0.3).\nPlot the probability mass functions of \\(P(0.5)\\), \\(P(2)\\) and \\(P(8)\\) side by side, and comment on the skewness.\nFit a binomial distribution to the coin data of Chapter 14, Exercise 1, and draw the observed and expected frequencies as a bar chart.\nFit a Poisson distribution to the horse-kick data of Chapter 14, Exercise 4, using both dpois() and the recurrence formula, and draw a bar chart.\nGenerate 1000 observations from \\(N(50, 10)\\). Draw a histogram with the normal curve, and compare the proportion of values between 40 and 60 with pnorm().\nGenerate 2000 values from the geometric distribution with \\(p = 0.25\\) using rgeom(). Compare the sample mean and variance with \\(q/p\\) and \\(q/p^2\\).\nUsing the inverse transform method, write R code to generate 1000 values from \\(U(2, 8)\\) and from the exponential distribution with mean 4. Draw their histograms with the theoretical densities.\nSimulate 2000 values of \\(X/(X+Y)\\), where \\(X\\) and \\(Y\\) are independent with \\(X \\sim G(1, 2)\\) and \\(Y \\sim G(1, 3)\\). Draw a histogram and add the \\(\\beta_1(2, 3)\\) density (Chapter 10).",
+    "crumbs": [
+      "Module V: Practical Applications",
+      "<span class='chapter-number'>15</span>  <span class='chapter-title'>Practicum with R</span>"
+    ]
+  }
+]

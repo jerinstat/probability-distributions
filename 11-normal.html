@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; The Normal Distribution – Probability Distributions</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./12-normal-problems.html" rel="next">
+<link href="./10-beta.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./11-normal.html">Module IV: Normal Distribution</a></li><li class="breadcrumb-item"><a href="./11-normal.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The Normal Distribution</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Probability Distributions</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/jerinstat/probability-distributions" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./Probability-Distributions.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Module I: Standard Distributions – Discrete I</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-degenerate-bernoulli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Degenerate and Bernoulli Distributions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-binomial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Binomial Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-poisson.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Poisson Distribution</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Module II: Standard Distributions – Discrete II</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-uniform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Discrete Uniform Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-geometric.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Geometric Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-negbin-hyper.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Negative Binomial and Hypergeometric Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Module III: Standard Distributions – Continuous</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-rectangular.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The Rectangular Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-exponential.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Exponential Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-gamma.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The Gamma Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-beta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Beta Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Module IV: Normal Distribution</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-normal.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The Normal Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-normal-problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Problems on the Normal Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-other-continuous.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Module V: Practical Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-fitting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Fitting of Distributions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-practicum-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Practicum with R</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#definition" id="toc-definition" class="nav-link active" data-scroll-target="#definition"><span class="header-section-number">11.1</span> Definition</a></li>
+  <li><a href="#standard-normal-distribution" id="toc-standard-normal-distribution" class="nav-link" data-scroll-target="#standard-normal-distribution"><span class="header-section-number">11.2</span> Standard normal distribution</a></li>
+  <li><a href="#the-total-area-is-one" id="toc-the-total-area-is-one" class="nav-link" data-scroll-target="#the-total-area-is-one"><span class="header-section-number">11.3</span> The total area is one</a></li>
+  <li><a href="#properties-of-the-normal-curve" id="toc-properties-of-the-normal-curve" class="nav-link" data-scroll-target="#properties-of-the-normal-curve"><span class="header-section-number">11.4</span> Properties of the normal curve</a></li>
+  <li><a href="#mean-and-variance" id="toc-mean-and-variance" class="nav-link" data-scroll-target="#mean-and-variance"><span class="header-section-number">11.5</span> Mean and variance</a></li>
+  <li><a href="#median-and-mode" id="toc-median-and-mode" class="nav-link" data-scroll-target="#median-and-mode"><span class="header-section-number">11.6</span> Median and mode</a></li>
+  <li><a href="#central-moments" id="toc-central-moments" class="nav-link" data-scroll-target="#central-moments"><span class="header-section-number">11.7</span> Central moments</a></li>
+  <li><a href="#mean-deviation-about-the-mean" id="toc-mean-deviation-about-the-mean" class="nav-link" data-scroll-target="#mean-deviation-about-the-mean"><span class="header-section-number">11.8</span> Mean deviation about the mean</a></li>
+  <li><a href="#quartile-deviation" id="toc-quartile-deviation" class="nav-link" data-scroll-target="#quartile-deviation"><span class="header-section-number">11.9</span> Quartile deviation</a></li>
+  <li><a href="#moment-generating-function" id="toc-moment-generating-function" class="nav-link" data-scroll-target="#moment-generating-function"><span class="header-section-number">11.10</span> Moment generating function</a></li>
+  <li><a href="#additive-property" id="toc-additive-property" class="nav-link" data-scroll-target="#additive-property"><span class="header-section-number">11.11</span> Additive property</a></li>
+  <li><a href="#area-under-the-normal-curve" id="toc-area-under-the-normal-curve" class="nav-link" data-scroll-target="#area-under-the-normal-curve"><span class="header-section-number">11.12</span> Area under the normal curve</a></li>
+  <li><a href="#normal-distribution-as-a-limiting-form-of-the-binomial" id="toc-normal-distribution-as-a-limiting-form-of-the-binomial" class="nav-link" data-scroll-target="#normal-distribution-as-a-limiting-form-of-the-binomial"><span class="header-section-number">11.13</span> Normal distribution as a limiting form of the binomial</a></li>
+  <li><a href="#importance-and-merits-of-the-normal-distribution" id="toc-importance-and-merits-of-the-normal-distribution" class="nav-link" data-scroll-target="#importance-and-merits-of-the-normal-distribution"><span class="header-section-number">11.14</span> Importance and merits of the normal distribution</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/jerinstat/probability-distributions/blob/main/11-normal.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/jerinstat/probability-distributions/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./11-normal.html">Module IV: Normal Distribution</a></li><li class="breadcrumb-item"><a href="./11-normal.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The Normal Distribution</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-normal" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The Normal Distribution</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- VIDEO-LESSONS-START -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Video lessons for this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>No.</th>
+<th>Topic</th>
+<th>Video</th>
+<th>Slides</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>12</td>
+<td>Normal distribution, Part 1</td>
+<td><a href="https://drive.google.com/file/d/1oNaiLZAqESd9_OJ3akjVrqatS_vF20lF/view">Watch video</a></td>
+<td><a href="https://drive.google.com/file/d/1IsohPEmt4EhPN4WORpf3Y3BdiRCFtiu4/view">Slides (PDF)</a></td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>Normal distribution, Part 2</td>
+<td><a href="https://drive.google.com/file/d/1jZlk3IbriG4vL7cenQsjtAlJmkyHmXye/view">Watch video</a></td>
+<td><a href="https://drive.google.com/file/d/1LBXH6lyEH0ZV2DbsxXLO9Mh4xwh8U9gk/view">Slides (PDF)</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Video 12: Normal distribution, Part 1</strong></p>
+<iframe src="https://drive.google.com/file/d/1oNaiLZAqESd9_OJ3akjVrqatS_vF20lF/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen="" loading="lazy" style="border:0">
+</iframe>
+<p><strong>Video 13: Normal distribution, Part 2</strong></p>
+<iframe src="https://drive.google.com/file/d/1jZlk3IbriG4vL7cenQsjtAlJmkyHmXye/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen="" loading="lazy" style="border:0">
+</iframe>
+</div>
+</div>
+<!-- VIDEO-LESSONS-END -->
+<p>The normal distribution is the most important distribution in statistics. It was first obtained by Abraham De Moivre (1667–1754) as a limiting form of the binomial distribution, and was later developed by Laplace (1749–1827) and Gauss (1777–1855), who found it to describe errors of observation in astronomy. For this reason it is also called the <strong>Gaussian</strong> distribution or the <em>normal law of errors</em>.</p>
+<section id="definition" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="definition"><span class="header-section-number">11.1</span> Definition</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A continuous random variable <span class="math inline">\(X\)</span> has a <strong>normal distribution</strong> with parameters <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> if</p>
+<p><span class="math display">\[
+f(x) = \frac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^2}{2\sigma^2}}, \qquad -\infty &lt; x &lt; \infty;\quad -\infty &lt; \mu &lt; \infty,\ \sigma &gt; 0 .
+\]</span></p>
+<p>We write <span class="math inline">\(X \sim N(\mu, \sigma)\)</span>, where <span class="math inline">\(\mu\)</span> is the mean and <span class="math inline">\(\sigma\)</span> the <strong>standard deviation</strong>. (Many books write <span class="math inline">\(N(\mu, \sigma^2)\)</span> with the variance instead; check which convention a question uses.)</p>
+</div>
+</div>
+<p>Once <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma\)</span> are known, the curve is completely determined. Changing <span class="math inline">\(\mu\)</span> shifts the curve along the <span class="math inline">\(x\)</span>-axis; increasing <span class="math inline">\(\sigma\)</span> makes it flatter and wider.</p>
+</section>
+<section id="standard-normal-distribution" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="standard-normal-distribution"><span class="header-section-number">11.2</span> Standard normal distribution</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If <span class="math inline">\(X \sim N(\mu, \sigma)\)</span>, the variable <span class="math inline">\(Z = \dfrac{X - \mu}{\sigma}\)</span> is the <strong>standard normal variate</strong>. Its pdf is</p>
+<p><span class="math display">\[
+\varphi(z) = \frac{1}{\sqrt{2\pi}}\,e^{-z^2/2}, \qquad -\infty &lt; z &lt; \infty,
+\]</span></p>
+<p>so <span class="math inline">\(Z \sim N(0, 1)\)</span>: mean <span class="math inline">\(0\)</span>, standard deviation <span class="math inline">\(1\)</span>.</p>
+</div>
+</div>
+<p><strong>Derivation.</strong> With <span class="math inline">\(x = \mu + \sigma z\)</span>, <span class="math inline">\(dx = \sigma\,dz\)</span>, so <span class="math inline">\(\varphi(z) = f(x)\left|\dfrac{dx}{dz}\right| = \dfrac{1}{\sigma\sqrt{2\pi}}e^{-z^2/2}\cdot\sigma\)</span>.</p>
+<p>Every normal probability reduces to a standard normal probability:</p>
+<p><span class="math display">\[
+P(a \le X \le b) = P\left(\frac{a-\mu}{\sigma} \le Z \le \frac{b-\mu}{\sigma}\right),
+\]</span></p>
+<p>which is read from the table of areas under the standard normal curve.</p>
+</section>
+<section id="the-total-area-is-one" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="the-total-area-is-one"><span class="header-section-number">11.3</span> The total area is one</h2>
+<p>Since <span class="math inline">\(\varphi\)</span> is symmetric about <span class="math inline">\(0\)</span>, put <span class="math inline">\(u = z^2/2\)</span>, so <span class="math inline">\(z = \sqrt{2u}\)</span> and <span class="math inline">\(dz = du/\sqrt{2u}\)</span>:</p>
+<p><span class="math display">\[
+\int_{-\infty}^{\infty}\varphi(z)\,dz = \frac{2}{\sqrt{2\pi}}\int_0^\infty e^{-z^2/2}\,dz = \frac{2}{\sqrt{2\pi}}\int_0^\infty e^{-u}\frac{du}{\sqrt{2u}} = \frac{1}{\sqrt{\pi}}\int_0^\infty e^{-u}u^{\frac12-1}\,du = \frac{\Gamma(\frac12)}{\sqrt{\pi}} = 1 .
+\]</span></p>
+</section>
+<section id="properties-of-the-normal-curve" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="properties-of-the-normal-curve"><span class="header-section-number">11.4</span> Properties of the normal curve</h2>
+<ol type="1">
+<li>The curve is <strong>bell-shaped</strong> and <strong>symmetric</strong> about the line <span class="math inline">\(x = \mu\)</span>: <span class="math inline">\(f(\mu + c) = f(\mu - c)\)</span> for every <span class="math inline">\(c\)</span>.</li>
+<li><strong>Mean = median = mode</strong> <span class="math inline">\(= \mu\)</span>.</li>
+<li>The maximum ordinate is at <span class="math inline">\(x = \mu\)</span>, and equals <span class="math inline">\(\dfrac{1}{\sigma\sqrt{2\pi}}\)</span>.</li>
+<li>The curve extends from <span class="math inline">\(-\infty\)</span> to <span class="math inline">\(\infty\)</span> and never touches the <span class="math inline">\(x\)</span>-axis; the <span class="math inline">\(x\)</span>-axis is an asymptote.</li>
+<li>The <strong>points of inflexion</strong> are at <span class="math inline">\(x = \mu \pm \sigma\)</span>.</li>
+<li>All <strong>odd central moments are zero</strong>: <span class="math inline">\(\mu_{2r+1} = 0\)</span>. Hence <span class="math inline">\(\beta_1 = 0\)</span>.</li>
+<li>Even central moments: <span class="math inline">\(\mu_{2r} = 1\cdot3\cdot5\cdots(2r-1)\,\sigma^{2r}\)</span>. Hence <span class="math inline">\(\mu_2 = \sigma^2\)</span>, <span class="math inline">\(\mu_4 = 3\sigma^4\)</span> and <span class="math inline">\(\beta_2 = 3\)</span> (mesokurtic).</li>
+<li>Quartile deviation <span class="math inline">\(\approx \frac23\sigma\)</span>, mean deviation <span class="math inline">\(\approx \frac45\sigma\)</span>, so <span class="math inline">\(\text{QD} : \text{MD} : \text{SD} \approx 10 : 12 : 15\)</span>.</li>
+<li>The quartiles are equidistant from the median: <span class="math inline">\(Q_1, Q_3 = \mu \mp 0.6745\sigma\)</span>.</li>
+<li>Area property: <span class="math inline">\(P(\mu-\sigma \le X \le \mu+\sigma) = 0.6827\)</span>, <span class="math inline">\(P(\mu-2\sigma \le X \le \mu+2\sigma) = 0.9545\)</span>, <span class="math inline">\(P(\mu-3\sigma \le X \le \mu+3\sigma) = 0.9973\)</span>.</li>
+<li>The MGF is <span class="math inline">\(e^{\mu t + \sigma^2t^2/2}\)</span>.</li>
+<li>A linear combination of independent normal variables is normal (additive property).</li>
+</ol>
+<p>Each property is proved below.</p>
+</section>
+<section id="mean-and-variance" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="mean-and-variance"><span class="header-section-number">11.5</span> Mean and variance</h2>
+<p>With <span class="math inline">\(x = \mu + \sigma z\)</span>,</p>
+<p><span class="math display">\[
+E(X) = \int_{-\infty}^{\infty}(\mu + \sigma z)\varphi(z)\,dz = \mu\int\varphi(z)\,dz + \sigma\int z\varphi(z)\,dz = \mu \cdot 1 + \sigma \cdot 0 = \mu,
+\]</span></p>
+<p>since <span class="math inline">\(z\varphi(z)\)</span> is an odd function. For the variance,</p>
+<p><span class="math display">\[
+V(X) = E(X-\mu)^2 = \sigma^2\int_{-\infty}^{\infty}z^2\varphi(z)\,dz = \frac{2\sigma^2}{\sqrt{2\pi}}\int_0^\infty z^2e^{-z^2/2}\,dz .
+\]</span></p>
+<p>With <span class="math inline">\(u = z^2/2\)</span> this is <span class="math inline">\(\dfrac{2\sigma^2}{\sqrt{2\pi}}\int_0^\infty 2u\,e^{-u}\dfrac{du}{\sqrt{2u}} = \dfrac{2\sigma^2}{\sqrt{\pi}}\Gamma\left(\tfrac32\right) = \dfrac{2\sigma^2}{\sqrt{\pi}}\cdot\dfrac{\sqrt{\pi}}{2} = \sigma^2\)</span>.</p>
+<p>So the mean is <span class="math inline">\(\mu\)</span> and the standard deviation is <span class="math inline">\(\sigma\)</span>.</p>
+</section>
+<section id="median-and-mode" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="median-and-mode"><span class="header-section-number">11.6</span> Median and mode</h2>
+<p><strong>Median.</strong> By symmetry about <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\int_{-\infty}^{\mu}f(x)\,dx = \frac12\)</span>, so the median is <span class="math inline">\(\mu\)</span>.</p>
+<p><strong>Mode.</strong> <span class="math inline">\(\log f(x) = \text{const} - \dfrac{(x-\mu)^2}{2\sigma^2}\)</span>, so</p>
+<p><span class="math display">\[
+f'(x) = -\frac{x-\mu}{\sigma^2}\,f(x), \qquad f''(x) = f(x)\left[\frac{(x-\mu)^2}{\sigma^4} - \frac{1}{\sigma^2}\right].
+\]</span></p>
+<p><span class="math inline">\(f'(x) = 0\)</span> gives <span class="math inline">\(x = \mu\)</span>, and <span class="math inline">\(f''(\mu) = -\dfrac{f(\mu)}{\sigma^2} &lt; 0\)</span>, so <span class="math inline">\(f\)</span> has its maximum at <span class="math inline">\(x = \mu\)</span>. The mode is <span class="math inline">\(\mu\)</span>.</p>
+<p>Hence <strong>mean = median = mode = <span class="math inline">\(\mu\)</span></strong>.</p>
+<p><strong>Points of inflexion.</strong> <span class="math inline">\(f''(x) = 0\)</span> gives <span class="math inline">\((x-\mu)^2 = \sigma^2\)</span>, that is <span class="math inline">\(x = \mu \pm \sigma\)</span>, and <span class="math inline">\(f''\)</span> changes sign there.</p>
+</section>
+<section id="central-moments" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="central-moments"><span class="header-section-number">11.7</span> Central moments</h2>
+<p><strong>Odd order.</strong> <span class="math inline">\(\mu_{2r+1} = \sigma^{2r+1}\int_{-\infty}^{\infty}z^{2r+1}\varphi(z)\,dz = 0\)</span>, since the integrand is an odd function. So all odd central moments vanish.</p>
+<p><strong>Even order.</strong> Using symmetry and <span class="math inline">\(u = z^2/2\)</span>,</p>
+<p><span class="math display">\[
+\mu_{2r} = \sigma^{2r}\int_{-\infty}^{\infty}z^{2r}\varphi(z)\,dz = \frac{2\sigma^{2r}}{\sqrt{2\pi}}\int_0^\infty z^{2r}e^{-z^2/2}\,dz
+= \frac{2\sigma^{2r}}{\sqrt{2\pi}}\int_0^\infty(2u)^re^{-u}\frac{du}{\sqrt{2u}} = \frac{2^r\sigma^{2r}}{\sqrt{\pi}}\,\Gamma\left(r + \tfrac12\right).
+\]</span></p>
+<p>Now <span class="math inline">\(\Gamma\left(r+\frac12\right) = \left(r-\frac12\right)\left(r-\frac32\right)\cdots\frac12\sqrt{\pi} = \dfrac{(2r-1)(2r-3)\cdots3\cdot1}{2^r}\sqrt{\pi}\)</span>, so</p>
+<p><span class="math display">\[
+\mu_{2r} = 1\cdot3\cdot5\cdots(2r-1)\,\sigma^{2r}.
+\]</span></p>
+<p><strong>Recurrence relation.</strong> Replacing <span class="math inline">\(r\)</span> by <span class="math inline">\(r+1\)</span>,</p>
+<p><span class="math display">\[
+\frac{\mu_{2r+2}}{\mu_{2r}} = \frac{2^{r+1}\sigma^{2r+2}\Gamma(r+\frac32)}{2^r\sigma^{2r}\Gamma(r+\frac12)} = 2\sigma^2\left(r+\tfrac12\right),
+\qquad\text{so}\qquad \mu_{2r+2} = (2r+1)\sigma^2\mu_{2r}.
+\]</span></p>
+<p>With <span class="math inline">\(\mu_0 = 1\)</span>: <span class="math inline">\(\mu_2 = \sigma^2\)</span> and <span class="math inline">\(\mu_4 = 3\sigma^2\cdot\sigma^2 = 3\sigma^4\)</span>.</p>
+<p><strong>Skewness and kurtosis.</strong> <span class="math inline">\(\beta_1 = \mu_3^2/\mu_2^3 = 0\)</span> and <span class="math inline">\(\beta_2 = \mu_4/\mu_2^2 = 3\sigma^4/\sigma^4 = 3\)</span>, so <span class="math inline">\(\gamma_1 = \gamma_2 = 0\)</span>. The normal distribution is symmetric and mesokurtic; it is the standard against which the kurtosis of other distributions is judged.</p>
+</section>
+<section id="mean-deviation-about-the-mean" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="mean-deviation-about-the-mean"><span class="header-section-number">11.8</span> Mean deviation about the mean</h2>
+<p><span class="math display">\[
+\text{MD} = E|X - \mu| = \sigma\int_{-\infty}^{\infty}|z|\varphi(z)\,dz = \frac{2\sigma}{\sqrt{2\pi}}\int_0^\infty z\,e^{-z^2/2}\,dz = \frac{2\sigma}{\sqrt{2\pi}}\left[-e^{-z^2/2}\right]_0^\infty = \sigma\sqrt{\frac{2}{\pi}} .
+\]</span></p>
+<p>Numerically, <span class="math inline">\(\text{MD} = 0.7979\,\sigma \approx \dfrac45\sigma\)</span>.</p>
+</section>
+<section id="quartile-deviation" class="level2" data-number="11.9">
+<h2 data-number="11.9" class="anchored" data-anchor-id="quartile-deviation"><span class="header-section-number">11.9</span> Quartile deviation</h2>
+<p>The upper quartile <span class="math inline">\(Q_3\)</span> satisfies <span class="math inline">\(P(X \le Q_3) = 0.75\)</span>, that is <span class="math inline">\(P\left(0 \le Z \le \frac{Q_3 - \mu}{\sigma}\right) = 0.25\)</span>. From the table, <span class="math inline">\(\frac{Q_3-\mu}{\sigma} = 0.6745\)</span>. By symmetry <span class="math inline">\(\frac{Q_1-\mu}{\sigma} = -0.6745\)</span>. Hence</p>
+<p><span class="math display">\[
+Q_1 = \mu - 0.6745\sigma, \qquad Q_3 = \mu + 0.6745\sigma, \qquad \text{QD} = \frac{Q_3 - Q_1}{2} = 0.6745\,\sigma \approx \frac23\sigma .
+\]</span></p>
+</section>
+<section id="moment-generating-function" class="level2" data-number="11.10">
+<h2 data-number="11.10" class="anchored" data-anchor-id="moment-generating-function"><span class="header-section-number">11.10</span> Moment generating function</h2>
+<p>With <span class="math inline">\(x = \mu + \sigma z\)</span> and completing the square, <span class="math inline">\(tz\sigma - \frac{z^2}{2} = -\frac12(z - \sigma t)^2 + \frac{\sigma^2t^2}{2}\)</span>:</p>
+<p><span class="math display">\[
+M_X(t) = E(e^{tX}) = e^{\mu t}\int_{-\infty}^{\infty}e^{t\sigma z}\frac{1}{\sqrt{2\pi}}e^{-z^2/2}\,dz
+= e^{\mu t + \frac{\sigma^2t^2}{2}}\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}e^{-\frac{(z-\sigma t)^2}{2}}\,dz = e^{\mu t + \frac{\sigma^2t^2}{2}},
+\]</span></p>
+<p>since the last integral is the total area under a normal curve with mean <span class="math inline">\(\sigma t\)</span> and SD <span class="math inline">\(1\)</span>.</p>
+<ul>
+<li><strong>Standard normal:</strong> with <span class="math inline">\(\mu = 0\)</span>, <span class="math inline">\(\sigma = 1\)</span>, <span class="math inline">\(M_Z(t) = e^{t^2/2}\)</span>.</li>
+<li><strong>Central MGF:</strong> <span class="math inline">\(E\left(e^{t(X-\mu)}\right) = e^{-\mu t}M_X(t) = e^{\sigma^2t^2/2} = \sum_{r=0}^{\infty}\dfrac{(\sigma^2t^2/2)^r}{r!}\)</span>. The coefficient of <span class="math inline">\(\dfrac{t^{2r}}{(2r)!}\)</span> is <span class="math inline">\(\dfrac{(2r)!}{2^r r!}\sigma^{2r} = 1\cdot3\cdots(2r-1)\sigma^{2r}\)</span>, which confirms the even moments, while odd powers of <span class="math inline">\(t\)</span> are absent, so the odd moments are zero.</li>
+</ul>
+</section>
+<section id="additive-property" class="level2" data-number="11.11">
+<h2 data-number="11.11" class="anchored" data-anchor-id="additive-property"><span class="header-section-number">11.11</span> Additive property</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Theorem
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>If <span class="math inline">\(X_1 \sim N(\mu_1, \sigma_1)\)</span> and <span class="math inline">\(X_2 \sim N(\mu_2, \sigma_2)\)</span> are independent, then <span class="math inline">\(X_1 + X_2 \sim N\left(\mu_1 + \mu_2,\ \sqrt{\sigma_1^2 + \sigma_2^2}\right)\)</span>.</li>
+<li>If <span class="math inline">\(X_i \sim N(\mu_i, \sigma_i)\)</span>, <span class="math inline">\(i = 1, \ldots, n\)</span>, are independent, then <span class="math inline">\(Y = \sum X_i\)</span> is normal with mean <span class="math inline">\(\sum\mu_i\)</span> and variance <span class="math inline">\(\sum\sigma_i^2\)</span>.</li>
+<li>More generally, <span class="math inline">\(Y = \sum a_iX_i\)</span> (<span class="math inline">\(a_i\)</span> constants) is normal with mean <span class="math inline">\(\sum a_i\mu_i\)</span> and variance <span class="math inline">\(\sum a_i^2\sigma_i^2\)</span>.</li>
+</ol>
+</div>
+</div>
+<p><strong>Proof.</strong> Since <span class="math inline">\(M_{aX}(t) = M_X(at)\)</span>, for each <span class="math inline">\(i\)</span>, <span class="math inline">\(M_{a_iX_i}(t) = e^{a_i\mu_it + \frac12a_i^2\sigma_i^2t^2}\)</span>. By independence,</p>
+<p><span class="math display">\[
+M_Y(t) = \prod_{i=1}^{n}M_{a_iX_i}(t) = \exp\left\{\left(\sum a_i\mu_i\right)t + \frac12\left(\sum a_i^2\sigma_i^2\right)t^2\right\},
+\]</span></p>
+<p>which is the MGF of a normal distribution with mean <span class="math inline">\(\sum a_i\mu_i\)</span> and variance <span class="math inline">\(\sum a_i^2\sigma_i^2\)</span>. By uniqueness of MGFs this proves (3). Taking every <span class="math inline">\(a_i = 1\)</span> gives (2), and <span class="math inline">\(n = 2\)</span> gives (1). <span class="math inline">\(\blacksquare\)</span></p>
+<p>In particular, <span class="math inline">\(X_1 - X_2 \sim N\left(\mu_1 - \mu_2,\ \sqrt{\sigma_1^2 + \sigma_2^2}\right)\)</span>: the variances <strong>add</strong> even for a difference.</p>
+</section>
+<section id="area-under-the-normal-curve" class="level2" data-number="11.12">
+<h2 data-number="11.12" class="anchored" data-anchor-id="area-under-the-normal-curve"><span class="header-section-number">11.12</span> Area under the normal curve</h2>
+<p>The table gives <span class="math inline">\(A(z) = P(0 \le Z \le z)\)</span>, the area between <span class="math inline">\(0\)</span> and <span class="math inline">\(z\)</span>. By symmetry, <span class="math inline">\(P(-z \le Z \le 0) = A(z)\)</span> and the area on each side of <span class="math inline">\(0\)</span> is <span class="math inline">\(0.5\)</span>. Some useful values:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><span class="math inline">\(z\)</span></th>
+<th>0.5</th>
+<th>0.6745</th>
+<th>1</th>
+<th>1.5</th>
+<th>1.96</th>
+<th>2</th>
+<th>2.58</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(A(z)\)</span></td>
+<td>0.1915</td>
+<td>0.2500</td>
+<td>0.3413</td>
+<td>0.4332</td>
+<td>0.4750</td>
+<td>0.4772</td>
+<td>0.4951</td>
+<td>0.49865</td>
+</tr>
+</tbody>
+</table>
+<p>Hence</p>
+<p><span class="math display">\[
+P(-1 \le Z \le 1) = 0.6827,\qquad P(-2 \le Z \le 2) = 0.9545,\qquad P(-3 \le Z \le 3) = 0.9973 .
+\]</span></p>
+<p>So 68.27% of the area lies within one SD of the mean, 95.45% within two and 99.73% within three. Practically all the area lies between <span class="math inline">\(\mu - 3\sigma\)</span> and <span class="math inline">\(\mu + 3\sigma\)</span>.</p>
+</section>
+<section id="normal-distribution-as-a-limiting-form-of-the-binomial" class="level2" data-number="11.13">
+<h2 data-number="11.13" class="anchored" data-anchor-id="normal-distribution-as-a-limiting-form-of-the-binomial"><span class="header-section-number">11.13</span> Normal distribution as a limiting form of the binomial</h2>
+<p>If <span class="math inline">\(X \sim B(n, p)\)</span> and <span class="math inline">\(n \to \infty\)</span> with <span class="math inline">\(p\)</span> fixed (neither very small nor very large), then <span class="math inline">\(Z = \dfrac{X - np}{\sqrt{npq}}\)</span> tends to the standard normal distribution.</p>
+<p><em>Outline of proof.</em> <span class="math inline">\(M_Z(t) = e^{-npt/\sqrt{npq}}\left(q + pe^{t/\sqrt{npq}}\right)^n\)</span>. Taking logarithms and expanding in powers of <span class="math inline">\(1/\sqrt{n}\)</span>, all terms vanish as <span class="math inline">\(n \to \infty\)</span> except <span class="math inline">\(t^2/2\)</span>, so <span class="math inline">\(M_Z(t) \to e^{t^2/2}\)</span>, the MGF of <span class="math inline">\(N(0, 1)\)</span>.</p>
+<p>In the same way, the Poisson distribution <span class="math inline">\(P(\lambda)\)</span> tends to the normal as <span class="math inline">\(\lambda \to \infty\)</span>.</p>
+</section>
+<section id="importance-and-merits-of-the-normal-distribution" class="level2" data-number="11.14">
+<h2 data-number="11.14" class="anchored" data-anchor-id="importance-and-merits-of-the-normal-distribution"><span class="header-section-number">11.14</span> Importance and merits of the normal distribution</h2>
+<ol type="1">
+<li>Many distributions met in practice (heights, weights, marks, measurement errors, yields) are approximately normal.</li>
+<li>The binomial, Poisson and many other distributions tend to the normal for large samples, so normal probabilities can be used to approximate them.</li>
+<li>Sampling distributions of most statistics (for example the sample mean) are approximately normal for large samples. This is the basis of large-sample tests of significance.</li>
+<li>The theory of small-sample tests (<span class="math inline">\(t\)</span>, <span class="math inline">\(\chi^2\)</span>, <span class="math inline">\(F\)</span>) is built on the assumption that the population is normal.</li>
+<li>It is mathematically convenient: all its properties have simple closed forms, and linear combinations of normal variables are normal.</li>
+<li>It is used in statistical quality control, in the theory of errors, and in setting the confidence limits of estimates.</li>
+</ol>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<p><strong>Review questions</strong></p>
+<ol type="1">
+<li>Define normal distribution.</li>
+<li>Define standard normal distribution.</li>
+<li>Write down any four important properties of the normal curve.</li>
+<li>What are the merits of normal distribution?</li>
+<li>What is the area under the standard normal curve from <span class="math inline">\(-3\)</span> to <span class="math inline">\(+3\)</span>?</li>
+<li>Show that the odd order central moments of normal distribution are zero.</li>
+<li>Derive the recurrence relation for the even order central moments of a normal distribution.</li>
+<li>Derive the even order central moments of a normal distribution.</li>
+<li>Show that the even order central moments of a normal distribution are <span class="math inline">\(\mu_{2r} = 1\cdot3\cdot5\cdots(2r-1)\sigma^{2r}\)</span>.</li>
+<li>Show that the kurtosis of a normal distribution is 3.</li>
+<li>Derive the mean and variance of a normal distribution.</li>
+<li>Prove that for a normal distribution, mean = median = mode.</li>
+<li>Derive the mean deviation about the mean of a normal distribution.</li>
+<li>Show that the mean deviation about the mean of normal distribution is <span class="math inline">\(\frac45\sigma\)</span> (approximately).</li>
+<li>Derive the quartile deviation of a normal distribution.</li>
+<li>Show that the quartile deviation of normal distribution is <span class="math inline">\(\frac23\sigma\)</span> (approximately).</li>
+<li>Derive the MGF of a normal distribution.</li>
+<li>Show that the moment generating function of a normal distribution is <span class="math inline">\(M_X(t) = e^{\mu t + \frac{t^2\sigma^2}{2}}\)</span>.</li>
+<li>Derive the MGF of a standard normal distribution.</li>
+<li>State the additive property of normal distribution.</li>
+<li>If <span class="math inline">\(X_1 \sim N(\mu_1, \sigma_1)\)</span> and <span class="math inline">\(X_2 \sim N(\mu_2, \sigma_2)\)</span> are independent, show that <span class="math inline">\(X_1 + X_2 \sim N\left(\mu_1 + \mu_2, \sqrt{\sigma_1^2 + \sigma_2^2}\right)\)</span>.</li>
+<li>Show that if <span class="math inline">\(X_i\)</span>, <span class="math inline">\(i = 1, 2, \ldots, n\)</span>, are <span class="math inline">\(n\)</span> independent normal variates with mean <span class="math inline">\(\mu_i\)</span> and standard deviation <span class="math inline">\(\sigma_i\)</span>, then <span class="math inline">\(Y = \sum_{i=1}^{n}X_i\)</span> is normally distributed with mean <span class="math inline">\(\sum\mu_i\)</span> and variance <span class="math inline">\(\sum\sigma_i^2\)</span>.</li>
+<li>If <span class="math inline">\(X_i\)</span>, <span class="math inline">\(i = 1, 2, \ldots, n\)</span>, are <span class="math inline">\(n\)</span> independent normal variates with mean <span class="math inline">\(\mu_i\)</span> and standard deviation <span class="math inline">\(\sigma_i\)</span>, show that <span class="math inline">\(Y = \sum_{i=1}^{n}a_iX_i\)</span> is normally distributed with mean <span class="math inline">\(\sum a_i\mu_i\)</span> and variance <span class="math inline">\(\sum a_i^2\sigma_i^2\)</span>, where the <span class="math inline">\(a_i\)</span> are constants.</li>
+<li>Find the points of inflexion of the normal curve.</li>
+<li>Under what conditions does the binomial distribution tend to the normal distribution?</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jerinstat\.github\.io\/probability-distributions\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./10-beta.html" class="pagination-link" aria-label="Beta Distributions">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Beta Distributions</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./12-normal-problems.html" class="pagination-link" aria-label="Problems on the Normal Distribution">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Problems on the Normal Distribution</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/jerinstat/probability-distributions/blob/main/11-normal.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/jerinstat/probability-distributions/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>

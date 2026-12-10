@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>6&nbsp; Negative Binomial and Hypergeometric Distributions – Probability Distributions</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./07-rectangular.html" rel="next">
+<link href="./05-geometric.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-uniform.html">Module II: Standard Distributions – Discrete II</a></li><li class="breadcrumb-item"><a href="./06-negbin-hyper.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Negative Binomial and Hypergeometric Distributions</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Probability Distributions</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/jerinstat/probability-distributions" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <a href="./Probability-Distributions.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Module I: Standard Distributions – Discrete I</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-degenerate-bernoulli.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Degenerate and Bernoulli Distributions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-binomial.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Binomial Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-poisson.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">The Poisson Distribution</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Module II: Standard Distributions – Discrete II</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-uniform.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The Discrete Uniform Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-geometric.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Geometric Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-negbin-hyper.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Negative Binomial and Hypergeometric Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Module III: Standard Distributions – Continuous</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-rectangular.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The Rectangular Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-exponential.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">The Exponential Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-gamma.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">The Gamma Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-beta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Beta Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Module IV: Normal Distribution</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-normal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">The Normal Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-normal-problems.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Problems on the Normal Distribution</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-other-continuous.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Lognormal, Pareto, Cauchy, Weibull and Laplace Distributions</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Module V: Practical Applications</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-fitting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Fitting of Distributions</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-practicum-r.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Practicum with R</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#the-negative-binomial-distribution" id="toc-the-negative-binomial-distribution" class="nav-link active" data-scroll-target="#the-negative-binomial-distribution"><span class="header-section-number">6.1</span> The negative binomial distribution</a>
+  <ul class="collapse">
+  <li><a href="#origin" id="toc-origin" class="nav-link" data-scroll-target="#origin"><span class="header-section-number">6.1.1</span> Origin</a></li>
+  <li><a href="#why-negative-binomial" id="toc-why-negative-binomial" class="nav-link" data-scroll-target="#why-negative-binomial"><span class="header-section-number">6.1.2</span> Why “negative binomial”</a></li>
+  <li><a href="#moment-generating-function-mean-and-variance" id="toc-moment-generating-function-mean-and-variance" class="nav-link" data-scroll-target="#moment-generating-function-mean-and-variance"><span class="header-section-number">6.1.3</span> Moment generating function, mean and variance</a></li>
+  <li><a href="#properties" id="toc-properties" class="nav-link" data-scroll-target="#properties"><span class="header-section-number">6.1.4</span> Properties</a></li>
+  </ul></li>
+  <li><a href="#the-hypergeometric-distribution" id="toc-the-hypergeometric-distribution" class="nav-link" data-scroll-target="#the-hypergeometric-distribution"><span class="header-section-number">6.2</span> The hypergeometric distribution</a>
+  <ul class="collapse">
+  <li><a href="#origin-and-definition" id="toc-origin-and-definition" class="nav-link" data-scroll-target="#origin-and-definition"><span class="header-section-number">6.2.1</span> Origin and definition</a></li>
+  <li><a href="#mean-and-variance" id="toc-mean-and-variance" class="nav-link" data-scroll-target="#mean-and-variance"><span class="header-section-number">6.2.2</span> Mean and variance</a></li>
+  <li><a href="#properties-1" id="toc-properties-1" class="nav-link" data-scroll-target="#properties-1"><span class="header-section-number">6.2.3</span> Properties</a></li>
+  <li><a href="#geometric-and-hypergeometric-distributions-compared" id="toc-geometric-and-hypergeometric-distributions-compared" class="nav-link" data-scroll-target="#geometric-and-hypergeometric-distributions-compared"><span class="header-section-number">6.2.4</span> Geometric and hypergeometric distributions compared</a></li>
+  </ul></li>
+  <li><a href="#worked-examples" id="toc-worked-examples" class="nav-link" data-scroll-target="#worked-examples"><span class="header-section-number">6.3</span> Worked examples</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises">Exercises</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/jerinstat/probability-distributions/blob/main/06-negbin-hyper.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/jerinstat/probability-distributions/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./04-uniform.html">Module II: Standard Distributions – Discrete II</a></li><li class="breadcrumb-item"><a href="./06-negbin-hyper.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Negative Binomial and Hypergeometric Distributions</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-negbin" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Negative Binomial and Hypergeometric Distributions</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- VIDEO-LESSONS-START -->
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Video lessons for this chapter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>No.</th>
+<th>Topic</th>
+<th>Video</th>
+<th>Slides</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>07</td>
+<td>Negative binomial and hypergeometric distributions</td>
+<td><a href="https://drive.google.com/file/d/1OFKcv_GMpGUbo5HZdwtFBIkjyjAL1avm/view">Watch video</a></td>
+<td><a href="https://drive.google.com/file/d/1NsB1vwGhVnOIQkQo3Cjjs9tODOy5Hm6S/view">Slides (PDF)</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Video 07: Negative binomial and hypergeometric distributions</strong></p>
+<iframe src="https://drive.google.com/file/d/1OFKcv_GMpGUbo5HZdwtFBIkjyjAL1avm/preview" width="100%" height="400" allow="autoplay; fullscreen" allowfullscreen="" loading="lazy" style="border:0">
+</iframe>
+</div>
+</div>
+<!-- VIDEO-LESSONS-END -->
+<section id="the-negative-binomial-distribution" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="the-negative-binomial-distribution"><span class="header-section-number">6.1</span> The negative binomial distribution</h2>
+<section id="origin" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="origin"><span class="header-section-number">6.1.1</span> Origin</h3>
+<p>In a sequence of Bernoulli trials with probability of success <span class="math inline">\(p\)</span>, let <span class="math inline">\(X\)</span> be the <strong>number of failures before the <span class="math inline">\(k\)</span>-th success</strong>. Then <span class="math inline">\(X = x\)</span> means that <span class="math inline">\(x + k\)</span> trials are needed, and</p>
+<ul>
+<li>the last trial, number <span class="math inline">\(x + k\)</span>, is a success (probability <span class="math inline">\(p\)</span>);</li>
+<li>among the first <span class="math inline">\(x + k - 1\)</span> trials there are exactly <span class="math inline">\(k - 1\)</span> successes and <span class="math inline">\(x\)</span> failures, which has probability <span class="math inline">\(\binom{x+k-1}{k-1}p^{k-1}q^x\)</span>.</li>
+</ul>
+<p>Multiplying,</p>
+<p><span class="math display">\[
+P(X = x) = \binom{x+k-1}{k-1}p^kq^x, \qquad x = 0, 1, 2, \ldots
+\]</span></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A random variable <span class="math inline">\(X\)</span> has a <strong>negative binomial distribution</strong> with parameters <span class="math inline">\(k\)</span> <span class="math inline">\((k &gt; 0)\)</span> and <span class="math inline">\(p\)</span> <span class="math inline">\((0 &lt; p &lt; 1)\)</span> if</p>
+<p><span class="math display">\[
+f(x) = P(X = x) = \binom{x+k-1}{k-1}p^kq^x = \binom{x+k-1}{x}p^kq^x, \qquad x = 0, 1, 2, \ldots;\ q = 1-p,
+\]</span></p>
+<p>and <span class="math inline">\(0\)</span> otherwise.</p>
+</div>
+</div>
+</section>
+<section id="why-negative-binomial" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="why-negative-binomial"><span class="header-section-number">6.1.2</span> Why “negative binomial”</h3>
+<p>Writing the binomial coefficient out,</p>
+<p><span class="math display">\[
+\binom{x+k-1}{x} = \frac{(x+k-1)(x+k-2)\cdots(k+1)k}{x!} = (-1)^x\frac{(-k)(-k-1)\cdots(-k-x+1)}{x!} = (-1)^x\binom{-k}{x}.
+\]</span></p>
+<p>So <span class="math inline">\(f(x) = \binom{-k}{x}p^k(-q)^x\)</span>, which is the <span class="math inline">\((x+1)\)</span>-th term in the expansion of <span class="math inline">\(p^k(1-q)^{-k}\)</span>, a binomial expansion with a <strong>negative index</strong>. This also shows that the probabilities add to one:</p>
+<p><span class="math display">\[
+\sum_{x=0}^{\infty} f(x) = p^k\sum_{x=0}^{\infty}\binom{-k}{x}(-q)^x = p^k(1-q)^{-k} = p^kp^{-k} = 1.
+\]</span></p>
+<p>With <span class="math inline">\(k = 1\)</span>, <span class="math inline">\(f(x) = q^xp\)</span>: <strong>the geometric distribution is the negative binomial with <span class="math inline">\(k = 1\)</span>.</strong></p>
+</section>
+<section id="moment-generating-function-mean-and-variance" class="level3" data-number="6.1.3">
+<h3 data-number="6.1.3" class="anchored" data-anchor-id="moment-generating-function-mean-and-variance"><span class="header-section-number">6.1.3</span> Moment generating function, mean and variance</h3>
+<p><span class="math display">\[
+M_X(t) = \sum_{x=0}^{\infty} e^{tx}\binom{x+k-1}{x}p^kq^x = p^k\sum_{x=0}^{\infty}\binom{x+k-1}{x}(qe^t)^x = p^k(1-qe^t)^{-k} = \left(\frac{p}{1-qe^t}\right)^k .
+\]</span></p>
+<p>Differentiating,</p>
+<p><span class="math display">\[
+M_X'(t) = kp^kqe^t(1-qe^t)^{-k-1}, \qquad
+M_X''(t) = kp^kqe^t(1-qe^t)^{-k-1} + k(k+1)p^kq^2e^{2t}(1-qe^t)^{-k-2}.
+\]</span></p>
+<p>At <span class="math inline">\(t = 0\)</span>, using <span class="math inline">\(1 - q = p\)</span>:</p>
+<p><span class="math display">\[
+\mu_1' = \frac{kq}{p}, \qquad \mu_2' = \frac{kq}{p} + \frac{k(k+1)q^2}{p^2},
+\]</span></p>
+<p><span class="math display">\[
+V(X) = \frac{kq}{p} + \frac{k(k+1)q^2}{p^2} - \frac{k^2q^2}{p^2} = \frac{kq}{p} + \frac{kq^2}{p^2} = \frac{kq(p+q)}{p^2} = \frac{kq}{p^2}.
+\]</span></p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>The easy way to remember
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The negative binomial is to the geometric what the binomial is to the Bernoulli. If <span class="math inline">\(X_1, \ldots, X_k\)</span> are independent geometric variables (failures before a success), their sum is the number of failures before the <span class="math inline">\(k\)</span>-th success, which is negative binomial. So every result is <span class="math inline">\(k\)</span> times, or the <span class="math inline">\(k\)</span>-th power of, the geometric result:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Geometric (<span class="math inline">\(k=1\)</span>)</th>
+<th>Negative binomial</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean</td>
+<td><span class="math inline">\(q/p\)</span></td>
+<td><span class="math inline">\(kq/p\)</span></td>
+</tr>
+<tr class="even">
+<td>Variance</td>
+<td><span class="math inline">\(q/p^2\)</span></td>
+<td><span class="math inline">\(kq/p^2\)</span></td>
+</tr>
+<tr class="odd">
+<td>MGF</td>
+<td><span class="math inline">\(p/(1-qe^t)\)</span></td>
+<td><span class="math inline">\([p/(1-qe^t)]^k\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="properties" class="level3" data-number="6.1.4">
+<h3 data-number="6.1.4" class="anchored" data-anchor-id="properties"><span class="header-section-number">6.1.4</span> Properties</h3>
+<ol type="1">
+<li>Two parameters <span class="math inline">\(k\)</span> and <span class="math inline">\(p\)</span>; <span class="math inline">\(X\)</span> takes the values <span class="math inline">\(0, 1, 2, \ldots\)</span></li>
+<li>Mean <span class="math inline">\(= kq/p\)</span>, variance <span class="math inline">\(= kq/p^2\)</span>; since <span class="math inline">\(p &lt; 1\)</span>, the <strong>variance is greater than the mean</strong>.</li>
+<li>MGF <span class="math inline">\(= p^k(1 - qe^t)^{-k}\)</span>.</li>
+<li>With <span class="math inline">\(k = 1\)</span> it reduces to the geometric distribution.</li>
+<li>As <span class="math inline">\(k \to \infty\)</span> and <span class="math inline">\(q \to 0\)</span> with <span class="math inline">\(kq = \lambda\)</span> fixed, it tends to the Poisson distribution <span class="math inline">\(P(\lambda)\)</span>.</li>
+<li>It is also called the <strong>binomial waiting-time distribution</strong>, and is often used instead of the Poisson distribution for counts whose variance is larger than their mean, such as accident counts, insect counts and the demand for frequently bought products.</li>
+</ol>
+</section>
+</section>
+<section id="the-hypergeometric-distribution" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="the-hypergeometric-distribution"><span class="header-section-number">6.2</span> The hypergeometric distribution</h2>
+<section id="origin-and-definition" class="level3" data-number="6.2.1">
+<h3 data-number="6.2.1" class="anchored" data-anchor-id="origin-and-definition"><span class="header-section-number">6.2.1</span> Origin and definition</h3>
+<p>A lot contains <span class="math inline">\(N\)</span> items, of which <span class="math inline">\(M\)</span> are of one kind (“successes”, say defective) and <span class="math inline">\(N - M\)</span> of the other. A sample of <span class="math inline">\(n\)</span> items is drawn <strong>without replacement</strong>. Let <span class="math inline">\(X\)</span> be the number of successes in the sample. The <span class="math inline">\(x\)</span> successes can be chosen in <span class="math inline">\(\binom{M}{x}\)</span> ways and the <span class="math inline">\(n - x\)</span> failures in <span class="math inline">\(\binom{N-M}{n-x}\)</span> ways, out of <span class="math inline">\(\binom{N}{n}\)</span> equally likely samples.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Definition
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A random variable <span class="math inline">\(X\)</span> has a <strong>hypergeometric distribution</strong> with parameters <span class="math inline">\(N\)</span>, <span class="math inline">\(M\)</span> and <span class="math inline">\(n\)</span> if</p>
+<p><span class="math display">\[
+f(x) = P(X = x) = \frac{\binom{M}{x}\binom{N-M}{n-x}}{\binom{N}{n}}, \qquad x = 0, 1, \ldots, \min(n, M),
+\]</span></p>
+<p>and <span class="math inline">\(0\)</span> otherwise (terms with <span class="math inline">\(n - x &gt; N - M\)</span> are zero).</p>
+</div>
+</div>
+<p>The probabilities add to one by <strong>Vandermonde’s identity</strong>, <span class="math inline">\(\sum_x \binom{M}{x}\binom{N-M}{n-x} = \binom{N}{n}\)</span>: choosing <span class="math inline">\(n\)</span> from <span class="math inline">\(N\)</span> is the same as choosing <span class="math inline">\(x\)</span> from the <span class="math inline">\(M\)</span> and the rest from the <span class="math inline">\(N-M\)</span>, summed over <span class="math inline">\(x\)</span>.</p>
+</section>
+<section id="mean-and-variance" class="level3" data-number="6.2.2">
+<h3 data-number="6.2.2" class="anchored" data-anchor-id="mean-and-variance"><span class="header-section-number">6.2.2</span> Mean and variance</h3>
+<p>Using <span class="math inline">\(x\binom{M}{x} = M\binom{M-1}{x-1}\)</span> and Vandermonde’s identity again,</p>
+<p><span class="math display">\[
+E(X) = \frac{M}{\binom{N}{n}}\sum_{x}\binom{M-1}{x-1}\binom{N-M}{n-x} = \frac{M\binom{N-1}{n-1}}{\binom{N}{n}} = \frac{nM}{N}.
+\]</span></p>
+<p>In the same way one finds</p>
+<p><span class="math display">\[
+V(X) = \frac{nM(N-M)(N-n)}{N^2(N-1)} = npq\cdot\frac{N-n}{N-1}, \qquad p = \frac{M}{N},\ q = 1-p .
+\]</span></p>
+</section>
+<section id="properties-1" class="level3" data-number="6.2.3">
+<h3 data-number="6.2.3" class="anchored" data-anchor-id="properties-1"><span class="header-section-number">6.2.3</span> Properties</h3>
+<ol type="1">
+<li>Three parameters, <span class="math inline">\(N\)</span>, <span class="math inline">\(M\)</span> and <span class="math inline">\(n\)</span>; sampling is <strong>without replacement</strong>, so the trials are not independent.</li>
+<li>Mean <span class="math inline">\(= nM/N = np\)</span>, the same as for the binomial with <span class="math inline">\(p = M/N\)</span>.</li>
+<li>Variance <span class="math inline">\(= npq\,\dfrac{N-n}{N-1}\)</span>, which is <strong>smaller</strong> than the binomial variance <span class="math inline">\(npq\)</span>. The factor <span class="math inline">\(\dfrac{N-n}{N-1}\)</span> is the <em>finite population correction</em>.</li>
+<li>As <span class="math inline">\(N \to \infty\)</span> with <span class="math inline">\(M/N = p\)</span> fixed, the hypergeometric distribution tends to the binomial <span class="math inline">\(B(n, p)\)</span>. So for a large lot, sampling without replacement is almost the same as sampling with replacement.</li>
+</ol>
+</section>
+<section id="geometric-and-hypergeometric-distributions-compared" class="level3" data-number="6.2.4">
+<h3 data-number="6.2.4" class="anchored" data-anchor-id="geometric-and-hypergeometric-distributions-compared"><span class="header-section-number">6.2.4</span> Geometric and hypergeometric distributions compared</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Geometric</th>
+<th>Hypergeometric</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Experiment</td>
+<td>Independent Bernoulli trials, continued until the first success</td>
+<td>A fixed sample of <span class="math inline">\(n\)</span> drawn without replacement from a finite lot</td>
+</tr>
+<tr class="even">
+<td>Random variable</td>
+<td>Number of failures before the first success</td>
+<td>Number of successes in the sample</td>
+</tr>
+<tr class="odd">
+<td>Values</td>
+<td><span class="math inline">\(0, 1, 2, \ldots\)</span> (no upper limit)</td>
+<td><span class="math inline">\(0, 1, \ldots, \min(n, M)\)</span></td>
+</tr>
+<tr class="even">
+<td>Parameters</td>
+<td><span class="math inline">\(p\)</span></td>
+<td><span class="math inline">\(N, M, n\)</span></td>
+</tr>
+<tr class="odd">
+<td>Trials independent?</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>Mean</td>
+<td><span class="math inline">\(q/p\)</span></td>
+<td><span class="math inline">\(nM/N\)</span></td>
+</tr>
+<tr class="odd">
+<td>Variance</td>
+<td><span class="math inline">\(q/p^2\)</span> (greater than mean)</td>
+<td><span class="math inline">\(npq(N-n)/(N-1)\)</span> (less than mean)</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="worked-examples" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="worked-examples"><span class="header-section-number">6.3</span> Worked examples</h2>
+<p><strong>Example 6.1.</strong> The probability of success in each trial is <span class="math inline">\(0.4\)</span>. Find the probability that the 5th success occurs on the 8th trial.</p>
+<p><em>Solution.</em> There are <span class="math inline">\(x = 3\)</span> failures before the 5th success, so with <span class="math inline">\(k = 5\)</span>:</p>
+<p><span class="math display">\[
+P(X = 3) = \binom{7}{4}(0.4)^5(0.6)^3 = 35 \times 0.01024 \times 0.216 = 0.0774 .
+\]</span></p>
+<p><strong>Example 6.2.</strong> A basket contains 20 bad and 80 good oranges. Three are drawn at random. Find the probability that of the three (i) exactly two are good, (ii) at least one is good, (iii) at most two are good.</p>
+<p><em>Solution.</em> <span class="math inline">\(X\)</span> = number of good oranges is hypergeometric with <span class="math inline">\(N = 100\)</span>, <span class="math inline">\(M = 80\)</span>, <span class="math inline">\(n = 3\)</span>, and <span class="math inline">\(\binom{100}{3} = 161700\)</span>.</p>
+<ol type="i">
+<li><p><span class="math inline">\(P(X = 2) = \dfrac{\binom{80}{2}\binom{20}{1}}{161700} = \dfrac{3160 \times 20}{161700} = 0.3909\)</span>.</p></li>
+<li><p><span class="math inline">\(P(X \ge 1) = 1 - P(X = 0) = 1 - \dfrac{\binom{20}{3}}{161700} = 1 - \dfrac{1140}{161700} = 0.9930\)</span>.</p></li>
+<li><p><span class="math inline">\(P(X \le 2) = 1 - P(X = 3) = 1 - \dfrac{\binom{80}{3}}{161700} = 1 - \dfrac{82160}{161700} = 0.4919\)</span>.</p></li>
+</ol>
+<p><strong>Example 6.3.</strong> A lot of 20 items contains 5 defectives. A sample of 4 is drawn without replacement. Find the probability of no defective, and the mean and variance of the number of defectives.</p>
+<p><em>Solution.</em> <span class="math inline">\(P(X = 0) = \dfrac{\binom{15}{4}}{\binom{20}{4}} = \dfrac{1365}{4845} = 0.2817\)</span>. With <span class="math inline">\(p = 5/20 = 0.25\)</span>: mean <span class="math inline">\(= 4 \times 0.25 = 1\)</span>, variance <span class="math inline">\(= 4 \times 0.25 \times 0.75 \times \dfrac{16}{19} = 0.632\)</span>.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<p><strong>Review questions</strong></p>
+<ol type="1">
+<li>Define negative binomial distribution.</li>
+<li>What are the important properties of negative binomial distribution?</li>
+<li>Obtain the mean and variance of negative binomial distribution.</li>
+<li>Derive the mean and variance of negative binomial distribution.</li>
+<li>Define hypergeometric distribution.</li>
+<li>Define hypergeometric distribution and mention any two important properties.</li>
+<li>Distinguish between geometric and hypergeometric distributions.</li>
+</ol>
+<p><strong>Problems</strong></p>
+<ol start="8" type="1">
+<li>A box contains 10 red and 5 blue balls. Three are drawn without replacement. Find the probability that exactly two are red. <em>(Ans. <span class="math inline">\(225/455 = 0.4945\)</span>.)</em></li>
+<li>A coin is tossed until the third head appears. Find the probability that exactly 6 tosses are needed. <em>(Ans. <span class="math inline">\(\binom52/2^6 = 10/64\)</span>.)</em></li>
+<li>For a negative binomial distribution with <span class="math inline">\(k = 4\)</span> and mean <span class="math inline">\(6\)</span>, find <span class="math inline">\(p\)</span> and the variance. <em>(Ans. <span class="math inline">\(p = 0.4\)</span>, variance <span class="math inline">\(15\)</span>.)</em></li>
+<li>Show that the hypergeometric variance never exceeds the corresponding binomial variance.</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/jerinstat\.github\.io\/probability-distributions\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./05-geometric.html" class="pagination-link" aria-label="The Geometric Distribution">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">The Geometric Distribution</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./07-rectangular.html" class="pagination-link" aria-label="The Rectangular Distribution">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">The Rectangular Distribution</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/jerinstat/probability-distributions/blob/main/06-negbin-hyper.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/jerinstat/probability-distributions/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
