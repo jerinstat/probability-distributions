@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-f96d2219453da0876632d9fd1d208777.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-90cd6bd90bc8c7a045d177a2349253ac.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -107,6 +107,7 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="mobile-math.css">
 </head>
 
 <body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -647,6 +648,29 @@ P(-1 \le Z \le 1) = 0.6827,\qquad P(-2 \le Z \le 2) = 0.9545,\qquad P(-3 \le Z \
 </section>
 
 </main> <!-- /main -->
+<script>
+/* Shrink any display equation that is wider than the screen (down to 65%);
+   anything still too wide can be scrolled sideways. */
+(function () {
+  function fit() {
+    document.querySelectorAll('mjx-container[display="true"]').forEach(function (c) {
+      c.style.fontSize = '';
+      var full = c.scrollWidth, box = c.clientWidth;
+      if (box > 0 && full > box) {
+        var s = Math.max(0.65, box / full * 0.98);
+        c.style.fontSize = (s * 100).toFixed(1) + '%';
+      }
+    });
+  }
+  function start() {
+    if (window.MathJax && MathJax.startup && MathJax.startup.promise) {
+      MathJax.startup.promise.then(fit);
+    } else { setTimeout(start, 300); }
+  }
+  window.addEventListener('load', start);
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 250); });
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
